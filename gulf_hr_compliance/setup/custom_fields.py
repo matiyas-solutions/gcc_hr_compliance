@@ -76,8 +76,10 @@ CUSTOM_FIELDS = {
 		 "description": "Qatar WPS deduction reason code. Empty = 99 (Other, with the component names as notes)"},
 	],
 	"Salary Slip": [
+		# Net Pay Info tab, after the net pay figures. Anchored on a field that is followed by a
+		# Section Break: v16 moves a custom section forward to the next Section Break, past tabs.
 		{"fieldname": "gulf_si_section", "fieldtype": "Section Break", "label": "Social Insurance (Gulf)",
-		 "insert_after": "leave_details", "collapsible": 1},
+		 "insert_after": "base_month_to_date", "collapsible": 0},
 		{"fieldname": "gulf_si_scheme", "fieldtype": "Data", "label": "Scheme", "read_only": 1,
 		 "insert_after": "gulf_si_section"},
 		{"fieldname": "gulf_si_category", "fieldtype": "Data", "label": "Nationality Category", "read_only": 1,

@@ -150,9 +150,12 @@ def latest_wages(employees: list[str], as_on) -> dict:
 
 
 def get_columns(group_by):
+	group = [] if group_by == "Company" else [
+		{"label": _(group_by), "fieldname": "group", "fieldtype": "Data", "width": 150}
+	]
 	return [
 		{"label": _("Company"), "fieldname": "company", "fieldtype": "Link", "options": "Company", "width": 170},
-		{"label": _(group_by), "fieldname": "group", "fieldtype": "Data", "width": 150},
+		*group,
 		{"label": _("Country"), "fieldname": "country", "fieldtype": "Link", "options": "Country", "width": 120},
 		{"label": _("Programme"), "fieldname": "programme", "fieldtype": "Data", "width": 150},
 		{"label": _("Headcount"), "fieldname": "total", "fieldtype": "Int", "width": 90},
