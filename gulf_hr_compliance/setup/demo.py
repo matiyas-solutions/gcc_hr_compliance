@@ -165,6 +165,7 @@ def create_demo_data():
 		make_payroll(company, cfg, employees)
 		make_gratuity(company, employees, country)
 		make_wps_files(company)
+		make_overtime_hours(country, company, employees)
 		if country == "Oman":
 			make_appraisals(company, cfg, employees)
 		frappe.db.commit()
@@ -745,3 +746,35 @@ def setup_demo_site(company="Matiyas Solutions LLC", abbr="MSL", country="Oman",
 		frappe.db.commit()
 		log(f"setup wizard complete: {company} ({country}); HR admin login {admin_email} / {admin_password}")
 	create_demo_data()
+
+
+# December overtime in hours (hours, type, days worked) for the Overtime Compliance report;
+# the fourth expatriate exceeds the daily limit on purpose
+OVERTIME_HOURS = [(6, "Normal", 4), (3, "Night", 2), (9, "Normal", 3)]
+
+
+def make_overtime_hours(country, company, employees):
+	frappe.flags.mute_messages = True
+	try:
+		for emp, (hours, ot_type, days) in zip(employees[3:6], OVERTIME_HOURS):
+			if frappe.db.exists("Additional Salary", {"employee": emp.name, "gulf_overtime_hours": (">", 0), "docstatus": 1}):
+				continue
+			doc = frappe.get_doc(
+				{
+					"doctype": "Additional Salary",
+					"employee": emp.name,
+					"company": company,
+					"salary_component": "Overtime",
+					"amount": 0,
+					"currency": frappe.get_cached_value("Company", company, "default_currency"),
+					"payroll_date": "2026-12-10",
+					"gulf_overtime_hours": hours,
+					"gulf_overtime_type": ot_type,
+					"gulf_overtime_days": days,
+				}
+			).insert()
+			doc.submit()
+			log(f"  overtime {emp.employee_name}: {hours} h {ot_type.lower()} over {days} day(s) -> {doc.amount}")
+	finally:
+		frappe.flags.mute_messages = False
+

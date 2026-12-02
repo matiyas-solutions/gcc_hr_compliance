@@ -275,6 +275,8 @@ the app shows a warning; set **Gulf HR Settings › When Overtime Exceeds the Le
 the entry instead. The **Overtime Compliance** report lists each employee's hours by month, the busiest day,
 hours so far this year and any breach.
 
+![Overtime Compliance report](screenshots/17-report-overtime-compliance.png)
+
 > Night hours: the app cannot tell from hours alone whether work was at night. Choose the **Night** type for
 > hours worked in the country's night window (shown on the country rule, for example 22:00–04:00 in the UAE).
 
