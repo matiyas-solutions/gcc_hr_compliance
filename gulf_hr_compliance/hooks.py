@@ -37,11 +37,17 @@ override_doctype_dashboards = {
 # ---------------
 
 doc_events = {
+	"Company": {
+		"on_update": "gulf_hr_compliance.install.on_company_update",
+	},
 	"Employee": {
 		"validate": "gulf_hr_compliance.compliance.utils.set_employee_nationality_category",
 	},
 	"Salary Slip": {
-		"validate": "gulf_hr_compliance.compliance.social_insurance.apply_social_insurance",
+		"validate": [
+			"gulf_hr_compliance.compliance.social_insurance.apply_social_insurance",
+			"gulf_hr_compliance.compliance.payroll_checks.validate_salary_slip",
+		],
 	},
 }
 
@@ -51,6 +57,7 @@ doc_events = {
 scheduler_events = {
 	"daily": [
 		"gulf_hr_compliance.compliance.documents.process_document_expiry",
+		"gulf_hr_compliance.compliance.wps_tracking.send_wps_deadline_alerts",
 	],
 }
 

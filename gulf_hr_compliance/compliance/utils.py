@@ -90,3 +90,48 @@ def set_employee_nationality_category(doc, method=None):
 	doc.gulf_nationality_category = classify_nationality(
 		doc.get("gulf_nationality"), get_company_country(doc.company)
 	)
+
+
+# --------------------------------------------------------------------------- nationalisation
+
+
+def _in_period(row: dict, on_date) -> bool:
+	on = str(on_date)[:10]
+	if row.get("from_date") and str(row["from_date"])[:10] > on:
+		return False
+	if row.get("to_date") and str(row["to_date"])[:10] < on:
+		return False
+	return True
+
+
+def nationalisation_weight(
+	wage: float,
+	weights: list[dict],
+	on_date,
+	part_time: bool = False,
+	part_time_weight: float = 1.0,
+	registered: bool = True,
+	require_registered: bool = False,
+) -> float:
+	"""How much one national counts towards the quota (1 = full). Pure function."""
+	if require_registered and not registered:
+		return 0.0
+	weight = 1.0
+	for row in weights:
+		if not _in_period(row, on_date):
+			continue
+		lo, hi = float(row.get("wage_from") or 0), float(row.get("wage_to") or 0)
+		if wage >= lo and (not hi or wage < hi):
+			weight = float(row.get("weight") or 0)
+			break
+	if part_time:
+		weight = min(weight, float(part_time_weight or 1))
+	return weight
+
+
+def active_target(targets: list[dict], as_on) -> dict | None:
+	"""The next target whose deadline is on/after `as_on`, else the latest past one."""
+	on = str(as_on)[:10]
+	rows = sorted(targets, key=lambda r: str(r["deadline"]))
+	upcoming = [r for r in rows if str(r["deadline"])[:10] >= on]
+	return upcoming[0] if upcoming else (rows[-1] if rows else None)

@@ -83,7 +83,7 @@ def calculate_gratuity(
 	notes = []
 	if separation_reason == FORFEITED:
 		res.factor = 0
-		notes.append("Gratuity forfeited on dismissal.")
+		notes.append("Gratuity forfeited.")
 	elif separation_reason == RESIGNATION and rule.get("resignation_factors"):
 		band = _band(rule["resignation_factors"], years)
 		res.factor = float(band["fraction"]) if band else 1.0
@@ -135,8 +135,10 @@ def get_unpaid_leave_days(employee: str, from_date, to_date) -> float:
 	return round(total, 2)
 
 
-def get_wage_from_last_slip(employee: str, components: list[str], on_or_before) -> tuple[float, str | None]:
-	"""Full-month amount of `components` from the latest submitted slip on/before a date."""
+def get_wage_from_last_slip(employee: str, components, on_or_before) -> tuple[float, str | None]:
+	"""Full-month amount of `components` from the latest submitted slip on/before a date.
+
+	`components` is a list of names or a dict {name: monthly limit (0 = none)}."""
 	import frappe
 	from frappe.utils import flt
 
@@ -154,11 +156,13 @@ def get_wage_from_last_slip(employee: str, components: list[str], on_or_before) 
 			"parent": slip,
 			"parenttype": "Salary Slip",
 			"parentfield": "earnings",
-			"salary_component": ("in", components),
+			"salary_component": ("in", list(components)),
 		},
-		fields=["default_amount", "amount", "additional_salary"],
+		fields=["salary_component", "default_amount", "amount", "additional_salary"],
 	)
-	wage = sum(flt(r.default_amount) or flt(r.amount) for r in rows if not r.additional_salary)
+	from gulf_hr_compliance.compliance.social_insurance import contributory_wage
+
+	wage = contributory_wage([dict(r) for r in rows], components if isinstance(components, dict) else set(components), True)
 	return wage, slip
 
 
@@ -172,7 +176,7 @@ def compute_for_employee(
 ) -> dict | None:
 	"""Gratuity for an employee as on a date. Returns None if no country rule applies."""
 	import frappe
-	from frappe.utils import date_diff, getdate
+	from frappe.utils import add_days, date_diff, getdate
 
 	from gulf_hr_compliance.compliance.utils import category_matches, get_employee_category
 
@@ -191,7 +195,10 @@ def compute_for_employee(
 	category = get_employee_category(employee, emp.company)
 	eligible = not emp.gulf_gratuity_exempt and category_matches(rule_doc.gratuity_applies_to, category)
 
-	as_on = getdate(as_on)
+	as_on = wage_date = getdate(as_on)
+	if rule_doc.gratuity_service_until and as_on >= getdate(rule_doc.gratuity_service_until):
+		# employer liability stops here; later service is funded elsewhere (e.g. Bahrain SIO from Mar 2024)
+		as_on = add_days(rule_doc.gratuity_service_until, -1)
 	total_days = max(date_diff(as_on, emp.date_of_joining) + 1, 0)
 	if unpaid_leave_days is None:
 		unpaid_leave_days = (
@@ -201,8 +208,8 @@ def compute_for_employee(
 
 	slip = None
 	if monthly_wage is None:
-		components = [c.salary_component for c in rule_doc.gratuity_base_components]
-		monthly_wage, slip = get_wage_from_last_slip(employee, components, as_on)
+		components = {c.salary_component: c.max_amount for c in rule_doc.gratuity_base_components}
+		monthly_wage, slip = get_wage_from_last_slip(employee, components, wage_date)  # last wage, even when service is cut off
 
 	result = calculate_gratuity(eligible_days, monthly_wage, rule_from_doc(rule_doc), separation_reason)
 	if not eligible:

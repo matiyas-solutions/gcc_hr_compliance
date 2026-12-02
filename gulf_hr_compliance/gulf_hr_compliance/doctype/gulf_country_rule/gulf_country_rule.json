@@ -2,7 +2,7 @@
  "actions": [],
  "allow_rename": 0,
  "autoname": "field:country",
- "creation": "2026-11-30 10:00:00.000000",
+ "creation": "2026-11-30 19:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -21,17 +21,41 @@
   "overtime_rate",
   "overtime_rate_night",
   "overtime_rate_rest_day",
+  "overtime_rate_public_holiday",
+  "max_overtime_hours_per_day",
+  "night_start",
+  "night_end",
+  "sb_pay",
+  "max_deduction_percent",
+  "minimum_wage_rules",
   "sb_nat",
   "nationalization_program",
   "nationalization_target",
   "cb_n1",
   "nationalization_min_headcount",
   "count_gcc_as_nationals",
+  "count_only_registered_contracts",
+  "part_time_weight",
+  "nationalisation_wage_basis",
+  "sb_nat2",
+  "nationalisation_weights",
+  "nationalisation_targets",
+  "profession_quotas",
   "sb_probation",
-  "max_probation_months",
-  "notice_period_days",
-  "cb_c1",
+  "max_probation_days",
   "probation_notice_days",
+  "cb_c1",
+  "notice_period_days",
+  "employee_notice_days",
+  "notice_period_days_senior",
+  "notice_seniority_years",
+  "notice_period_days_non_monthly",
+  "max_probation_days_non_monthly",
+  "cb_c2",
+  "final_settlement_days_employer",
+  "final_settlement_days_employee",
+  "forfeit_gratuity_without_notice",
+  "contract_notes",
   "gratuity_tab",
   "gratuity_applies_to",
   "min_service_years",
@@ -40,6 +64,7 @@
   "month_days_divisor",
   "year_days",
   "exclude_unpaid_leave",
+  "gratuity_service_until",
   "sb_gr_base",
   "gratuity_base_components",
   "sb_gr_slabs",
@@ -67,7 +92,17 @@
   "statutory_leaves",
   "wps_tab",
   "wps_format",
-  "wps_notes"
+  "wps_due_days",
+  "wps_min_paid_percent",
+  "wps_alert_days_before",
+  "wps_notes",
+  "fees_tab",
+  "government_fees",
+  "sb_inc",
+  "increment_applies_to",
+  "increment_min_service_months",
+  "increment_rules",
+  "increment_notes"
  ],
  "fields": [
   {
@@ -152,8 +187,46 @@
   {
    "fieldname": "overtime_rate_rest_day",
    "fieldtype": "Float",
-   "label": "Overtime Multiplier (Rest Day / Holiday)",
+   "label": "Overtime Multiplier (Rest Day)",
    "precision": "2"
+  },
+  {
+   "fieldname": "overtime_rate_public_holiday",
+   "fieldtype": "Float",
+   "label": "Overtime Multiplier (Public Holiday)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "max_overtime_hours_per_day",
+   "fieldtype": "Float",
+   "label": "Max Overtime Hours / Day"
+  },
+  {
+   "fieldname": "night_start",
+   "fieldtype": "Time",
+   "label": "Night Work From"
+  },
+  {
+   "fieldname": "night_end",
+   "fieldtype": "Time",
+   "label": "Night Work Until"
+  },
+  {
+   "fieldname": "sb_pay",
+   "fieldtype": "Section Break",
+   "label": "Pay Rules"
+  },
+  {
+   "description": "Warn on salary slips whose deductions exceed this share of gross pay. 0 = no check",
+   "fieldname": "max_deduction_percent",
+   "fieldtype": "Percent",
+   "label": "Max Deductions % of Gross"
+  },
+  {
+   "fieldname": "minimum_wage_rules",
+   "fieldtype": "Table",
+   "label": "Minimum Wage",
+   "options": "Gulf Minimum Wage Rule"
   },
   {
    "fieldname": "sb_nat",
@@ -187,28 +260,119 @@
    "label": "Count GCC Nationals towards Target"
   },
   {
+   "description": "e.g. KSA: Saudis without a documented Qiwa contract do not count (from 15 Apr 2026)",
+   "fieldname": "count_only_registered_contracts",
+   "fieldtype": "Check",
+   "label": "Count Only Nationals with Registered Contracts"
+  },
+  {
+   "default": "1",
+   "fieldname": "part_time_weight",
+   "fieldtype": "Float",
+   "label": "Part-time National Counts As"
+  },
+  {
+   "default": "Gross Pay",
+   "fieldname": "nationalisation_wage_basis",
+   "fieldtype": "Select",
+   "label": "Wage Used for Weighting",
+   "options": "Gross Pay\nContributory Wage"
+  },
+  {
+   "fieldname": "sb_nat2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "nationalisation_weights",
+   "fieldtype": "Table",
+   "label": "Counting Weights by Wage",
+   "options": "Gulf Nationalisation Weight"
+  },
+  {
+   "fieldname": "nationalisation_targets",
+   "fieldtype": "Table",
+   "label": "Targets & Penalties",
+   "options": "Gulf Nationalisation Target"
+  },
+  {
+   "fieldname": "profession_quotas",
+   "fieldtype": "Table",
+   "label": "Profession Quotas",
+   "options": "Gulf Profession Quota"
+  },
+  {
    "fieldname": "sb_probation",
    "fieldtype": "Section Break",
    "label": "Contract"
   },
   {
-   "fieldname": "max_probation_months",
+   "fieldname": "max_probation_days",
    "fieldtype": "Int",
-   "label": "Max Probation (Months)"
+   "label": "Max Probation (Days)"
   },
   {
-   "fieldname": "notice_period_days",
+   "fieldname": "probation_notice_days",
    "fieldtype": "Int",
-   "label": "Minimum Notice Period (Days)"
+   "label": "Notice During Probation (Days)"
   },
   {
    "fieldname": "cb_c1",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "probation_notice_days",
+   "fieldname": "notice_period_days",
    "fieldtype": "Int",
-   "label": "Notice During Probation (Days)"
+   "label": "Notice by Employer (Days)"
+  },
+  {
+   "fieldname": "employee_notice_days",
+   "fieldtype": "Int",
+   "label": "Notice by Employee (Days)"
+  },
+  {
+   "fieldname": "notice_period_days_senior",
+   "fieldtype": "Int",
+   "label": "Notice after Seniority (Days)"
+  },
+  {
+   "fieldname": "notice_seniority_years",
+   "fieldtype": "Float",
+   "label": "Notice Seniority Threshold (Years)"
+  },
+  {
+   "fieldname": "notice_period_days_non_monthly",
+   "fieldtype": "Int",
+   "label": "Notice for Non-Monthly Paid (Days)"
+  },
+  {
+   "fieldname": "max_probation_days_non_monthly",
+   "fieldtype": "Int",
+   "label": "Max Probation for Non-Monthly Paid (Days)"
+  },
+  {
+   "fieldname": "cb_c2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Days after the last working day; 0 = not tracked",
+   "fieldname": "final_settlement_days_employer",
+   "fieldtype": "Int",
+   "label": "Final Settlement Due (Days) - Employer Ends"
+  },
+  {
+   "fieldname": "final_settlement_days_employee",
+   "fieldtype": "Int",
+   "label": "Final Settlement Due (Days) - Employee Ends"
+  },
+  {
+   "fieldname": "forfeit_gratuity_without_notice",
+   "fieldtype": "Check",
+   "label": "Gratuity Forfeited on Resignation without Notice"
+  },
+  {
+   "fieldname": "contract_notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
   },
   {
    "fieldname": "gratuity_tab",
@@ -255,6 +419,12 @@
    "fieldname": "exclude_unpaid_leave",
    "fieldtype": "Check",
    "label": "Exclude Unpaid Leave from Service"
+  },
+  {
+   "description": "Employer liability stops at this date (e.g. Bahrain expatriates: SIO pays service from 1 Mar 2024)",
+   "fieldname": "gratuity_service_until",
+   "fieldtype": "Date",
+   "label": "Count Service Only Until"
   },
   {
    "fieldname": "sb_gr_base",
@@ -404,17 +574,72 @@
    "fieldname": "wps_format",
    "fieldtype": "Select",
    "label": "WPS File Format",
-   "options": "UAE SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nGeneric Bank CSV"
+   "options": "UAE SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nBahrain LMRA Excel\nKuwait Bank Salary Excel\nGeneric Bank CSV"
+  },
+  {
+   "description": "Deadline for paying / filing the month's WPS. 0 = not tracked",
+   "fieldname": "wps_due_days",
+   "fieldtype": "Int",
+   "label": "Wages Due (Days after Period End)"
+  },
+  {
+   "fieldname": "wps_min_paid_percent",
+   "fieldtype": "Percent",
+   "label": "Minimum % of Wages Paid through WPS"
+  },
+  {
+   "default": "2",
+   "fieldname": "wps_alert_days_before",
+   "fieldtype": "Int",
+   "label": "Alert HR (Days before Deadline)"
   },
   {
    "fieldname": "wps_notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "fees_tab",
+   "fieldtype": "Tab Break",
+   "label": "Fees & Increments"
+  },
+  {
+   "fieldname": "government_fees",
+   "fieldtype": "Table",
+   "label": "Government Fees",
+   "options": "Gulf Government Fee"
+  },
+  {
+   "fieldname": "sb_inc",
+   "fieldtype": "Section Break",
+   "label": "Statutory Annual Increment"
+  },
+  {
+   "fieldname": "increment_applies_to",
+   "fieldtype": "Select",
+   "label": "Increment Applies To",
+   "options": "\nAll Employees\nNationals\nGCC Nationals\nExpatriates\nNon-Nationals"
+  },
+  {
+   "fieldname": "increment_min_service_months",
+   "fieldtype": "Int",
+   "label": "Minimum Service (Months)"
+  },
+  {
+   "fieldname": "increment_rules",
+   "fieldtype": "Table",
+   "label": "Increment by Appraisal Score",
+   "options": "Gulf Increment Rule"
+  },
+  {
+   "fieldname": "increment_notes",
    "fieldtype": "Small Text",
    "label": "Notes"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-30 10:00:00.000000",
+ "modified": "2026-12-02 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Gulf HR Compliance",
  "name": "Gulf Country Rule",

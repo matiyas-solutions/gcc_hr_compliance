@@ -104,19 +104,63 @@ class TestGratuity(unittest.TestCase):
 		self.assertAlmostEqual(res.amount, 2.5 * 21 * 100, places=2)
 
 
-class TestSocialInsurance(unittest.TestCase):
-	def test_ksa_saudi(self):
-		rules = RULES["Saudi Arabia"]["social_insurance_rules"]
-		out = compute_contributions(10000, rules, "Nationals", "2026-11-30")
-		self.assertAlmostEqual(sum(c["employee_amount"] for c in out), 975)
-		self.assertAlmostEqual(sum(c["employer_amount"] for c in out), 1175)
+def si_total(country, base, category, on="2026-11-30", insured=None, service=None):
+	r = RULES[country]
+	out = compute_contributions(
+		base, r["social_insurance_rules"], category, on, insured_on=insured, service_years=service,
+		min_base=r["si_min_base"], max_base=r["si_max_base"],
+	)
+	return round(sum(c["employee_amount"] for c in out), 3), round(sum(c["employer_amount"] for c in out), 3)
 
-	def test_ksa_expat_only_hazards(self):
-		out = compute_contributions(10000, RULES["Saudi Arabia"]["social_insurance_rules"], "Expatriates")
-		self.assertEqual([(c["employee_amount"], c["employer_amount"]) for c in out], [(0, 200)])
+
+class TestSocialInsurance(unittest.TestCase):
+	def test_ksa_legacy_saudi(self):
+		self.assertEqual(si_total("Saudi Arabia", 10000, "Nationals", insured="2020-01-01"), (975, 1175))
+
+	def test_ksa_new_entrant_steps(self):
+		# insured after 3 Jul 2024: annuities 10% each from 3 Jul 2026
+		self.assertEqual(si_total("Saudi Arabia", 10000, "Nationals", insured="2025-01-01"), (1075, 1275))
+		self.assertEqual(si_total("Saudi Arabia", 10000, "Nationals", "2026-01-31", "2025-01-01"), (1025, 1225))
+		self.assertEqual(si_total("Saudi Arabia", 10000, "Nationals", "2028-08-31", "2025-01-01"), (1175, 1375))
+
+	def test_ksa_expat_hazards_floor(self):
+		self.assertEqual(si_total("Saudi Arabia", 10000, "Expatriates", insured="2020-01-01"), (0, 200))
+		self.assertEqual(si_total("Saudi Arabia", 300, "Expatriates", insured="2020-01-01"), (0, 8))
+
+	def test_law_version_needs_insured_date(self):
+		# without an insured date neither annuities version applies (no double counting)
+		self.assertEqual(si_total("Saudi Arabia", 10000, "Nationals"), (75, 275))
+
+	def test_uae_gpssa_versions(self):
+		self.assertEqual(si_total("United Arab Emirates", 15000, "Nationals", insured="2020-01-01"), (750, 1875))
+		self.assertEqual(si_total("United Arab Emirates", 15000, "Nationals", insured="2024-01-01"), (1650, 1875))
+		self.assertEqual(si_total("United Arab Emirates", 25000, "Nationals", insured="2024-01-01"), (2750, 3750))
+		self.assertEqual(si_total("United Arab Emirates", 2000, "Nationals", insured="2024-01-01"), (330, 375))
+		self.assertEqual(si_total("United Arab Emirates", 15000, "Expatriates", insured="2024-01-01"), (0, 0))
+
+	def test_qatar_cap(self):
+		self.assertEqual(si_total("Qatar", 150000, "Nationals"), (7000, 14000))
+
+	def test_kuwait_bands(self):
+		# 8% to 2,750 + 2.5% to 1,500; employer 11.5% to 2,750
+		self.assertEqual(si_total("Kuwait", 2000, "Nationals"), (197.5, 230))
+		self.assertEqual(si_total("Kuwait", 5000, "Nationals"), (257.5, 316.25))
+		self.assertEqual(si_total("Kuwait", 100, "Nationals"), (24.15, 26.45))  # KWD 230 floor
+
+	def test_bahrain(self):
+		self.assertEqual(si_total("Bahrain", 1000, "Nationals", service=5), (80, 180))
+		self.assertEqual(si_total("Bahrain", 1000, "Nationals", "2027-03-31", service=5), (80, 190))
+		self.assertEqual(si_total("Bahrain", 1000, "Expatriates", service=2), (10, 72))
+		self.assertEqual(si_total("Bahrain", 1000, "Expatriates", service=4), (10, 114))
+
+	def test_oman(self):
+		self.assertEqual(si_total("Oman", 1000, "Nationals"), (80, 145))
+		self.assertEqual(si_total("Oman", 1000, "Expatriates"), (0, 20))
+		self.assertEqual(si_total("Oman", 1000, "Expatriates", "2026-06-30"), (0, 10))
+		self.assertEqual(si_total("Oman", 1000, "Expatriates", "2028-08-31"), (0, 30))
 
 	def test_unknown_category_only_all_employees(self):
-		out = compute_contributions(1000, RULES["Bahrain"]["social_insurance_rules"], None)
+		out = compute_contributions(1000, RULES["Bahrain"]["social_insurance_rules"], None, "2026-11-30")
 		self.assertEqual({c["contribution"] for c in out}, {"SIO Unemployment", "SIO Employment Injury"})
 
 	def test_effective_dates(self):
@@ -133,6 +177,9 @@ class TestSocialInsurance(unittest.TestCase):
 		]
 		self.assertEqual(contributory_wage(earnings, {"Basic", "Housing"}, True), 12500)
 		self.assertEqual(contributory_wage(earnings, {"Basic", "Housing"}, False), 6250)
+		# per-component limit: housing counted up to 2,000 (e.g. GRSIA housing QAR 6,000)
+		self.assertEqual(contributory_wage(earnings, {"Basic": 0, "Housing": 2000}, True), 12000)
+		self.assertEqual(contributory_wage(earnings, {"Basic": 0, "Housing": 2000}, False), 6250)
 		self.assertEqual(clamp(50000, 1500, 45000), 45000)
 		self.assertEqual(clamp(1000, 1500, 45000), 1500)
 		self.assertEqual(clamp(0, 1500, 45000), 0)
@@ -188,6 +235,9 @@ ROWS = [
 		"social_security_deduction": 0,
 		"fixed_income": 8800,
 		"net_pay": 9800,
+		"overtime_pay": 600,
+		"deduction_reason_code": "04",
+		"notes": "Deductions: Salary Advance Deduction",
 	}
 ]
 HEADER = {
@@ -212,7 +262,9 @@ class TestWPS(unittest.TestCase):
 		self.assertEqual(
 			lines[0], "EDR,10012345678901,803320101,AE070331234567890123456,2026-11-01,2026-11-30,30,8800.00,1000.00,0"
 		)
-		self.assertEqual(lines[1], "SCR,1234567890123,803320101,2026-11-30,1405,112026,1,9800.00,AED,NOV26")
+		# EVP follows its EDR; housing, conveyance, medical, passage, overtime, other, leave encashment
+		self.assertEqual(lines[1], "EVP,10012345678901,803320101,0.00,0.00,0.00,0.00,600.00,400.00,0.00")
+		self.assertEqual(lines[2], "SCR,1234567890123,803320101,2026-11-30,1405,112026,1,9800.00,AED,NOV26")
 		self.assertEqual(wps.validate("UAE SIF", HEADER, ROWS), [])
 
 	def test_uae_validation(self):
@@ -224,15 +276,150 @@ class TestWPS(unittest.TestCase):
 		self.assertEqual(name, "SIF_1234567890123_QNB_20261130_1405.csv")
 		lines = content.strip().split("\r\n")
 		self.assertEqual(len(lines), 4)
+		# Payer EID blank because Payer QID is given (mutually exclusive)
+		self.assertTrue(lines[1].startswith("1234567890123,20261130,1405,,28435600000,QNB,"))
 		self.assertTrue(lines[1].endswith("202611,9800.00,1,1"))
-		self.assertTrue(lines[3].startswith("000001,28435612345,V123,Ali Hassan,QNB"))
-		self.assertIn(",M,30,9800.00,6000.00,0,4000.00,200.00,Normal Payment,", lines[3])
+		self.assertEqual(len(lines[2].split(",")), 22)
+		rec = lines[3].split(",")
+		self.assertEqual(rec[:4], ["000001", "28435612345", "", "Ali Hassan"])  # QID given, so no Visa ID
+		self.assertEqual(rec[6:14], ["M", "30", "9800.00", "6000.00", "0", "4000.00", "200.00", "Normal Payment"])
+		self.assertEqual(rec[15:20], ["2500.00", "0.00", "0.00", "600.00", "4"])
 
 	def test_other_formats(self):
 		for fmt in ("Oman WPS CSV", "Saudi Mudad CSV", "Generic Bank CSV"):
 			name, content = wps.generate(fmt, HEADER, ROWS, NOW)
-			self.assertIn("9800.00", content, fmt)
+			self.assertTrue("9800.00" in content or "9800.000" in content, fmt)
 			self.assertTrue(name.endswith(".csv"))
+
+
+	def test_bahrain_lmra_excel(self):
+		import io
+
+		from openpyxl import load_workbook
+
+		row = dict(ROWS[0], social_allowance=50, net_pay=980.125, variable_income=100)
+		name, content = wps.generate("Bahrain LMRA Excel", dict(HEADER, currency="BHD"), [row], NOW)
+		self.assertEqual(name, "WPS_Salary_File_1234567890123_202611.xlsx")
+		ws = load_workbook(io.BytesIO(content))["WPS - Salary File"]
+		rows = list(ws.iter_rows(values_only=True))
+		self.assertEqual(list(rows[0]), wps.LMRA_COLUMNS)
+		self.assertEqual(
+			list(rows[1]),
+			["28435612345", "Ali Hassan", "AE070331234567890123456", "BHD", 830.125, 50, 100, 980.125, 11, 2026],
+		)
+		self.assertEqual(wps.validate("Bahrain LMRA Excel", HEADER, [row]), [])
+		self.assertEqual(len(wps.validate("Bahrain LMRA Excel", HEADER, [row] * 1001)), 1)
+
+
+	def test_uae_without_evp(self):
+		_name, content = wps.generate("UAE SIF", dict(HEADER, include_evp=0), ROWS, NOW)
+		self.assertNotIn("EVP", content)
+
+	def test_kuwait_bank_excel(self):
+		import io
+
+		from openpyxl import load_workbook
+
+		kw = dict(ROWS[0], iban="KW81CBKU0000000000001234560101")
+		nbk = dict(ROWS[0], iban="KW36NBOK0000000000000007000006", net_pay=568.5)
+		header = dict(HEADER, company_name="Gulf Demo Kuwait WLL", employer_iban="KW02ABKK0000000000001299123456")
+		name, content = wps.generate("Kuwait Bank Salary Excel", header, [kw, nbk], NOW)
+		self.assertEqual(name, "SALARY_1234567890123_202611.xlsx")
+		rows = list(load_workbook(io.BytesIO(content))["Employee_Salary_Details"].iter_rows(values_only=True))
+		self.assertEqual(rows[0][:2], ("Company Name", "Gulf Demo Kuwait WLL"))
+		self.assertEqual(rows[2][:2], ("Record Count", 2))
+		self.assertEqual(rows[3][:2], ("Total Amount", 10368.5))
+		self.assertEqual(rows[5], ("IBAN Number", "Employee Name", "Civil ID", "Type", "Amount", "Bank Code"))
+		self.assertEqual(rows[6], ("KW81CBKU0000000000001234560101", "ALI HASSAN", "28435612345", "SAL", 9800, None))
+		self.assertEqual(rows[7][-1], 1)  # NBK
+
+	def test_oman_wps(self):
+		name, content = wps.generate("Oman WPS CSV", dict(HEADER, payer_id=""), ROWS, NOW)
+		self.assertEqual(name, "SIF_1234567890123_QNB_20261130_001.csv")
+		lines = content.strip().split("\r\n")
+		self.assertTrue(lines[1].endswith(",2026,11,9800.000,1,Salary"))
+		rec = lines[3].split(",")
+		self.assertEqual(rec[0:3], ["C", "28435612345", "HR-EMP-0001"])
+		# Net = Basic + Extra - Deductions - Social security
+		self.assertEqual(rec[8:14], ["9800.000", "6000.000", "0", "4000.000", "200.000", "0.000"])
+		zero = dict(ROWS[0], net_pay=0, notes="")
+		self.assertEqual(len(wps.validate("Oman WPS CSV", HEADER, [zero])), 1)
+
+
+from gulf_hr_compliance.compliance.payroll_checks import deduction_breach, minimum_wage_breaches  # noqa: E402
+from gulf_hr_compliance.compliance.separation import separation_terms  # noqa: E402
+from gulf_hr_compliance.compliance.utils import active_target, nationalisation_weight  # noqa: E402
+from gulf_hr_compliance.compliance.wps_tracking import wps_due_date, wps_status  # noqa: E402
+from gulf_hr_compliance.gulf_hr_compliance.report.government_fees_forecast.government_fees_forecast import fee_cost  # noqa: E402
+from gulf_hr_compliance.gulf_hr_compliance.report.omani_increment_planner.omani_increment_planner import (  # noqa: E402
+	increment_for_score,
+)
+
+
+class TestSection3(unittest.TestCase):
+	def test_minimum_wage(self):
+		uae = RULES["United Arab Emirates"]["minimum_wage_rules"]
+		self.assertEqual(len(minimum_wage_breaches(5000, 3000, uae, "Nationals", "2026-11-30")), 1)
+		self.assertEqual(minimum_wage_breaches(5000, 3000, uae, "Expatriates", "2026-11-30"), [])
+		self.assertEqual(minimum_wage_breaches(5000, 3000, uae, "Nationals", "2025-12-31"), [])
+		oman = RULES["Oman"]["minimum_wage_rules"]
+		self.assertEqual(len(minimum_wage_breaches(330, 200, oman, "Nationals", "2026-11-30")), 1)  # basic < 225
+		self.assertEqual(deduction_breach(1000, 600, 50)[:16], "Deductions are 6")
+		self.assertIsNone(deduction_breach(1000, 400, 50))
+
+	def test_wps_deadline(self):
+		self.assertEqual(wps_due_date(date(2026, 11, 30), 1), date(2026, 12, 1))
+		self.assertIsNone(wps_due_date(date(2026, 11, 30), 0))
+		due = date(2026, 12, 1)
+		self.assertEqual(wps_status(due, True, None, date(2026, 11, 30)), "Generated")
+		self.assertEqual(wps_status(due, False, None, date(2026, 12, 2)), "Overdue")
+		self.assertEqual(wps_status(due, True, date(2026, 12, 1), date(2026, 12, 5)), "Submitted")
+		self.assertEqual(wps_status(due, True, date(2026, 12, 3), date(2026, 12, 5)), "Submitted Late")
+
+	def test_separation(self):
+		ksa, qa, om = RULES["Saudi Arabia"], RULES["Qatar"], RULES["Oman"]
+		self.assertEqual(separation_terms(ksa, "Termination by Employer", 3)["notice_days"], 60)
+		t = separation_terms(ksa, "Resignation", 3)
+		self.assertEqual((t["notice_days"], t["settlement_days"]), (30, 14))
+		self.assertEqual(separation_terms(qa, "Resignation", 1)["notice_days"], 30)
+		self.assertEqual(separation_terms(qa, "Resignation", 3)["notice_days"], 60)
+		self.assertEqual(separation_terms(qa, "Resignation without Required Notice", 3)["gratuity_reason"],
+						 "Dismissal - Gratuity Forfeited")
+		self.assertEqual(separation_terms(ksa, "Resignation without Required Notice", 3)["gratuity_reason"], "Resignation")
+		self.assertEqual(separation_terms(om, "Termination by Employer", 3, "Daily")["notice_days"], 15)
+
+	def test_nationalisation(self):
+		w = RULES["Saudi Arabia"]["nationalisation_weights"]
+		self.assertEqual(nationalisation_weight(4500, w, "2026-11-30"), 1)
+		self.assertEqual(nationalisation_weight(3500, w, "2026-11-30"), 0.5)
+		self.assertEqual(nationalisation_weight(2500, w, "2026-11-30"), 0)
+		self.assertEqual(nationalisation_weight(4500, w, "2027-06-01"), 0.5)  # threshold rises to 5,000
+		self.assertEqual(nationalisation_weight(4500, w, "2026-11-30", part_time=True, part_time_weight=0.5), 0.5)
+		self.assertEqual(nationalisation_weight(9000, w, "2026-11-30", registered=False, require_registered=True), 0)
+		uae = RULES["United Arab Emirates"]["nationalisation_weights"]
+		self.assertEqual(nationalisation_weight(5000, uae, "2026-06-30"), 1)
+		self.assertEqual(nationalisation_weight(5000, uae, "2026-07-01"), 0)
+		t = RULES["United Arab Emirates"]["nationalisation_targets"]
+		self.assertEqual(active_target(t, "2026-05-01")["target_percent"], 9)
+		self.assertEqual(active_target(t, "2026-07-01")["target_percent"], 10)
+		self.assertEqual(active_target(t, "2027-03-01")["target_percent"], 10)
+
+	def test_fees_and_increments(self):
+		fees = RULES["Bahrain"]["government_fees"]
+		counts = {"Expatriates": 4, "Nationals": 3}
+		monthly = {f["fee_name"]: fee_cost(f, counts, "2026-11-30")[1] for f in fees if fee_cost(f, counts, "2026-11-30")[0]}
+		self.assertEqual(monthly, {"LMRA Work Permit Fee": 35, "LMRA Healthcare Fee": 30, "LMRA Monthly Fee (1-5 expatriates)": 30})
+		self.assertEqual(fee_cost(fees[3], {"Expatriates": 7}, "2026-11-30"), (7, 87.5))
+		rules = RULES["Oman"]["increment_rules"]
+		self.assertEqual(increment_for_score(4.6, rules)["increment_percent"], 5)
+		self.assertEqual(increment_for_score(3.0, rules)["increment_percent"], 3)
+		self.assertIsNone(increment_for_score(None, rules))
+
+	def test_oman_savings_scheme_on_basic(self):
+		out = compute_contributions(1500, RULES["Oman"]["social_insurance_rules"], "Expatriates", "2027-08-31",
+									max_base=3000, basic_wage=1000)
+		saving = [c for c in out if c["contribution"] == "SPF Expatriate Savings Scheme"][0]
+		self.assertEqual(saving["employer_amount"], 90)
 
 
 if __name__ == "__main__":

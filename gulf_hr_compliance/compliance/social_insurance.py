@@ -7,13 +7,34 @@ configured component) and the totals are stored on the slip for reporting.
 from gulf_hr_compliance.compliance.utils import category_matches
 
 
-def contributory_wage(earnings: list[dict], components: set[str], full_month: bool) -> float:
-	total = 0.0
+def contributory_wage(earnings: list[dict], components, full_month: bool) -> float:
+	"""Sum of the wage-base components on a slip.
+
+	`components` is a set of names, or a dict {name: monthly limit} where a limit of 0 means
+	no limit (e.g. Qatar GRSIA counts housing only up to QAR 6,000). Additional Salary rows
+	are ignored. Pure function.
+	"""
+	limits = components if isinstance(components, dict) else dict.fromkeys(components, 0)
+	per_component = {}
 	for row in earnings:
-		if row.get("salary_component") not in components or row.get("additional_salary"):
+		name = row.get("salary_component")
+		if name not in limits or row.get("additional_salary"):
 			continue
 		amount = row.get("default_amount") if full_month else row.get("amount")
-		total += float(amount or row.get("amount") or 0)
+		per_component[name] = per_component.get(name, 0.0) + float(amount or row.get("amount") or 0)
+	return sum(min(v, float(limits[k])) if limits[k] else v for k, v in per_component.items())
+
+
+def wage_by_category(doc, category: str, full_month: bool = True) -> float:
+	"""Full-month earnings of a slip whose components have the given WPS Earning Category."""
+	import frappe
+
+	total = 0.0
+	for row in doc.earnings:
+		if row.additional_salary:
+			continue
+		if (frappe.get_cached_value("Salary Component", row.salary_component, "gulf_wps_category") or "") == category:
+			total += float((row.default_amount if full_month else row.amount) or row.amount or 0)
 	return total
 
 
@@ -25,26 +46,79 @@ def clamp(value: float, minimum: float | None, maximum: float | None) -> float:
 	return value
 
 
-def compute_contributions(base: float, rules: list[dict], category: str | None, on_date=None) -> list[dict]:
+def _date(value):
+	return str(value)[:10] if value else None
+
+
+def rule_applies(
+	rule: dict, category: str | None, on_date=None, insured_on=None, wage=0.0, service_years=None, nationality=None
+) -> bool:
+	"""Whether one contribution rule covers this employee for this period. Pure function.
+
+	Empty conditions always pass. Dates are compared as ISO strings; *_to / *_before bounds
+	are exclusive except to_date (the last effective day).
+	"""
+	if not category_matches(rule.get("applies_to"), category):
+		return False
+	if rule.get("nationality") and rule["nationality"] != nationality:
+		return False
+	on_date, insured_on = _date(on_date), _date(insured_on)
+	if on_date and rule.get("from_date") and _date(rule["from_date"]) > on_date:
+		return False
+	if on_date and rule.get("to_date") and _date(rule["to_date"]) < on_date:
+		return False
+	if rule.get("insured_from") or rule.get("insured_before"):
+		if not insured_on:
+			return False  # law-version rules need the insured date; never apply both versions
+		if rule.get("insured_from") and insured_on < _date(rule["insured_from"]):
+			return False
+		if rule.get("insured_before") and insured_on >= _date(rule["insured_before"]):
+			return False
+	if rule.get("wage_from") and wage < float(rule["wage_from"]):
+		return False
+	if rule.get("wage_to") and wage >= float(rule["wage_to"]):
+		return False
+	if service_years is not None:
+		if rule.get("service_years_from") and service_years < float(rule["service_years_from"]):
+			return False
+		if rule.get("service_years_to") and service_years >= float(rule["service_years_to"]):
+			return False
+	return True
+
+
+def compute_contributions(
+	base: float,
+	rules: list[dict],
+	category: str | None,
+	on_date=None,
+	insured_on=None,
+	service_years=None,
+	min_base=None,
+	max_base=None,
+	nationality=None,
+	basic_wage=None,
+) -> list[dict]:
 	"""Applicable contributions for one employee. Pure function.
 
-	on_date is compared with each rule's from_date / to_date (date objects or ISO strings).
+	`base` is the raw contributory wage. Each rule is evaluated on the wage clamped to the
+	country limits (min_base / max_base) unless the rule sets its own limits. Rules marked
+	basic_wage_only use `basic_wage` instead.
 	"""
+	country_base = clamp(base, min_base, max_base)
 	out = []
 	for rule in rules:
-		if not category_matches(rule.get("applies_to"), category):
+		if not rule_applies(rule, category, on_date, insured_on, country_base, service_years, nationality):
 			continue
-		if on_date and rule.get("from_date") and str(rule["from_date"]) > str(on_date):
-			continue
-		if on_date and rule.get("to_date") and str(rule["to_date"]) < str(on_date):
-			continue
-		ee = base * float(rule.get("employee_rate") or 0) / 100
-		er = base * float(rule.get("employer_rate") or 0) / 100
+		raw = float(basic_wage or 0) if rule.get("basic_wage_only") else base
+		rule_base = clamp(raw, rule.get("min_base") or min_base, rule.get("max_base") or max_base)
+		ee = rule_base * float(rule.get("employee_rate") or 0) / 100
+		er = rule_base * float(rule.get("employer_rate") or 0) / 100
 		if ee or er:
 			out.append(
 				{
 					"contribution": rule.get("contribution_name"),
 					"salary_component": rule.get("salary_component"),
+					"base": rule_base,
 					"employee_amount": ee,
 					"employer_amount": er,
 				}
@@ -57,7 +131,7 @@ def compute_contributions(base: float, rules: list[dict], category: str | None, 
 
 def apply_social_insurance(doc, method=None):
 	import frappe
-	from frappe.utils import flt
+	from frappe.utils import date_diff, flt
 
 	from gulf_hr_compliance.compliance.utils import get_country_rule_for_company, get_employee_category
 
@@ -75,11 +149,29 @@ def apply_social_insurance(doc, method=None):
 	base = 0.0
 	contributions = []
 	if not excluded:
-		components = {c.salary_component for c in rule.social_insurance_base_components}
-		base = contributory_wage([r.as_dict() for r in doc.earnings], components, rule.si_base_on_full_month)
-		base = clamp(base, rule.si_min_base, rule.si_max_base)
+		components = {c.salary_component: c.max_amount for c in rule.social_insurance_base_components}
+		raw = contributory_wage([r.as_dict() for r in doc.earnings], components, rule.si_base_on_full_month)
+		emp = frappe.get_cached_value(
+			"Employee",
+			doc.employee,
+			["gulf_social_insurance_start_date", "date_of_joining", "gulf_nationality"],
+			as_dict=True,
+		)
+		service_years = (
+			date_diff(doc.end_date, emp.date_of_joining) / 365.0 if emp.date_of_joining else None
+		)
+		base = clamp(raw, rule.si_min_base, rule.si_max_base)
 		contributions = compute_contributions(
-			base, [r.as_dict() for r in rule.social_insurance_rules], category, doc.end_date
+			raw,
+			[r.as_dict() for r in rule.social_insurance_rules],
+			category,
+			on_date=doc.end_date,
+			insured_on=emp.gulf_social_insurance_start_date or emp.date_of_joining,
+			service_years=service_years,
+			min_base=rule.si_min_base,
+			max_base=rule.si_max_base,
+			nationality=emp.gulf_nationality,
+			basic_wage=wage_by_category(doc, "Basic"),
 		)
 
 	per_component = {}
