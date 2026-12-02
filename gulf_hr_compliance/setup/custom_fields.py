@@ -75,6 +75,20 @@ CUSTOM_FIELDS = {
 		 "insert_after": "gulf_variable_pay_type", "depends_on": "eval:doc.type=='Deduction'",
 		 "description": "Qatar WPS deduction reason code. Empty = 99 (Other, with the component names as notes)"},
 	],
+	"Additional Salary": [
+		{"fieldname": "gulf_overtime_section", "fieldtype": "Section Break", "label": "Overtime Hours (Gulf)",
+		 "insert_after": "overwrite_salary_structure_amount", "collapsible": 1,
+		 "description": "Enter hours to price overtime from the Gulf Country Rule and check the legal limits"},
+		{"fieldname": "gulf_overtime_hours", "fieldtype": "Float", "label": "Overtime Hours",
+		 "insert_after": "gulf_overtime_section"},
+		{"fieldname": "gulf_overtime_type", "fieldtype": "Select", "label": "Overtime Type",
+		 "options": "Normal\nNight\nRest Day\nPublic Holiday", "default": "Normal", "insert_after": "gulf_overtime_hours"},
+		{"fieldname": "gulf_overtime_days", "fieldtype": "Int", "label": "Days Worked", "default": "1",
+		 "insert_after": "gulf_overtime_type", "description": "Number of days these hours were spread over"},
+		{"fieldname": "gulf_overtime_cb", "fieldtype": "Column Break", "insert_after": "gulf_overtime_days"},
+		{"fieldname": "gulf_overtime_calculation", "fieldtype": "Small Text", "label": "Calculation", "read_only": 1,
+		 "insert_after": "gulf_overtime_cb"},
+	],
 	"Salary Slip": [
 		# Net Pay Info tab, after the net pay figures. Anchored on a field that is followed by a
 		# Section Break: v16 moves a custom section forward to the next Section Break, past tabs.

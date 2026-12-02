@@ -22,7 +22,11 @@
   "overtime_rate_night",
   "overtime_rate_rest_day",
   "overtime_rate_public_holiday",
+  "overtime_wage_basis",
   "max_overtime_hours_per_day",
+  "max_overtime_hours_per_year",
+  "max_total_daily_hours",
+  "overtime_notes",
   "night_start",
   "night_end",
   "sb_pay",
@@ -635,11 +639,36 @@
    "fieldname": "increment_notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "default": "Basic",
+   "description": "KSA Art. 107: hourly wage plus the premium on the hourly basic wage",
+   "fieldname": "overtime_wage_basis",
+   "fieldtype": "Select",
+   "label": "Overtime Priced On",
+   "options": "Basic\nGross\nGross + Premium on Basic"
+  },
+  {
+   "description": "0 = no annual limit",
+   "fieldname": "max_overtime_hours_per_year",
+   "fieldtype": "Float",
+   "label": "Max Overtime Hours / Year"
+  },
+  {
+   "description": "e.g. Oman 12, Bahrain 10. 0 = not checked",
+   "fieldname": "max_total_daily_hours",
+   "fieldtype": "Float",
+   "label": "Max Total Hours / Day (incl. Overtime)"
+  },
+  {
+   "fieldname": "overtime_notes",
+   "fieldtype": "Small Text",
+   "label": "Overtime Notes"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-02 10:00:00.000000",
+ "modified": "2026-12-02 15:05:00.000000",
  "modified_by": "Administrator",
  "module": "Gulf HR Compliance",
  "name": "Gulf Country Rule",

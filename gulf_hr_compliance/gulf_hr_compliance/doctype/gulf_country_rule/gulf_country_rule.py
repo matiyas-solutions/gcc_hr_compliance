@@ -20,6 +20,57 @@ class GulfCountryRule(Document):
 			if row.from_date and row.to_date and row.from_date > row.to_date:
 				frappe.throw(_("Contribution row {0}: Effective From is after Effective Till").format(row.idx))
 
+	def onload(self):
+		self.set_onload("has_overtime_slip", bool(frappe.db.exists("DocType", "Overtime Slip")))
+
+	@frappe.whitelist()
+	def create_overtime_types(self):
+		"""HRMS 16: Overtime Types with this country's multipliers and daily limit."""
+		frappe.only_for(("HR Manager", "System Manager"))
+		if not frappe.db.exists("DocType", "Overtime Type"):
+			frappe.throw(_("Overtime Types need Frappe HR version 16 or later"))
+		component = frappe.db.get_single_value("Gulf HR Settings", "overtime_salary_component")
+		if not component:
+			frappe.throw(_("Set the Overtime Earning Component in Gulf HR Settings"))
+
+		fixed = ("Basic",) if self.overtime_wage_basis == "Basic" else (
+			"Basic", "Housing", "Transport", "Food", "Social Allowance", "Other Fixed"
+		)
+		components = frappe.get_all(
+			"Salary Component",
+			filters={"type": "Earning", "disabled": 0, "gulf_wps_category": ("in", fixed)},
+			pluck="name",
+		)
+		if not components:
+			frappe.throw(_("Set the WPS Earning Category on your salary components first"))
+
+		done = []
+		for label, rate in (("Normal", self.overtime_rate), ("Night", self.overtime_rate_night or self.overtime_rate)):
+			name = f"{self.country} - {label}"
+			doc = frappe.get_doc("Overtime Type", name) if frappe.db.exists("Overtime Type", name) else frappe.new_doc("Overtime Type")
+			if doc.is_new():
+				doc.name = name
+				doc.flags.name_set = True
+			doc.update(
+				{
+					"overtime_salary_component": component,
+					"overtime_calculation_method": "Salary Component Based",
+					"standard_multiplier": flt(rate) or 1,
+					"applicable_for_weekend": 1,
+					"weekend_multiplier": flt(self.overtime_rate_rest_day) or flt(rate) or 1,
+					"applicable_for_public_holiday": 1,
+					"public_holiday_multiplier": flt(self.overtime_rate_public_holiday)
+					or flt(self.overtime_rate_rest_day)
+					or flt(rate)
+					or 1,
+					"maximum_overtime_hours_allowed": flt(self.max_overtime_hours_per_day),
+				}
+			)
+			doc.set("applicable_salary_component", [{"salary_component": c} for c in components])
+			doc.save()
+			done.append(doc.name)
+		return done
+
 	def on_update(self):
 		frappe.clear_document_cache(self.doctype, self.name)
 

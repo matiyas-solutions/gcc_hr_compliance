@@ -422,5 +422,33 @@ class TestSection3(unittest.TestCase):
 		self.assertEqual(saving["employer_amount"], 90)
 
 
+from gulf_hr_compliance.compliance.overtime import limit_breaches, overtime_amount, spread  # noqa: E402
+
+
+class TestOvertime(unittest.TestCase):
+	def test_pricing_by_country(self):
+		uae = RULES["United Arab Emirates"]
+		# basic 6,000: hourly 6000/30/8 = 25; normal 1.25 -> 31.25 x 4 h = 125
+		self.assertEqual(overtime_amount(4, "Normal", 6000, 10000, uae)[0], 125)
+		self.assertEqual(overtime_amount(2, "Night", 6000, 10000, uae)[0], 75)  # 1.5
+		ksa = RULES["Saudi Arabia"]
+		# KSA: hourly gross 10000/240 + 0.5 x hourly basic 6000/240 = 41.667 + 12.5
+		self.assertAlmostEqual(overtime_amount(1, "Normal", 6000, 10000, ksa)[0], 54.167, places=3)
+		kw = RULES["Kuwait"]
+		self.assertAlmostEqual(overtime_amount(1, "Public Holiday", 600, 1200, kw)[0], 10, places=3)  # gross x 2
+		om = RULES["Oman"]
+		self.assertAlmostEqual(overtime_amount(1, "Rest Day", 480, 800, om)[0], 4, places=3)  # basic x 2
+
+	def test_limits(self):
+		uae, kw, om = RULES["United Arab Emirates"], RULES["Kuwait"], RULES["Oman"]
+		self.assertEqual(limit_breaches([2, 2, 1.5], 40, uae), [])
+		self.assertEqual(len(limit_breaches([3, 2], 40, uae)), 1)  # 3 h > 2 h/day
+		self.assertEqual(len(limit_breaches([2], 181, kw)), 1)  # Kuwait 180 h a year
+		self.assertEqual(limit_breaches([4], 100, om), [])  # Oman 8 + 4 = 12
+		self.assertEqual(len(limit_breaches([4.5], 100, om)), 2)  # over 4 h/day and over 12 h total
+		self.assertEqual(spread(9, 3), [3, 3, 3])
+		self.assertEqual(spread(5, 0), [5])
+
+
 if __name__ == "__main__":
 	unittest.main()

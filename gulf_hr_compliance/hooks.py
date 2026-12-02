@@ -55,6 +55,13 @@ doc_events = {
 	"Employee": {
 		"validate": "gulf_hr_compliance.compliance.utils.set_employee_nationality_category",
 	},
+	"Additional Salary": {
+		"validate": "gulf_hr_compliance.compliance.overtime.apply_overtime_hours",
+	},
+	# HRMS 16 only (the DocType does not exist on 15, so this never fires there)
+	"Overtime Slip": {
+		"validate": "gulf_hr_compliance.compliance.overtime.validate_overtime_slip",
+	},
 	"Salary Slip": {
 		"validate": [
 			"gulf_hr_compliance.compliance.social_insurance.apply_social_insurance",
