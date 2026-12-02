@@ -63,9 +63,9 @@ def execute(filters=None):
 				"hours": flt(r["hours"], 2),
 				"days_worked": len(r["days"]),
 				"max_day": flt(max(r["days"]) if r["days"] else 0, 2),
-				"day_limit": flt(rule.max_overtime_hours_per_day) if rule else 0,
+				"day_limit": flt(rule.max_overtime_hours_per_day) or None if rule else None,  # blank = no limit
 				"year_to_date": flt(year_to_date[r["employee"]], 2),
-				"year_limit": flt(rule.max_overtime_hours_per_year) if rule else 0,
+				"year_limit": flt(rule.max_overtime_hours_per_year) or None if rule else None,
 				"status": "Over Limit" if breaches else "Within Limits",
 				"detail": "; ".join(breaches),
 			}
