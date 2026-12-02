@@ -219,12 +219,37 @@ def make_company(country, cfg):
 	company.update(cfg["wps"])
 	company.gulf_wps_employer_iban = make_iban(country, 1299123456)
 	company.default_holiday_list = make_holiday_list(name, cfg["weekend"])
+	assign_holiday_list(name, company.default_holiday_list)
 	if not company.default_payroll_payable_account:
 		company.default_payroll_payable_account = frappe.db.get_value(
 			"Account", {"company": name, "account_name": "Payroll Payable"}
 		)
+	# HRMS v16 requires the payroll payable account to be of type Payable
+	if company.default_payroll_payable_account and not frappe.db.get_value(
+		"Account", company.default_payroll_payable_account, "account_type"
+	):
+		frappe.db.set_value("Account", company.default_payroll_payable_account, "account_type", "Payable")
 	company.save()
 	return name
+
+
+def assign_holiday_list(company, holiday_list):
+	"""HRMS v16 resolves holidays through Holiday List Assignment, not the company default."""
+	if not frappe.db.exists("DocType", "Holiday List Assignment"):
+		return
+	if frappe.db.exists(
+		"Holiday List Assignment", {"applicable_for": "Company", "assigned_to": company, "docstatus": 1}
+	):
+		return
+	frappe.get_doc(
+		{
+			"doctype": "Holiday List Assignment",
+			"applicable_for": "Company",
+			"assigned_to": company,
+			"holiday_list": holiday_list,
+			"from_date": "2026-01-01",
+		}
+	).insert().submit()
 
 
 def make_holiday_list(company, weekend):
@@ -481,6 +506,7 @@ def make_payroll(company, cfg, employees):
 	# one week of unpaid leave in October for the second expatriate
 	lwp_emp = employees[4]
 	if not frappe.db.exists("Leave Application", {"employee": lwp_emp.name, "leave_type": "Leave Without Pay"}):
+		frappe.db.savepoint("demo_lwp")
 		try:
 			frappe.get_doc(
 				{
@@ -496,7 +522,7 @@ def make_payroll(company, cfg, employees):
 				}
 			).insert().submit()
 		except Exception as e:
-			frappe.db.rollback()
+			frappe.db.rollback(save_point="demo_lwp")
 			log(f"  leave without pay skipped: {e}")
 
 	unit = cfg["salary"][0]
@@ -681,4 +707,41 @@ def rebuild_demo_payroll():
 			frappe.delete_doc("Payroll Entry", name, force=True)
 		frappe.db.commit()
 		log(f"cleared payroll for {company}")
+	create_demo_data()
+
+
+def setup_demo_site(company="Matiyas Solutions LLC", abbr="MSL", country="Oman", currency="OMR",
+					timezone="Asia/Muscat", admin_email="hr.admin@example.com", admin_password=None):
+	"""Fresh site in one step: finish the setup wizard, then load the demo data for all six
+	Gulf countries. Safe to re-run. The setup wizard creates an HR admin user; pass
+	admin_password to choose it, otherwise one is generated and printed.
+
+		bench --site <site> execute gulf_hr_compliance.setup.demo.setup_demo_site \
+			--kwargs "{'admin_password': '...'}"
+	"""
+	from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
+
+	frappe.flags.mute_emails = True
+	if not frappe.is_setup_complete():
+		admin_password = admin_password or frappe.generate_hash(length=12)
+		year = getdate(today()).year
+		setup_complete(
+			{
+				"language": "English",
+				"country": country,
+				"timezone": timezone,
+				"currency": currency,
+				"full_name": "Gulf HR Admin",
+				"email": admin_email,
+				"password": admin_password,
+				"company_name": company,
+				"company_abbr": abbr,
+				"chart_of_accounts": "Standard",
+				"fy_start_date": f"{year}-01-01",
+				"fy_end_date": f"{year}-12-31",
+				"setup_demo": 0,
+			}
+		)
+		frappe.db.commit()
+		log(f"setup wizard complete: {company} ({country}); HR admin login {admin_email} / {admin_password}")
 	create_demo_data()

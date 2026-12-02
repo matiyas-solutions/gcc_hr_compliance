@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Gulf HR Compliance contributors
+# Copyright (c) 2026, Matiyas Solutions LLP
 # For license information, please see license.txt
 
 """Monthly and annual cost of government fees per company (KSA expat levy, Bahrain LMRA

@@ -1,17 +1,29 @@
 app_name = "gulf_hr_compliance"
 app_title = "Gulf HR Compliance"
-app_publisher = "Matiyas"
+app_publisher = "Matiyas Solutions LLP"
 app_description = "HR compliance for GCC countries (UAE, KSA, Qatar, Kuwait, Bahrain, Oman) on Frappe HR"
 app_email = "business@matiyas.com"
 app_license = "mit"
 required_apps = ["frappe/erpnext", "frappe/hrms"]
 
+# v16 moved desk routes from /app to /desk; the same code base runs on both
+try:
+	from frappe import __version__ as _frappe_version
+
+	_desk = "/desk" if int(_frappe_version.split(".")[0]) >= 16 else "/app"
+except Exception:
+	_desk = "/app"
+
+app_logo_url = "/assets/gulf_hr_compliance/images/gulf-hr-compliance-logo.svg"
+app_home = f"{_desk}/gulf-hr-compliance"
+
 add_to_apps_screen = [
 	{
 		"name": "gulf_hr_compliance",
-		"logo": "/assets/hrms/images/frappe-hr-logo.svg",
+		"logo": app_logo_url,
 		"title": "Gulf HR Compliance",
-		"route": "/app/gulf-hr-compliance",
+		"route": app_home,
+		"has_permission": "gulf_hr_compliance.compliance.utils.check_app_permission",
 	}
 ]
 

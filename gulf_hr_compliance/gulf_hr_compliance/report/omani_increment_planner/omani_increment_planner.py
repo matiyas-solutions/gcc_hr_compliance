@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Gulf HR Compliance contributors
+# Copyright (c) 2026, Matiyas Solutions LLP
 # For license information, please see license.txt
 
 """Statutory annual increment plan (e.g. Oman Ministerial Decision 317/2025: Omanis get

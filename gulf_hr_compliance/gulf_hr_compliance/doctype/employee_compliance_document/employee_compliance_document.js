@@ -1,4 +1,4 @@
-// Copyright (c) 2026, Gulf HR Compliance contributors
+// Copyright (c) 2026, Matiyas Solutions LLP
 // For license information, please see license.txt
 
 frappe.ui.form.on("Employee Compliance Document", {

@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Gulf HR Compliance contributors
+# Copyright (c) 2026, Matiyas Solutions LLP
 # For license information, please see license.txt
 
 """Emiratisation / Saudization / Qatarization / Kuwaitization / Bahrainization /
@@ -42,12 +42,11 @@ def execute(filters=None):
 	emp_filters = {"date_of_joining": ("<=", as_on)}
 	if filters.company:
 		emp_filters["company"] = filters.company
-	employees = frappe.get_all(
-		"Employee",
-		filters=emp_filters,
-		fields=["name", "company", "branch", "department", "designation", "gulf_nationality", "status",
-				"relieving_date", "employment_type", "gulf_contract_registered"],
-	)
+	fields = ["name", "company", "branch", "department", "designation", "gulf_nationality", "status",
+			  "relieving_date", "gulf_contract_registered"]
+	if frappe.get_meta("Employee").has_field("employment_type"):  # added by HRMS as a custom field in v16
+		fields.append("employment_type")
+	employees = frappe.get_all("Employee", filters=emp_filters, fields=fields)
 	employees = [
 		e for e in employees
 		if (e.status == "Active" and not e.relieving_date) or (e.relieving_date and getdate(e.relieving_date) > as_on)
@@ -127,7 +126,7 @@ def employee_weight(emp, rule, wage: dict, as_on) -> float:
 		flt(basis),
 		weights,
 		as_on,
-		part_time="part" in (emp.employment_type or "").lower(),
+		part_time="part" in (emp.get("employment_type") or "").lower(),
 		part_time_weight=rule.part_time_weight or 1,
 		registered=bool(emp.gulf_contract_registered),
 		require_registered=bool(rule.count_only_registered_contracts),

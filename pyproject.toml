@@ -1,7 +1,7 @@
 [project]
 name = "gulf_hr_compliance"
 authors = [
-    { name = "Matiyas", email = "business@matiyas.com" }
+    { name = "Matiyas Solutions LLP", email = "business@matiyas.com" }
 ]
 description = "HR compliance for GCC countries (UAE, KSA, Qatar, Kuwait, Bahrain, Oman) on Frappe HR"
 requires-python = ">=3.10"
@@ -16,13 +16,13 @@ requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
 
 [tool.bench.frappe-dependencies]
-frappe = ">=15.0.0,<16.0.0"
-erpnext = ">=15.0.0,<16.0.0"
-hrms = ">=15.0.0,<16.0.0"
+frappe = ">=15.0.0,<17.0.0"
+erpnext = ">=15.0.0,<17.0.0"
+hrms = ">=15.0.0,<17.0.0"
 
 [tool.ruff]
 line-length = 110
-target-version = "py310"
+target-version = "py310"  # runs on 3.10-3.14 (Frappe 15 and 16)
 
 [tool.ruff.format]
 quote-style = "double"
