@@ -49,6 +49,7 @@ class GulfCountryRule(Document):
 					"max_continuous_days_allowed": row.max_continuous_days,
 					"applicable_after": row.applicable_after,
 					"is_carry_forward": row.is_carry_forward,
+					"maximum_carry_forwarded_leaves": row.max_carry_forward if row.is_carry_forward else 0,
 					"include_holiday": row.include_holiday,
 				}
 			).insert()

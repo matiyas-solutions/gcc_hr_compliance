@@ -2,7 +2,7 @@
  "actions": [],
  "allow_rename": 0,
  "autoname": "naming_series:",
- "creation": "2026-11-30 10:00:00.000000",
+ "creation": "2026-11-30 19:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -41,6 +41,9 @@
   "gratuity_amount",
   "calculation_note",
   "sb_pay",
+  "notice_required_days",
+  "final_settlement_due_date",
+  "cb5",
   "additional_salary",
   "remarks",
   "amended_from"
@@ -154,7 +157,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Separation Reason",
-   "options": "Termination by Employer\nEnd of Fixed-Term Contract\nResignation\nResignation - Statutory Exception (Full Entitlement)\nRetirement\nDeath\nDisability\nDismissal - Gratuity Forfeited",
+   "options": "Termination by Employer\nEnd of Fixed-Term Contract\nResignation\nResignation - Statutory Exception (Full Entitlement)\nResignation without Required Notice\nRetirement\nDeath\nDisability\nDismissal - Gratuity Forfeited",
    "reqd": 1
   },
   {
@@ -280,7 +283,24 @@
   {
    "fieldname": "sb_pay",
    "fieldtype": "Section Break",
-   "label": "Payment"
+   "label": "Notice & Payment"
+  },
+  {
+   "fieldname": "notice_required_days",
+   "fieldtype": "Int",
+   "label": "Statutory Notice (Days)",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "final_settlement_due_date",
+   "fieldtype": "Date",
+   "label": "Final Settlement Due By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb5",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "additional_salary",
@@ -308,7 +328,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-30 10:00:00.000000",
+ "modified": "2026-11-30 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Gulf HR Compliance",
  "name": "Gulf Gratuity Calculation",

@@ -4,10 +4,11 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import date_diff, flt, now_datetime
+from frappe.utils import date_diff, flt, getdate, now_datetime, today
 
 from gulf_hr_compliance.compliance import wps
 from gulf_hr_compliance.compliance.utils import get_country_rule_for_company
+from gulf_hr_compliance.compliance.wps_tracking import period_net_pay, wps_due_date, wps_status
 
 HEADER_FIELDS = (
 	"employer_id",
@@ -30,12 +31,32 @@ class WPSPayrollFile(Document):
 		self.country = rule.name if rule else None
 		if not self.wps_format:
 			self.wps_format = (rule and rule.wps_format) or "Generic Bank CSV"
-		if not self.currency:
-			self.currency = (rule and rule.currency) or frappe.get_cached_value(
-				"Company", self.company, "default_currency"
-			)
+		# always the payroll (company) currency: a new doc inherits the user's default currency otherwise
+		self.currency = frappe.get_cached_value("Company", self.company, "default_currency")
 		self.total_employees = len(self.employees)
 		self.total_net_pay = sum(flt(r.net_pay) for r in self.employees)
+		self.set_deadline_status(rule)
+
+	def set_deadline_status(self, rule):
+		if self.submitted_on and getdate(self.submitted_on) > getdate(today()):
+			frappe.throw(_("Submitted On cannot be in the future"))
+		self.due_date = wps_due_date(getdate(self.to_date), rule.wps_due_days) if rule else None
+		self.submission_status = wps_status(
+			getdate(self.due_date) if self.due_date else None,
+			bool(self.generated_file),
+			getdate(self.submitted_on) if self.submitted_on else None,
+			getdate(today()),
+		)
+		period_total = period_net_pay(self.company, self.from_date, self.to_date)
+		self.paid_percent = flt(self.total_net_pay * 100.0 / period_total, 2) if period_total else 0
+		if rule and rule.wps_min_paid_percent and self.employees and self.paid_percent < rule.wps_min_paid_percent:
+			frappe.msgprint(
+				_("This file covers {0}% of the period's wages; {1} requires at least {2}% through WPS.").format(
+					self.paid_percent, rule.name, rule.wps_min_paid_percent
+				),
+				indicator="orange",
+				alert=True,
+			)
 
 	@frappe.whitelist()
 	def get_salary_slips(self):
@@ -59,6 +80,8 @@ class WPSPayrollFile(Document):
 		if not self.employees:
 			frappe.throw(_("Fetch salary slips first"))
 		header = {f: self.get(f) for f in HEADER_FIELDS}
+		header["include_evp"] = self.uae_include_evp
+		header["company_name"] = self.company
 		rows = [r.as_dict() for r in self.employees]
 
 		errors = wps.validate(self.wps_format, header, rows)
@@ -71,7 +94,11 @@ class WPSPayrollFile(Document):
 			)
 
 		now = now_datetime()
-		file_name, content = wps.generate(self.wps_format, header, rows, now)
+		file_name, content = self.unique_file(header, rows, now)
+		for old in frappe.get_all(
+			"File", {"attached_to_doctype": self.doctype, "attached_to_name": self.name}, pluck="name"
+		):
+			frappe.delete_doc("File", old, ignore_permissions=True)
 		file_doc = frappe.get_doc(
 			{
 				"doctype": "File",
@@ -80,7 +107,7 @@ class WPSPayrollFile(Document):
 				"attached_to_name": self.name,
 				"attached_to_field": "generated_file",
 				"is_private": 1,
-				"content": content.encode("utf-8"),
+				"content": content if isinstance(content, bytes) else content.encode("utf-8"),
 			}
 		).insert()
 		self.file_name = file_name
@@ -89,21 +116,53 @@ class WPSPayrollFile(Document):
 		self.save()
 		return file_doc.file_url
 
+	def unique_file(self, header: dict, rows: list[dict], now):
+		"""Generate the file; formats that number same-day files (Oman SIF_<CR>_<bank>_<date>_001)
+		get the next sequence not already used by another WPS file."""
+		header["file_sequence"] = 1
+		file_name, content = wps.generate(self.wps_format, header, rows, now)
+		while header["file_sequence"] < 999 and frappe.db.exists(
+			"File", {"file_name": file_name, "attached_to_name": ("!=", self.name)}
+		):
+			header["file_sequence"] += 1
+			next_name, next_content = wps.generate(self.wps_format, header, rows, now)
+			if next_name == file_name:  # this format has no sequence number
+				break
+			file_name, content = next_name, next_content
+		return file_name, content
+
 
 def build_row(slip) -> dict:
-	categories = {}
+	def component(name, field):
+		return frappe.get_cached_value("Salary Component", name, field)
+
+	totals = {k: 0.0 for k in ("Basic", "Housing", "Transport", "Food", "Social Allowance", "Other Fixed", "Variable")}
+	variable_types = {"Overtime": 0.0, "Leave Encashment": 0.0, "Other": 0.0}
 	for row in slip.earnings:
-		if row.salary_component not in categories:
-			categories[row.salary_component] = (
-				frappe.get_cached_value("Salary Component", row.salary_component, "gulf_wps_category") or "Other Fixed"
-			)
-	totals = {"Basic": 0.0, "Housing": 0.0, "Other Fixed": 0.0, "Variable": 0.0}
-	for row in slip.earnings:
-		if not row.do_not_include_in_total:
-			totals[categories[row.salary_component]] += flt(row.amount)
+		if row.do_not_include_in_total:
+			continue
+		category = component(row.salary_component, "gulf_wps_category") or "Other Fixed"
+		totals[category] += flt(row.amount)
+		if category == "Variable":
+			variable_types[component(row.salary_component, "gulf_variable_pay_type") or "Other"] += flt(row.amount)
+
+	reasons, deduction_names = [], []
+	for row in slip.deductions:
+		if flt(row.amount) and not row.do_not_include_in_total:
+			deduction_names.append(row.salary_component)
+			code = (component(row.salary_component, "gulf_deduction_reason") or "")[:2]
+			if code:
+				reasons.append(code)
 
 	net = flt(slip.net_pay if slip.is_rounding_total_disabled() else slip.rounded_total)
 	variable = min(totals["Variable"], max(net, 0))
+	deductions = flt(slip.total_deduction) + flt(slip.get("total_loan_repayment"))
+	notes = []
+	if deductions:
+		notes.append("Deductions: " + ", ".join(deduction_names or ["loan repayment"]))
+	if not net:
+		notes.append(f"No salary due: {flt(slip.payment_days):g} payment days")
+
 	emp = frappe.get_cached_value(
 		"Employee",
 		slip.employee,
@@ -128,10 +187,19 @@ def build_row(slip) -> dict:
 		"leave_days": max(flt(slip.total_working_days) - flt(slip.payment_days), 0),
 		"basic_salary": totals["Basic"],
 		"housing_allowance": totals["Housing"],
-		"other_fixed": totals["Other Fixed"],
+		"transport_allowance": totals["Transport"],
+		"food_allowance": totals["Food"],
+		"social_allowance": totals["Social Allowance"],
+		"other_fixed": totals["Other Fixed"] + totals["Transport"] + totals["Food"],
 		"variable_income": variable,
-		"deductions": flt(slip.total_deduction) + flt(slip.get("total_loan_repayment")),
+		"overtime_pay": variable_types["Overtime"],
+		"leave_encashment": variable_types["Leave Encashment"],
+		"deductions": deductions,
 		"social_security_deduction": flt(slip.get("gulf_si_employee_contribution")),
+		"deduction_reason_code": (reasons[0] if len(set(reasons)) == 1 and len(reasons) == len(deduction_names) else "99")
+		if deductions
+		else "",
+		"notes": "; ".join(notes),
 		"fixed_income": max(net - variable, 0),
 		"net_pay": net,
 		"currency": slip.currency,

@@ -4,14 +4,17 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt, getdate
+from frappe.utils import add_days, date_diff, flt, getdate
 
 from gulf_hr_compliance.compliance.gratuity import compute_for_employee
+from gulf_hr_compliance.compliance.separation import separation_terms
 from gulf_hr_compliance.compliance.utils import get_country_rule_for_company
 
 
 class GulfGratuityCalculation(Document):
 	def validate(self):
+		if not self.date_of_joining:
+			self.date_of_joining = frappe.db.get_value("Employee", self.employee, "date_of_joining")
 		if getdate(self.relieving_date) < getdate(self.date_of_joining):
 			frappe.throw(_("Last Working Day cannot be before Date of Joining"))
 		self.calculate()
@@ -34,11 +37,22 @@ class GulfGratuityCalculation(Document):
 		self.country = rule.name
 		self.currency = rule.currency or frappe.get_cached_value("Company", self.company, "default_currency")
 
+		terms = separation_terms(
+			rule.as_dict(),
+			self.separation_reason,
+			date_diff(self.relieving_date, self.date_of_joining) / 365.0,
+			frappe.db.get_value("Employee", self.employee, "gulf_pay_basis") or "Monthly",
+		)
+		self.notice_required_days = terms["notice_days"]
+		self.final_settlement_due_date = (
+			add_days(self.relieving_date, terms["settlement_days"]) if terms["settlement_days"] else None
+		)
+
 		refetch_leave = self.is_new() or self.has_value_changed("employee") or self.has_value_changed("relieving_date")
 		data = compute_for_employee(
 			self.employee,
 			self.relieving_date,
-			self.separation_reason,
+			terms["gratuity_reason"],
 			rule_doc=rule,
 			monthly_wage=flt(self.base_monthly_wage) if self.wage_source == "Manual" else None,
 			unpaid_leave_days=None if refetch_leave else flt(self.unpaid_leave_days),

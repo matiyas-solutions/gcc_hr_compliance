@@ -20,6 +20,16 @@ frappe.ui.form.on("WPS Payroll File", {
 				});
 			}).addClass("btn-primary");
 		}
+		if (frm.doc.generated_file && !frm.doc.submitted_on) {
+			frm.add_custom_button(__("Mark as Submitted"), () => {
+				frm.set_value("submitted_on", frappe.datetime.get_today());
+				frm.save();
+			});
+		}
+		const colors = { Submitted: "green", "Submitted Late": "orange", Overdue: "red", Generated: "blue" };
+		if (frm.doc.submission_status && colors[frm.doc.submission_status]) {
+			frm.page.set_indicator(__(frm.doc.submission_status), colors[frm.doc.submission_status]);
+		}
 		if (frm.doc.validation_messages) {
 			frm.dashboard.set_headline_alert(
 				`<div class="text-danger">${frappe.utils.escape_html(frm.doc.validation_messages).replace(/\n/g, "<br>")}</div>`

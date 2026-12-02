@@ -9,7 +9,7 @@ frappe.query_reports["Nationalization Ratio"] = {
 			fieldname: "group_by",
 			label: __("Group By"),
 			fieldtype: "Select",
-			options: ["Company", "Branch", "Department"],
+			options: ["Company", "Branch", "Department", "Designation"],
 			default: "Company",
 		},
 	],
