@@ -29,6 +29,14 @@ class GulfCountryRule(Document):
 		frappe.only_for(("HR Manager", "System Manager"))
 		if not frappe.db.exists("DocType", "Overtime Type"):
 			frappe.throw(_("Overtime Types need Frappe HR version 16 or later"))
+		if self.overtime_wage_basis == "Gross + Premium on Basic":
+			frappe.throw(
+				_(
+					"HRMS Overtime Types multiply one set of components, so they cannot pay the wage plus a premium on "
+					"basic ({0}). Enter overtime as hours on an Additional Salary instead: the app applies the exact formula."
+				).format(self.country),
+				title=_("Not supported for this country"),
+			)
 		component = frappe.db.get_single_value("Gulf HR Settings", "overtime_salary_component")
 		if not component:
 			frappe.throw(_("Set the Overtime Earning Component in Gulf HR Settings"))

@@ -257,6 +257,11 @@ against the same limits when it is saved. On the Gulf Country Rule, click **Crea
 up a *Normal* and a *Night* overtime type with the country's multipliers and daily limit. First set the
 **Overtime Earning Component** in Gulf HR Settings.
 
+> **Notes on HRMS Overtime Slips.** HRMS works out the hourly rate itself (monthly components ÷ payment days ÷
+> standard working hours), so its amounts can differ slightly from the Additional Salary method (÷ 30 days).
+> For Saudi Arabia, HRMS Overtime Types cannot pay the wage plus a premium on basic; the button refuses, so
+> enter Saudi overtime as hours on an Additional Salary.
+
 **Limits:**
 
 | Limit | Defaults |
