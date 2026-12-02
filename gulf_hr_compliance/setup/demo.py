@@ -29,7 +29,7 @@ OTHER_COMPONENTS = [
 	("Overtime", "OT", "Earning", "Variable"),
 	("Performance Bonus", "PB", "Earning", "Variable"),
 	("Salary Advance Deduction", "SAD", "Deduction", None),
-	("End of Service Gratuity", "EOSG", "Earning", "Other Fixed"),
+	("End of Service Gratuity", "EOSG", "Earning", "Variable"),  # one-off, never regular pay
 	("GPSSA Employee", "GPSSA", "Deduction", None),
 	("GOSI Employee", "GOSI", "Deduction", None),
 	("GRSIA Employee", "GRSIA", "Deduction", None),

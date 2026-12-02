@@ -28,6 +28,15 @@ frappe.ui.form.on("Gulf Country Rule", {
 				frm.reload_doc();
 			});
 		});
+		if (frm.doc.__onload && frm.doc.__onload.has_overtime_slip) {
+			frm.add_custom_button(__("Create Overtime Types"), () => {
+				frm.call("create_overtime_types").then(({ message }) => {
+					frappe.msgprint(
+						__("Overtime Types ready: {0}. Use them on Attendance / Overtime Slips.", [message.join(", ")])
+					);
+				});
+			});
+		}
 		frm.add_custom_button(
 			__("Gratuity Provision"),
 			() => frappe.set_route("query-report", "Gratuity Provision"),

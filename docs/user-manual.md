@@ -233,6 +233,51 @@ The employer share is not a deduction. It is recorded on the slip for reporting 
 Breaches show as a message and in **Compliance Warnings** on the slip. A minimum-wage rule set to *Block*
 stops the slip from being saved.
 
+### Overtime
+
+The app prices overtime from **hours** and checks the legal limits.
+
+**Entering overtime (Frappe HR 15 and 16):**
+
+1. Create an **Additional Salary** for the employee with your overtime earning component (for example *Overtime*) and the payroll date.
+2. Open **Overtime Hours (Gulf)** and enter the **Overtime Hours**, the **Overtime Type** (Normal, Night, Rest Day or Public Holiday) and the **Days Worked** the hours were spread over.
+3. Save. The **Amount** is calculated and the **Calculation** field shows how, for example
+   `8 h normal overtime x 30.026 (24.021 hourly basic x 1.25)`.
+
+The hourly wage is the monthly wage ÷ 30 ÷ normal daily hours. Each country rule says what overtime is priced on:
+
+| Priced on | Countries | How |
+| --- | --- | --- |
+| Basic | UAE, Qatar, Bahrain, Oman | hourly basic × multiplier |
+| Gross | Kuwait | hourly gross wage × multiplier |
+| Gross + premium on basic | Saudi Arabia | hourly gross wage + premium (for example 50%) on the hourly basic |
+
+**Overtime Slips (Frappe HR 16):** HRMS can create Overtime Slips from attendance. The app checks every slip
+against the same limits when it is saved. On the Gulf Country Rule, click **Create Overtime Types** to set
+up a *Normal* and a *Night* overtime type with the country's multipliers and daily limit. First set the
+**Overtime Earning Component** in Gulf HR Settings.
+
+> **Notes on HRMS Overtime Slips.** HRMS works out the hourly rate itself (monthly components ÷ payment days ÷
+> standard working hours), so its amounts can differ slightly from the Additional Salary method (÷ 30 days).
+> For Saudi Arabia, HRMS Overtime Types cannot pay the wage plus a premium on basic; the button refuses, so
+> enter Saudi overtime as hours on an Additional Salary.
+
+**Limits:**
+
+| Limit | Defaults |
+| --- | --- |
+| Overtime hours per day | UAE, Qatar, Kuwait, Bahrain 2 h; Oman 4 h |
+| Total hours per day (normal + overtime) | Qatar and Bahrain 10 h; Oman 12 h |
+| Overtime hours per year | Kuwait 180 h; Saudi Arabia 720 h |
+
+Hours from both Additional Salary and Overtime Slips count towards the yearly total. When a limit is exceeded
+the app shows a warning; set **Gulf HR Settings › When Overtime Exceeds the Legal Limit = Block** to refuse
+the entry instead. The **Overtime Compliance** report lists each employee's hours by month, the busiest day,
+hours so far this year and any breach.
+
+> Night hours: the app cannot tell from hours alone whether work was at night. Choose the **Night** type for
+> hours worked in the country's night window (shown on the country rule, for example 22:00–04:00 in the UAE).
+
 ---
 
 ## 6. WPS salary files
@@ -335,6 +380,7 @@ All reports are under **Gulf HR Compliance › Reports**.
 | **Social Insurance Contribution Register** | Contributory wage and employee / employer contributions per salary slip, for filing with the authority |
 | **Expiring Employee Documents** | Documents expiring within a number of days, or mandatory documents that are missing |
 | **Government Fees Forecast** | Monthly and yearly cost of government fees (KSA expatriate levy, Bahrain LMRA fees) by company |
+| **Overtime Compliance** | Overtime hours per employee and month against the daily, total-daily and annual limits |
 | **Omani Increment Planner** | Statutory annual increments for Omanis (2–5% of basic by appraisal score). Create the new salary structure assignments from this list. |
 
 ![WPS Compliance Status report](screenshots/11-report-wps-compliance.png)
@@ -396,10 +442,12 @@ These are the defaults shipped with the app, checked in November–December 2026
 | A gratuity calculation says "No submitted Salary Slip found" | Submit a salary slip for the employee first, or choose **Wage Source = Manual** and enter the monthly wage. |
 | "Set the Base Wage Components…" | Add the gratuity wage components on the country rule's *End of Service Gratuity* tab. |
 | The WPS file won't generate | Read the messages at the top of the form, fix the employee or company records, click **Get Salary Slips**, then **Generate File** again. |
+| Overtime amount not calculated | The employee needs a submitted salary slip (the wage comes from it), and **Overtime Hours** must be filled in. |
+| Overtime entry refused | It is over a legal limit and Gulf HR Settings is set to *Block*. Check the hours, or use *Warn* if your advisor approves. |
 | A WPS file shows **Overdue** | Submit the file to your bank or portal, then click **Mark as Submitted**. |
 | A country's rule or documents are missing | Save the company with its Gulf country set, or click **Sync Countries with Companies** in Gulf HR Settings. |
 | Reminder e-mails aren't arriving | Check that reminders are on in Gulf HR Settings, an outgoing e-mail account is set up, and the scheduler is running. |
 
 ---
 
-© 2026 Matiyas Solutions LLP · Gulf HR Compliance v0.4
+© 2026 Matiyas Solutions LLP · Gulf HR Compliance v0.5
