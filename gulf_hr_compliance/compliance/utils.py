@@ -135,3 +135,12 @@ def active_target(targets: list[dict], as_on) -> dict | None:
 	rows = sorted(targets, key=lambda r: str(r["deadline"]))
 	upcoming = [r for r in rows if str(r["deadline"])[:10] >= on]
 	return upcoming[0] if upcoming else (rows[-1] if rows else None)
+
+
+def check_app_permission() -> bool:
+	"""Show the app on the desk / apps screen to HR and system managers."""
+	import frappe
+
+	if frappe.session.user == "Administrator":
+		return True
+	return bool({"HR Manager", "HR User", "System Manager"} & set(frappe.get_roles()))

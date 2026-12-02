@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Gulf HR Compliance contributors
+# Copyright (c) 2026, Matiyas Solutions LLP
 # For license information, please see license.txt
 
 """One row per company and pay period with submitted salary slips: is there a WPS file,

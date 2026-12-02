@@ -1,13 +1,32 @@
+<p align="center">
+  <img src="gulf_hr_compliance/public/images/gulf-hr-compliance-logo.svg" alt="Gulf HR Compliance logo" width="96">
+</p>
+
 ## Gulf HR Compliance
 
-One Frappe HR app for HR compliance in all six GCC countries:
+One Frappe HR app for HR and payroll compliance in all six GCC countries:
 United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.
 
 Each country's law is stored as data in a **Gulf Country Rule** record, not in code.
 A group with companies in several Gulf countries runs on one app, and each company
 follows the rule for its own country (`Company.country`).
 
-Requires Frappe v15, ERPNext v15 and HRMS v15.
+Works with **Frappe, ERPNext and HRMS version 15 or 16** (Python 3.10 – 3.14).
+
+📘 **[User manual](docs/user-manual.md)**: how HR and payroll teams use the app, step by step.
+
+### Screenshots
+
+| | |
+| --- | --- |
+| ![Apps screen](docs/screenshots/01-apps-screen.png) <br> **Apps screen**: the app tile | ![Workspace](docs/screenshots/02-workspace.png) <br> **Workspace and sidebar** |
+| ![Country rule – gratuity](docs/screenshots/04-country-rule-gratuity.png) <br> **Gulf Country Rule**: gratuity settings | ![Country rule – social insurance](docs/screenshots/05-country-rule-social-insurance.png) <br> **Gulf Country Rule**: social insurance rates |
+| ![Employee Gulf Compliance tab](docs/screenshots/06-employee-gulf-tab.png) <br> **Employee**: Gulf Compliance tab | ![Compliance documents](docs/screenshots/07-compliance-documents.png) <br> **Compliance documents** with expiry status |
+| ![Gratuity calculation](docs/screenshots/08-gratuity-calculation.png) <br> **Gratuity calculation** (KSA resignation) | ![Salary slip social insurance](docs/screenshots/09-salary-slip-social-insurance.png) <br> **Salary Slip**: social insurance section |
+| ![WPS payroll file](docs/screenshots/10-wps-payroll-file.png) <br> **WPS Payroll File** | ![WPS compliance report](docs/screenshots/11-report-wps-compliance.png) <br> **WPS Compliance Status** report |
+| ![Nationalization report](docs/screenshots/12-report-nationalization.png) <br> **Nationalization Ratio** report | ![Gratuity provision report](docs/screenshots/13-report-gratuity-provision.png) <br> **Gratuity Provision** report |
+
+More screenshots are in [`docs/screenshots`](docs/screenshots).
 
 ### Features
 
@@ -18,7 +37,7 @@ Requires Frappe v15, ERPNext v15 and HRMS v15.
 | **Social insurance / pension** | GOSI, GPSSA, GRSIA, PIFSS, SIO and SPF contribution rules by nationality category, with a minimum and maximum contributory wage and effective dates. The employee share is added to each Salary Slip as a deduction, and the employer share is recorded on the slip. Includes a *Social Insurance Contribution Register* report. |
 | **WPS salary files** | UAE SIF (EDR + EVP lines + SCR), Qatar SIF V1 (allowance columns and deduction reason codes), Oman MOL/CBO SIF (3 decimals, numbered file names), Bahrain LMRA Excel (LMRA's template), Kuwait bank salary Excel (ABK layout; banks report transfers to PAM's AS'HAL), Saudi Mudad CSV and a generic bank CSV. UAE EVP lines can be switched off for banks that don't accept them. Data is checked before the file is built. There is a button on a submitted Payroll Entry. |
 | **Document expiry** | *Employee Compliance Document* records for passports, residence permits, Emirates ID, Iqama, QID, Civil ID, CPR, work permits, insurance and so on. Each record gets a status. Reminders go out daily to the employee, an HR role and an extra email address. Includes a report of expiring documents and of missing mandatory documents. |
-| **Nationalisation** | *Nationalization Ratio* report for Emiratisation, Saudization, Qatarization, Kuwaitization, Bahrainization and Omanization against the target, by company, branch or department. Shows how many nationals are still needed. |
+| **Nationalisation** | *Nationalization Ratio* report for Emiratisation, Saudization, Qatarization, Kuwaitization, Bahrainization and Omanization against the target, by company, branch, department or designation. Shows how many nationals are still needed. |
 | **WPS deadlines** | A due date and status (Generated / Submitted / Submitted Late / Overdue) on every WPS file, with the share of the period's wages it covers. A daily e-mail goes to HR before the deadline and when a file is overdue. *WPS Compliance Status* report. |
 | **Payroll checks** | Minimum-wage rules by nationality, on gross or basic pay (Emirati AED 6,000, Omani OMR 325 / 225 basic, Qatar QAR 1,000 basic, Kuwait KWD 75). A deduction cap as a share of gross pay (Qatar, KSA 50%). Breaches warn on the Salary Slip or block it. |
 | **Separation** | Statutory notice by who ends the contract, years of service and pay basis. Final-settlement due date. Gratuity forfeited on resignation without notice where the law says so (Qatar). |
@@ -31,15 +50,17 @@ Requires Frappe v15, ERPNext v15 and HRMS v15.
 
 ```bash
 cd ~/frappe-bench
-bench get-app gulf_hr_compliance <repo-url>    # or copy into apps/ and pip install -e
+bench get-app https://github.com/matiyas-solutions/gulf_hr_compliance.git
 bench --site <site> install-app gulf_hr_compliance
 bench --site <site> migrate
 ```
 
 On install the app:
 - adds custom fields to Employee (**Gulf Compliance** tab), Company, Salary Component and Salary Slip
-- creates default Gulf Country Rules for the 6 countries
+- creates a Gulf Country Rule for each Gulf country one of your Companies is in (a new company in another Gulf country gets its rule automatically)
 - creates Gulf Document Types and Gulf HR Settings
+
+On Frappe v16 the app appears on the Apps screen and, in *Desktop Icons* mode, on the icon grid. Building assets on v16 needs Node 24.
 
 ### Setup checklist
 
@@ -48,10 +69,12 @@ On install the app:
    - *End of Service Gratuity* tab: add the **Base Wage Components**. For example, Basic for the UAE, or Basic + Housing + fixed allowances for KSA.
    - *Social Insurance* tab: add the **Contributory Wage Components** and set a **deduction Salary Component** on each contribution row. Don't also put those components in the Salary Structure.
    - Check every rate and threshold with your advisor. The defaults show common practice in late 2026.
-3. **Salary Components**: set the *WPS Earning Category* (Basic / Housing / Other Fixed / Variable).
+3. **Salary Components**: set the *WPS Earning Category* (Basic / Housing / Transport / Food / Social Allowance / Other Fixed / Variable). For variable pay, set the *Variable Pay Type*; for deductions, the *WPS Deduction Reason*.
 4. **Employee** › *Gulf Compliance* tab: set Nationality, residence ID, WPS person ID (UAE), bank routing code and IBAN.
 5. **Gulf HR Settings**: reminder days, notification role, and the gratuity earning component.
 6. Optional: open each Gulf Country Rule and click **Create Leave Types & Policy**.
+
+The [user manual](docs/user-manual.md) explains each step in detail.
 
 ### Nationality categories
 
@@ -62,6 +85,18 @@ Each employee is classed against the country of their employing company:
 - **Expatriates**: everyone else
 
 If nationality is blank, only rules that apply to *All Employees* are used. Fill in nationality for every employee.
+
+### Demo data
+
+For a test site only:
+
+```bash
+# fresh site: run the setup wizard and load six demo companies with payroll, WPS files and gratuity
+bench --site <site> execute gulf_hr_compliance.setup.demo.setup_demo_site --kwargs "{'admin_password': '...'}"
+
+# re-run the demo payroll after changing rules
+bench --site <site> execute gulf_hr_compliance.setup.demo.rebuild_demo_payroll
+```
 
 ### Tests
 
@@ -76,4 +111,4 @@ The default rules follow the published labour and social insurance laws, but rat
 
 #### License
 
-MIT
+MIT. © 2026 Matiyas Solutions LLP
