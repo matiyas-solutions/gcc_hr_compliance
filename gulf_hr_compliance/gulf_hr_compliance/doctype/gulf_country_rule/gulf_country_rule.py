@@ -36,13 +36,29 @@ class GulfCountryRule(Document):
 		fixed = ("Basic",) if self.overtime_wage_basis == "Basic" else (
 			"Basic", "Housing", "Transport", "Food", "Social Allowance", "Other Fixed"
 		)
-		components = frappe.get_all(
-			"Salary Component",
-			filters={"type": "Earning", "disabled": 0, "gulf_wps_category": ("in", fixed)},
-			pluck="name",
+		# regular pay only: earnings that appear in this country's active salary structures
+		companies = frappe.get_all("Company", {"country": self.country}, pluck="name")
+		in_structures = set(
+			frappe.get_all(
+				"Salary Detail",
+				filters={"parenttype": "Salary Structure", "parentfield": "earnings",
+						 "parent": ("in", frappe.get_all("Salary Structure", {"company": ("in", companies or [""]),
+							"docstatus": 1, "is_active": "Yes"}, pluck="name") or [""])},
+				pluck="salary_component",
+			)
 		)
+		components = [
+			c for c in frappe.get_all(
+				"Salary Component",
+				filters={"type": "Earning", "disabled": 0, "gulf_wps_category": ("in", fixed)},
+				pluck="name",
+			)
+			if c in in_structures
+		]
 		if not components:
-			frappe.throw(_("Set the WPS Earning Category on your salary components first"))
+			frappe.throw(
+				_("No regular earnings found: set the WPS Earning Category on the components of your active salary structures")
+			)
 
 		done = []
 		for label, rate in (("Normal", self.overtime_rate), ("Night", self.overtime_rate_night or self.overtime_rate)):
