@@ -20,6 +20,81 @@ class GulfCountryRule(Document):
 			if row.from_date and row.to_date and row.from_date > row.to_date:
 				frappe.throw(_("Contribution row {0}: Effective From is after Effective Till").format(row.idx))
 
+	def onload(self):
+		self.set_onload("has_overtime_slip", bool(frappe.db.exists("DocType", "Overtime Slip")))
+
+	@frappe.whitelist()
+	def create_overtime_types(self):
+		"""HRMS 16: Overtime Types with this country's multipliers and daily limit."""
+		frappe.only_for(("HR Manager", "System Manager"))
+		if not frappe.db.exists("DocType", "Overtime Type"):
+			frappe.throw(_("Overtime Types need Frappe HR version 16 or later"))
+		if self.overtime_wage_basis == "Gross + Premium on Basic":
+			frappe.throw(
+				_(
+					"HRMS Overtime Types multiply one set of components, so they cannot pay the wage plus a premium on "
+					"basic ({0}). Enter overtime as hours on an Additional Salary instead: the app applies the exact formula."
+				).format(self.country),
+				title=_("Not supported for this country"),
+			)
+		component = frappe.db.get_single_value("Gulf HR Settings", "overtime_salary_component")
+		if not component:
+			frappe.throw(_("Set the Overtime Earning Component in Gulf HR Settings"))
+
+		fixed = ("Basic",) if self.overtime_wage_basis == "Basic" else (
+			"Basic", "Housing", "Transport", "Food", "Social Allowance", "Other Fixed"
+		)
+		# regular pay only: earnings that appear in this country's active salary structures
+		companies = frappe.get_all("Company", {"country": self.country}, pluck="name")
+		in_structures = set(
+			frappe.get_all(
+				"Salary Detail",
+				filters={"parenttype": "Salary Structure", "parentfield": "earnings",
+						 "parent": ("in", frappe.get_all("Salary Structure", {"company": ("in", companies or [""]),
+							"docstatus": 1, "is_active": "Yes"}, pluck="name") or [""])},
+				pluck="salary_component",
+			)
+		)
+		components = [
+			c for c in frappe.get_all(
+				"Salary Component",
+				filters={"type": "Earning", "disabled": 0, "gulf_wps_category": ("in", fixed)},
+				pluck="name",
+			)
+			if c in in_structures
+		]
+		if not components:
+			frappe.throw(
+				_("No regular earnings found: set the WPS Earning Category on the components of your active salary structures")
+			)
+
+		done = []
+		for label, rate in (("Normal", self.overtime_rate), ("Night", self.overtime_rate_night or self.overtime_rate)):
+			name = f"{self.country} - {label}"
+			doc = frappe.get_doc("Overtime Type", name) if frappe.db.exists("Overtime Type", name) else frappe.new_doc("Overtime Type")
+			if doc.is_new():
+				doc.name = name
+				doc.flags.name_set = True
+			doc.update(
+				{
+					"overtime_salary_component": component,
+					"overtime_calculation_method": "Salary Component Based",
+					"standard_multiplier": flt(rate) or 1,
+					"applicable_for_weekend": 1,
+					"weekend_multiplier": flt(self.overtime_rate_rest_day) or flt(rate) or 1,
+					"applicable_for_public_holiday": 1,
+					"public_holiday_multiplier": flt(self.overtime_rate_public_holiday)
+					or flt(self.overtime_rate_rest_day)
+					or flt(rate)
+					or 1,
+					"maximum_overtime_hours_allowed": flt(self.max_overtime_hours_per_day),
+				}
+			)
+			doc.set("applicable_salary_component", [{"salary_component": c} for c in components])
+			doc.save()
+			done.append(doc.name)
+		return done
+
 	def on_update(self):
 		frappe.clear_document_cache(self.doctype, self.name)
 
