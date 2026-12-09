@@ -9,6 +9,7 @@ Renames, keeping all data and links:
 - the 16 "Gulf ..." DocTypes to "GCC ..." (tables, Link fields and dynamic links follow)
 - custom fields gulf_* to gcc_* (columns renamed, values kept)
 - demo records named "Gulf ..." (companies, holiday lists, salary structures, appraisal template)
+- workspace and sidebar labels "Gulf ..."
 
 Safe to run again: anything already renamed is skipped.
 """
@@ -60,6 +61,7 @@ def run():
 	frappe.db.commit()
 
 	rename_demo_records()
+	rename_labels()
 	frappe.db.commit()
 	frappe.clear_cache()
 	log("done: now run bench migrate")
@@ -78,6 +80,18 @@ def rename_column_values(column: str, old: str, new: str):
 		if count:
 			frappe.db.sql(f"update `{table}` set `{column}` = %s where `{column}` = %s", (new, old))
 			log(f"{table}.{column}: {count} row(s) {old} -> {new}")
+
+
+def rename_labels():
+	"""rename_doc updates link targets but not their labels (workspace links, shortcuts, sidebar items)."""
+	for table in ("Workspace Link", "Workspace Shortcut", "Workspace Sidebar Item", "Sidebar Item"):
+		if not frappe.db.table_exists(table):
+			continue
+		frappe.db.sql(
+			f"update `tab{table}` set label = concat('GCC ', substring(label, 6)) where label like %s",
+			("Gulf %",),
+		)
+	log("workspace labels renamed")
 
 
 def rename_custom_fields():
