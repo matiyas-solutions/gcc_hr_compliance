@@ -81,10 +81,10 @@ def rename_column_values(column: str, old: str, new: str):
 
 
 def rename_custom_fields():
-	fields = frappe.get_all(
-		"Custom Field",
-		filters={"fieldname": ("like", "gulf\\_%")},
-		fields=["name", "dt", "fieldname", "insert_after"],
+	fields = frappe.db.sql(
+		"""select name, dt, fieldname, insert_after from `tabCustom Field` where fieldname like %s""",
+		"gulf\\_%",
+		as_dict=True,
 	)
 	for cf in fields:
 		new = "gcc_" + cf.fieldname[len("gulf_"):]

@@ -5,6 +5,9 @@
 --   bench --site <site> execute gcc_hr_compliance.setup.migrate_from_gulf.run
 --   bench --site <site> migrate
 
+-- `bench mariadb` starts the client in safe-update mode
+SET SQL_SAFE_UPDATES = 0;
+
 UPDATE `tabInstalled Application` SET app_name = 'gcc_hr_compliance' WHERE app_name = 'gulf_hr_compliance';
 UPDATE `tabDefaultValue` SET defvalue = REPLACE(defvalue, '"gulf_hr_compliance"', '"gcc_hr_compliance"')
 	WHERE parent = '__global' AND defkey = 'installed_apps';
