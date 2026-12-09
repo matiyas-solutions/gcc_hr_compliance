@@ -1,17 +1,19 @@
 <p align="center">
-  <img src="gulf_hr_compliance/public/images/gulf-hr-compliance-logo.svg" alt="Gulf HR Compliance logo" width="96">
+  <img src="gcc_hr_compliance/public/images/gcc-hr-compliance-logo.svg" alt="GCC HR Compliance logo" width="96">
 </p>
 
-## Gulf HR Compliance
+## GCC HR Compliance
 
 One Frappe HR app for HR and payroll compliance in all six GCC countries:
 United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.
 
-Each country's law is stored as data in a **Gulf Country Rule** record, not in code.
-A group with companies in several Gulf countries runs on one app, and each company
+Each country's law is stored as data in a **GCC Country Rule** record, not in code.
+A group with companies in several GCC countries runs on one app, and each company
 follows the rule for its own country (`Company.country`).
 
 Works with **Frappe, ERPNext and HRMS version 15 or 16** (Python 3.10 – 3.14).
+
+The app's name is `gcc_hr_compliance` (a Frappe app name must be a valid Python name, so it uses underscores).
 
 📘 **[User manual](docs/user-manual.md)**: how HR and payroll teams use the app, step by step.
 
@@ -20,8 +22,8 @@ Works with **Frappe, ERPNext and HRMS version 15 or 16** (Python 3.10 – 3.14).
 | | |
 | --- | --- |
 | ![Apps screen](docs/screenshots/01-apps-screen.png) <br> **Apps screen**: the app tile | ![Workspace](docs/screenshots/02-workspace.png) <br> **Workspace and sidebar** |
-| ![Country rule – gratuity](docs/screenshots/04-country-rule-gratuity.png) <br> **Gulf Country Rule**: gratuity settings | ![Country rule – social insurance](docs/screenshots/05-country-rule-social-insurance.png) <br> **Gulf Country Rule**: social insurance rates |
-| ![Employee Gulf Compliance tab](docs/screenshots/06-employee-gulf-tab.png) <br> **Employee**: Gulf Compliance tab | ![Compliance documents](docs/screenshots/07-compliance-documents.png) <br> **Compliance documents** with expiry status |
+| ![Country rule – gratuity](docs/screenshots/04-country-rule-gratuity.png) <br> **GCC Country Rule**: gratuity settings | ![Country rule – social insurance](docs/screenshots/05-country-rule-social-insurance.png) <br> **GCC Country Rule**: social insurance rates |
+| ![Employee GCC Compliance tab](docs/screenshots/06-employee-gcc-tab.png) <br> **Employee**: GCC Compliance tab | ![Compliance documents](docs/screenshots/07-compliance-documents.png) <br> **Compliance documents** with expiry status |
 | ![Gratuity calculation](docs/screenshots/08-gratuity-calculation.png) <br> **Gratuity calculation** (KSA resignation) | ![Salary slip social insurance](docs/screenshots/09-salary-slip-social-insurance.png) <br> **Salary Slip**: social insurance section |
 | ![WPS payroll file](docs/screenshots/10-wps-payroll-file.png) <br> **WPS Payroll File** | ![WPS compliance report](docs/screenshots/11-report-wps-compliance.png) <br> **WPS Compliance Status** report |
 | ![Nationalization report](docs/screenshots/12-report-nationalization.png) <br> **Nationalization Ratio** report | ![Gratuity provision report](docs/screenshots/13-report-gratuity-provision.png) <br> **Gratuity Provision** report |
@@ -32,7 +34,7 @@ More screenshots are in [`docs/screenshots`](docs/screenshots).
 
 | Area | What you get |
 | --- | --- |
-| **End of service gratuity** | Slab engine with per-country days per year, wage divisor, minimum service, cap (UAE 24 months, Kuwait 18 months) and resignation reduction bands (KSA Art. 85, Kuwait Art. 53). The *Gulf Gratuity Calculation* document reads the wage from the last salary slip, takes out unpaid leave, shows the breakdown and creates an *Additional Salary* for the final settlement. |
+| **End of service gratuity** | Slab engine with per-country days per year, wage divisor, minimum service, cap (UAE 24 months, Kuwait 18 months) and resignation reduction bands (KSA Art. 85, Kuwait Art. 53). The *GCC Gratuity Calculation* document reads the wage from the last salary slip, takes out unpaid leave, shows the breakdown and creates an *Additional Salary* for the final settlement. |
 | **Gratuity provision** | Report of the accrued EOSB liability per employee, plus the movement since last month end, for the monthly IAS 19 provision entry. |
 | **Social insurance / pension** | GOSI, GPSSA, GRSIA, PIFSS, SIO and SPF contribution rules by nationality category, with a minimum and maximum contributory wage and effective dates. The employee share is added to each Salary Slip as a deduction, and the employer share is recorded on the slip. Includes a *Social Insurance Contribution Register* report. |
 | **WPS salary files** | UAE SIF (EDR + EVP lines + SCR), Qatar SIF V1 (allowance columns and deduction reason codes), Oman MOL/CBO SIF (3 decimals, numbered file names), Bahrain LMRA Excel (LMRA's template), Kuwait bank salary Excel (ABK layout; banks report transfers to PAM's AS'HAL), Saudi Mudad CSV and a generic bank CSV. UAE EVP lines can be switched off for banks that don't accept them. Data is checked before the file is built. There is a button on a submitted Payroll Entry. |
@@ -51,29 +53,50 @@ More screenshots are in [`docs/screenshots`](docs/screenshots).
 
 ```bash
 cd ~/frappe-bench
-bench get-app https://github.com/matiyas-solutions/gulf_hr_compliance.git
-bench --site <site> install-app gulf_hr_compliance
+bench get-app https://github.com/matiyas-solutions/gcc_hr_compliance.git
+bench --site <site> install-app gcc_hr_compliance
 bench --site <site> migrate
 ```
 
 On install the app:
-- adds custom fields to Employee (**Gulf Compliance** tab), Company, Salary Component and Salary Slip
-- creates a Gulf Country Rule for each Gulf country one of your Companies is in (a new company in another Gulf country gets its rule automatically)
-- creates Gulf Document Types and Gulf HR Settings
+- adds custom fields to Employee (**GCC Compliance** tab), Company, Salary Component and Salary Slip
+- creates a GCC Country Rule for each GCC country one of your Companies is in (a new company in another GCC country gets its rule automatically)
+- creates GCC Document Types and GCC HR Settings
 
 On Frappe v16 the app appears on the Apps screen and, in *Desktop Icons* mode, on the icon grid. Building assets on v16 needs Node 24.
 
+### Upgrading from `gulf_hr_compliance`
+
+Versions before 0.7 were called `gulf_hr_compliance`, with "Gulf …" DocTypes and `gulf_*` fields. To move an existing site (back it up first):
+
+```bash
+cd ~/frappe-bench
+bench --site <site> backup --with-files
+# replace the app folder and package
+mv apps/gulf_hr_compliance apps/gcc_hr_compliance        # or clone the new repository there
+./env/bin/pip uninstall -y gulf_hr_compliance && ./env/bin/pip install -e apps/gcc_hr_compliance
+sed -i '' 's/^gulf_hr_compliance$/gcc_hr_compliance/' sites/apps.txt   # Linux: sed -i
+rm -f sites/assets/gulf_hr_compliance
+# move the site: installed app and module, then DocTypes, fields and data
+bench --site <site> mariadb < apps/gcc_hr_compliance/gcc_hr_compliance/setup/migrate_from_gulf.sql
+redis-cli -p <redis_cache port> flushall
+bench --site <site> execute gcc_hr_compliance.setup.migrate_from_gulf.run
+bench --site <site> migrate && bench build --app gcc_hr_compliance
+```
+
+All data is kept: DocTypes are renamed with their tables and links, and `gulf_*` custom-field columns are renamed to `gcc_*`.
+
 ### Setup checklist
 
-1. **Company**: set *Country*, then fill in the *Gulf HR Compliance* section: employer or establishment ID, plus the WPS bank routing code, bank short name and IBAN.
-2. **Gulf Country Rule** (one per country):
+1. **Company**: set *Country*, then fill in the *GCC HR Compliance* section: employer or establishment ID, plus the WPS bank routing code, bank short name and IBAN.
+2. **GCC Country Rule** (one per country):
    - *End of Service Gratuity* tab: add the **Base Wage Components**. For example, Basic for the UAE, or Basic + Housing + fixed allowances for KSA.
    - *Social Insurance* tab: add the **Contributory Wage Components** and set a **deduction Salary Component** on each contribution row. Don't also put those components in the Salary Structure.
    - Check every rate and threshold with your advisor. The defaults show common practice in late 2026.
 3. **Salary Components**: set the *WPS Earning Category* (Basic / Housing / Transport / Food / Social Allowance / Other Fixed / Variable). For variable pay, set the *Variable Pay Type*; for deductions, the *WPS Deduction Reason*.
-4. **Employee** › *Gulf Compliance* tab: set Nationality, residence ID, WPS person ID (UAE), bank routing code and IBAN.
-5. **Gulf HR Settings**: reminder days, notification role, and the gratuity earning component.
-6. Optional: open each Gulf Country Rule and click **Create Leave Types & Policy**.
+4. **Employee** › *GCC Compliance* tab: set Nationality, residence ID, WPS person ID (UAE), bank routing code and IBAN.
+5. **GCC HR Settings**: reminder days, notification role, and the gratuity earning component.
+6. Optional: open each GCC Country Rule and click **Create Leave Types & Policy**.
 
 The [user manual](docs/user-manual.md) explains each step in detail.
 
@@ -93,17 +116,17 @@ For a test site only:
 
 ```bash
 # fresh site: run the setup wizard and load six demo companies with payroll, WPS files and gratuity
-bench --site <site> execute gulf_hr_compliance.setup.demo.setup_demo_site --kwargs "{'admin_password': '...'}"
+bench --site <site> execute gcc_hr_compliance.setup.demo.setup_demo_site --kwargs "{'admin_password': '...'}"
 
 # re-run the demo payroll after changing rules
-bench --site <site> execute gulf_hr_compliance.setup.demo.rebuild_demo_payroll
+bench --site <site> execute gcc_hr_compliance.setup.demo.rebuild_demo_payroll
 ```
 
 ### Tests
 
 ```bash
 # logic only, no site needed
-cd apps/gulf_hr_compliance && ../../env/bin/python -m unittest gulf_hr_compliance.tests.test_engines
+cd apps/gcc_hr_compliance && ../../env/bin/python -m unittest gcc_hr_compliance.tests.test_engines
 ```
 
 ### Disclaimer
