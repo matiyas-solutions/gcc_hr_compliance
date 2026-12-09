@@ -1,5 +1,5 @@
 [project]
-name = "gulf_hr_compliance"
+name = "gcc_hr_compliance"
 authors = [
     { name = "Matiyas Solutions LLP", email = "business@matiyas.com" }
 ]

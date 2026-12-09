@@ -1,6 +1,6 @@
 # GCC HR Compliance – User Manual
 
-GCC HR Compliance adds HR and payroll compliance for the six Gulf countries to Frappe HR (HRMS): the
+GCC HR Compliance adds HR and payroll compliance for the six GCC countries to Frappe HR (HRMS): the
 United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. This manual explains how to set the
 app up and how to use it each month.
 
@@ -43,8 +43,8 @@ Do these steps once, in this order. Steps 1 to 4 must be complete before the fir
 Open each **Company** and check that **Country** is set. The app uses the company's country to decide
 which rules apply.
 
-The first time you save a company in a Gulf country, the app creates the **Gulf Country Rule** and the
-country's document types for it, and shows a short message. Companies outside the Gulf are ignored.
+The first time you save a company in a GCC country, the app creates the **GCC Country Rule** and the
+country's document types for it, and shows a short message. Companies outside the GCC are ignored.
 
 In the **GCC HR Compliance** section of the company, fill in:
 
@@ -55,12 +55,12 @@ In the **GCC HR Compliance** section of the company, fill in:
 | WPS Payer ID | Qatar: Payer QID or EID. Oman: Payer CR, if different. |
 | WPS Bank Routing Code, Bank Short Name, Employer IBAN | The bank account salaries are paid from |
 
-### 1.2 Gulf Country Rule
+### 1.2 GCC Country Rule
 
-Go to **GCC HR Compliance › Setup › Gulf Country Rule** and open your country. The rule holds every legal
+Go to **GCC HR Compliance › Setup › GCC Country Rule** and open your country. The rule holds every legal
 value the app uses, on six tabs.
 
-![Gulf Country Rule – General tab](screenshots/03-country-rule-general.png)
+![GCC Country Rule – General tab](screenshots/03-country-rule-general.png)
 
 | Tab | What it holds | What you must do |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ value the app uses, on six tabs.
 example, Basic only for the UAE, Qatar and Oman, or Basic plus Housing plus fixed allowances for Saudi
 Arabia and Kuwait. Leave **Maximum Amount Counted** at 0 unless the law limits a component.
 
-![Gulf Country Rule – End of Service Gratuity tab](screenshots/04-country-rule-gratuity.png)
+![GCC Country Rule – End of Service Gratuity tab](screenshots/04-country-rule-gratuity.png)
 
 **Social insurance.** In **Contributory Wage Components**, list the components the authority charges on
 (for example, Basic and Housing for GOSI). For Qatar, set **Maximum Amount Counted** to 6,000 on the
@@ -86,7 +86,7 @@ Then, on every contribution row that has an **Employee Rate**, choose the **Empl
 
 > Do **not** also put these deduction components in your Salary Structure. The app calculates them.
 
-![Gulf Country Rule – Social Insurance tab](screenshots/05-country-rule-social-insurance.png)
+![GCC Country Rule – Social Insurance tab](screenshots/05-country-rule-social-insurance.png)
 
 Contribution rows can apply only to some employees:
 
@@ -110,22 +110,22 @@ Open each **Salary Component** and set:
 
 Also create one earning component for gratuity (for example *End of Service Gratuity*). You need it in step 1.4.
 
-### 1.4 Gulf HR Settings
+### 1.4 GCC HR Settings
 
-Go to **Setup › Gulf HR Settings**.
+Go to **Setup › GCC HR Settings**.
 
-![Gulf HR Settings](screenshots/16-gulf-hr-settings.png)
+![GCC HR Settings](screenshots/16-gcc-hr-settings.png)
 
 - **Document expiry**: turn reminders on and set the default days before expiry (for example `60,30,7,0`),
   whether the employee is notified, the role to notify (for example HR Manager) and an extra e-mail address.
 - **Social insurance**: keep **Apply Social Insurance in Salary Slips** ticked.
 - **Gratuity**: choose the **Gratuity Earning Component** from step 1.3.
-- **Sync Countries with Companies**: creates rules for Gulf countries your companies are in, and removes
+- **Sync Countries with Companies**: creates rules for GCC countries your companies are in, and removes
   rules and document types for countries where you have no company. Records already in use are kept.
 
 ### 1.5 Leave types (optional)
 
-On each Gulf Country Rule, click **Create Leave Types & Policy**. The app creates the statutory leave
+On each GCC Country Rule, click **Create Leave Types & Policy**. The app creates the statutory leave
 types (for example *Sick Leave – Half Pay* as a partly paid leave) and a draft **Leave Policy** with the
 yearly allocations. Review the policy, submit it and assign it to employees in Frappe HR as usual.
 
@@ -144,7 +144,7 @@ The workspace has shortcuts with counts, and a sidebar grouped by task:
 - **Payroll & WPS**: WPS Payroll File, Payroll Entry, Salary Slip
 - **End of Service**: Gratuity Calculation, Full and Final Statement
 - **Reports**: all compliance reports
-- **Setup**: Gulf Country Rule, Gulf HR Settings, Salary Component
+- **Setup**: GCC Country Rule, GCC HR Settings, Salary Component
 
 ![Workspace and sidebar](screenshots/02-workspace.png)
 
@@ -154,7 +154,7 @@ The workspace has shortcuts with counts, and a sidebar grouped by task:
 
 Open an **Employee** and go to the **GCC Compliance** tab.
 
-![Employee – GCC Compliance tab](screenshots/06-employee-gulf-tab.png)
+![Employee – GCC Compliance tab](screenshots/06-employee-gcc-tab.png)
 
 | Field | Why it matters |
 | --- | --- |
@@ -253,9 +253,9 @@ The hourly wage is the monthly wage ÷ 30 ÷ normal daily hours. Each country ru
 | Gross + premium on basic | Saudi Arabia | hourly gross wage + premium (for example 50%) on the hourly basic |
 
 **Overtime Slips (Frappe HR 16):** HRMS can create Overtime Slips from attendance. The app checks every slip
-against the same limits when it is saved. On the Gulf Country Rule, click **Create Overtime Types** to set
+against the same limits when it is saved. On the GCC Country Rule, click **Create Overtime Types** to set
 up a *Normal* and a *Night* overtime type with the country's multipliers and daily limit. First set the
-**Overtime Earning Component** in Gulf HR Settings.
+**Overtime Earning Component** in GCC HR Settings.
 
 > **Notes on HRMS Overtime Slips.** HRMS works out the hourly rate itself (monthly components ÷ payment days ÷
 > standard working hours), so its amounts can differ slightly from the Additional Salary method (÷ 30 days).
@@ -271,7 +271,7 @@ up a *Normal* and a *Night* overtime type with the country's multipliers and dai
 | Overtime hours per year | Kuwait 180 h; Saudi Arabia 720 h |
 
 Hours from both Additional Salary and Overtime Slips count towards the yearly total. When a limit is exceeded
-the app shows a warning; set **Gulf HR Settings › When Overtime Exceeds the Legal Limit = Block** to refuse
+the app shows a warning; set **GCC HR Settings › When Overtime Exceeds the Legal Limit = Block** to refuse
 the entry instead. The **Overtime Compliance** report lists each employee's hours by month, the busiest day,
 hours so far this year and any breach.
 
@@ -330,7 +330,7 @@ every month and company at a glance (see chapter 8).
 
 ## 7. End of service and gratuity
 
-When an employee leaves, calculate the end-of-service gratuity with a **Gulf Gratuity Calculation**.
+When an employee leaves, calculate the end-of-service gratuity with a **GCC Gratuity Calculation**.
 
 **To calculate gratuity:**
 
@@ -407,7 +407,7 @@ penalty estimate of AED 10,000 a month for each missing Emirati.
 
 ## 9. Country quick reference
 
-These are the defaults shipped with the app, checked in November–December 2026. Your Gulf Country Rule may differ.
+These are the defaults shipped with the app, checked in November–December 2026. Your GCC Country Rule may differ.
 
 | | UAE | Saudi Arabia | Qatar | Kuwait | Bahrain | Oman |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -425,7 +425,7 @@ These are the defaults shipped with the app, checked in November–December 2026
 
 ## 10. Keeping the rules up to date
 
-- **Laws change.** When a rate or rule changes, edit the **Gulf Country Rule**. For a dated change, add a
+- **Laws change.** When a rate or rule changes, edit the **GCC Country Rule**. For a dated change, add a
   new contribution row with **Effective From** and close the old row with **Effective Till**, so earlier
   months still calculate correctly.
 - **App updates** may ship new defaults. They are applied by `bench migrate`. Your own settings are kept:
@@ -439,16 +439,16 @@ These are the defaults shipped with the app, checked in November–December 2026
 
 | Problem | What to do |
 | --- | --- |
-| No social insurance on a salary slip | Check that the employee's **Nationality** is set, that the Gulf Country Rule has **Contributory Wage Components** and deduction components, and that *Apply Social Insurance in Salary Slips* is ticked in Gulf HR Settings. Then save the draft slip again. |
+| No social insurance on a salary slip | Check that the employee's **Nationality** is set, that the GCC Country Rule has **Contributory Wage Components** and deduction components, and that *Apply Social Insurance in Salary Slips* is ticked in GCC HR Settings. Then save the draft slip again. |
 | The wrong rate (old law or new law) | Set the employee's **Social Insurance Registration Date**. |
 | A gratuity calculation says "No submitted Salary Slip found" | Submit a salary slip for the employee first, or choose **Wage Source = Manual** and enter the monthly wage. |
 | "Set the Base Wage Components…" | Add the gratuity wage components on the country rule's *End of Service Gratuity* tab. |
 | The WPS file won't generate | Read the messages at the top of the form, fix the employee or company records, click **Get Salary Slips**, then **Generate File** again. |
 | Overtime amount not calculated | The employee needs a submitted salary slip (the wage comes from it), and **Overtime Hours** must be filled in. |
-| Overtime entry refused | It is over a legal limit and Gulf HR Settings is set to *Block*. Check the hours, or use *Warn* if your advisor approves. |
+| Overtime entry refused | It is over a legal limit and GCC HR Settings is set to *Block*. Check the hours, or use *Warn* if your advisor approves. |
 | A WPS file shows **Overdue** | Submit the file to your bank or portal, then click **Mark as Submitted**. |
-| A country's rule or documents are missing | Save the company with its Gulf country set, or click **Sync Countries with Companies** in Gulf HR Settings. |
-| Reminder e-mails aren't arriving | Check that reminders are on in Gulf HR Settings, an outgoing e-mail account is set up, and the scheduler is running. |
+| A country's rule or documents are missing | Save the company with its GCC country set, or click **Sync Countries with Companies** in GCC HR Settings. |
+| Reminder e-mails aren't arriving | Check that reminders are on in GCC HR Settings, an outgoing e-mail account is set up, and the scheduler is running. |
 
 ---
 

@@ -1,0 +1,190 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 19:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "contribution_name",
+  "applies_to",
+  "employee_rate",
+  "employer_rate",
+  "salary_component",
+  "from_date",
+  "to_date",
+  "sb_cond",
+  "insured_from",
+  "insured_before",
+  "cb_c1",
+  "wage_from",
+  "wage_to",
+  "cb_c2",
+  "service_years_from",
+  "service_years_to",
+  "nationality",
+  "basic_wage_only",
+  "sb_limits",
+  "min_base",
+  "cb_c3",
+  "max_base",
+  "sb_notes",
+  "notes"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "contribution_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Contribution",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "default": "Nationals",
+   "fieldname": "applies_to",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Applies To",
+   "options": "All Employees\nNationals\nGCC Nationals\nExpatriates\nNon-Nationals",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "employee_rate",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Employee Rate %"
+  },
+  {
+   "columns": 1,
+   "fieldname": "employer_rate",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Employer Rate %"
+  },
+  {
+   "columns": 2,
+   "description": "Deduction component the employee share is posted to. Leave empty to only track it.",
+   "fieldname": "salary_component",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee Deduction Component",
+   "options": "Salary Component"
+  },
+  {
+   "columns": 1,
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "Effective Till"
+  },
+  {
+   "description": "All conditions are optional; empty = no condition",
+   "fieldname": "sb_cond",
+   "fieldtype": "Section Break",
+   "label": "Conditions"
+  },
+  {
+   "description": "Compared with the employee's Social Insurance Registration Date (or Date of Joining)",
+   "fieldname": "insured_from",
+   "fieldtype": "Date",
+   "label": "Employee Insured On/After"
+  },
+  {
+   "fieldname": "insured_before",
+   "fieldtype": "Date",
+   "label": "Employee Insured Before"
+  },
+  {
+   "fieldname": "cb_c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Applies when the wage is at least this",
+   "fieldname": "wage_from",
+   "fieldtype": "Currency",
+   "label": "Contributory Wage From"
+  },
+  {
+   "description": "Applies when the wage is below this",
+   "fieldname": "wage_to",
+   "fieldtype": "Currency",
+   "label": "Contributory Wage Below"
+  },
+  {
+   "fieldname": "cb_c2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "service_years_from",
+   "fieldtype": "Float",
+   "label": "Service Years From"
+  },
+  {
+   "fieldname": "service_years_to",
+   "fieldtype": "Float",
+   "label": "Service Years Below"
+  },
+  {
+   "description": "e.g. home-country rates for GCC nationals under the GCC extension",
+   "fieldname": "nationality",
+   "fieldtype": "Link",
+   "label": "Only for Nationality",
+   "options": "Country"
+  },
+  {
+   "description": "Use components with WPS Earning Category Basic instead of the contributory wage components",
+   "fieldname": "basic_wage_only",
+   "fieldtype": "Check",
+   "label": "Contribute on Basic Wage Only"
+  },
+  {
+   "description": "Override the country's minimum / maximum contributory wage for this row",
+   "fieldname": "sb_limits",
+   "fieldtype": "Section Break",
+   "label": "Wage Limits for this Contribution"
+  },
+  {
+   "fieldname": "min_base",
+   "fieldtype": "Currency",
+   "label": "Minimum Contributory Wage"
+  },
+  {
+   "fieldname": "cb_c3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_base",
+   "fieldtype": "Currency",
+   "label": "Maximum Contributory Wage"
+  },
+  {
+   "fieldname": "sb_notes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-30 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GCC HR Compliance",
+ "name": "GCC Social Insurance Rule",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
