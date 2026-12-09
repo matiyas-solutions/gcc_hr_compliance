@@ -1,6 +1,6 @@
-# Gulf HR Compliance – User Manual
+# GCC HR Compliance – User Manual
 
-Gulf HR Compliance adds HR and payroll compliance for the six Gulf countries to Frappe HR (HRMS): the
+GCC HR Compliance adds HR and payroll compliance for the six Gulf countries to Frappe HR (HRMS): the
 United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. This manual explains how to set the
 app up and how to use it each month.
 
@@ -46,7 +46,7 @@ which rules apply.
 The first time you save a company in a Gulf country, the app creates the **Gulf Country Rule** and the
 country's document types for it, and shows a short message. Companies outside the Gulf are ignored.
 
-In the **Gulf HR Compliance** section of the company, fill in:
+In the **GCC HR Compliance** section of the company, fill in:
 
 | Field | What to enter |
 | --- | --- |
@@ -57,7 +57,7 @@ In the **Gulf HR Compliance** section of the company, fill in:
 
 ### 1.2 Gulf Country Rule
 
-Go to **Gulf HR Compliance › Setup › Gulf Country Rule** and open your country. The rule holds every legal
+Go to **GCC HR Compliance › Setup › Gulf Country Rule** and open your country. The rule holds every legal
 value the app uses, on six tabs.
 
 ![Gulf Country Rule – General tab](screenshots/03-country-rule-general.png)
@@ -133,8 +133,8 @@ yearly allocations. Review the policy, submit it and assign it to employees in F
 
 ## 2. Finding your way around
 
-On Frappe 16, open the **Apps** screen and click **Gulf HR Compliance**. On Frappe 15, open the
-**Gulf HR Compliance** workspace from the desk.
+On Frappe 16, open the **Apps** screen and click **GCC HR Compliance**. On Frappe 15, open the
+**GCC HR Compliance** workspace from the desk.
 
 ![Apps screen](screenshots/01-apps-screen.png)
 
@@ -152,9 +152,9 @@ The workspace has shortcuts with counts, and a sidebar grouped by task:
 
 ## 3. Employees
 
-Open an **Employee** and go to the **Gulf Compliance** tab.
+Open an **Employee** and go to the **GCC Compliance** tab.
 
-![Employee – Gulf Compliance tab](screenshots/06-employee-gulf-tab.png)
+![Employee – GCC Compliance tab](screenshots/06-employee-gulf-tab.png)
 
 | Field | Why it matters |
 | --- | --- |
@@ -212,7 +212,7 @@ Run payroll in Frappe HR as usual: create a **Payroll Entry**, get employees, cr
 ### What the app adds to each salary slip
 
 **Social insurance.** Every draft salary slip gets the employee's share of social insurance as a
-deduction. The **Social Insurance (Gulf)** section on the *Net Pay Info* tab shows:
+deduction. The **Social Insurance (GCC)** section on the *Net Pay Info* tab shows:
 
 - the scheme (GOSI, GPSSA, GRSIA, PIFSS, SIO, SPF)
 - the employee's nationality category
@@ -240,7 +240,7 @@ The app prices overtime from **hours** and checks the legal limits.
 **Entering overtime (Frappe HR 15 and 16):**
 
 1. Create an **Additional Salary** for the employee with your overtime earning component (for example *Overtime*) and the payroll date.
-2. Open **Overtime Hours (Gulf)** and enter the **Overtime Hours**, the **Overtime Type** (Normal, Night, Rest Day or Public Holiday) and the **Days Worked** the hours were spread over.
+2. Open **Overtime Hours (GCC)** and enter the **Overtime Hours**, the **Overtime Type** (Normal, Night, Rest Day or Public Holiday) and the **Days Worked** the hours were spread over.
 3. Save. The **Amount** is calculated and the **Calculation** field shows how, for example
    `8 h normal overtime x 30.026 (24.021 hourly basic x 1.25)`.
 
@@ -372,7 +372,7 @@ through the employee's final salary slip, or through Frappe HR's **Full and Fina
 
 ## 8. Reports
 
-All reports are under **Gulf HR Compliance › Reports**.
+All reports are under **GCC HR Compliance › Reports**.
 
 | Report | Use it for |
 | --- | --- |
@@ -452,4 +452,4 @@ These are the defaults shipped with the app, checked in November–December 2026
 
 ---
 
-© 2026 Matiyas Solutions LLP · Gulf HR Compliance v0.5
+© 2026 Matiyas Solutions LLP · GCC HR Compliance v0.6

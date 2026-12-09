@@ -1,5 +1,5 @@
 app_name = "gulf_hr_compliance"
-app_title = "Gulf HR Compliance"
+app_title = "GCC HR Compliance"
 app_publisher = "Matiyas Solutions LLP"
 app_description = "HR compliance for GCC countries (UAE, KSA, Qatar, Kuwait, Bahrain, Oman) on Frappe HR"
 app_email = "business@matiyas.com"
@@ -15,13 +15,13 @@ except Exception:
 	_desk = "/app"
 
 app_logo_url = "/assets/gulf_hr_compliance/images/gulf-hr-compliance-logo.svg"
-app_home = f"{_desk}/gulf-hr-compliance"
+app_home = f"{_desk}/gcc-hr-compliance"
 
 add_to_apps_screen = [
 	{
 		"name": "gulf_hr_compliance",
 		"logo": app_logo_url,
-		"title": "Gulf HR Compliance",
+		"title": "GCC HR Compliance",
 		"route": app_home,
 		"has_permission": "gulf_hr_compliance.compliance.utils.check_app_permission",
 	}

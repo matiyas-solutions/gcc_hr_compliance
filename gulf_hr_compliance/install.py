@@ -49,7 +49,7 @@ def on_company_update(doc, method=None):
 	"""Company hook: set up compliance defaults the first time a Gulf country is used."""
 	if doc.country in GCC_COUNTRIES and setup_country(doc.country):
 		frappe.msgprint(
-			_("Gulf HR Compliance rules for {0} were created. Review them in Gulf Country Rule.").format(
+			_("GCC HR Compliance rules for {0} were created. Review them in Gulf Country Rule.").format(
 				frappe.bold(doc.country)
 			),
 			alert=True,

@@ -5,3 +5,4 @@ gulf_hr_compliance.patches.v0_2.update_country_rules_nov_2026
 gulf_hr_compliance.patches.v0_3.compliance_rules_dec_2026
 gulf_hr_compliance.patches.v0_3.research_updates_dec_2026
 gulf_hr_compliance.patches.v0_5.overtime_limits
+gulf_hr_compliance.patches.v0_6.rename_to_gcc_hr_compliance

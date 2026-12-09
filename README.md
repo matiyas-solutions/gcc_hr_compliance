@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="gulf_hr_compliance/public/images/gulf-hr-compliance-logo.svg" alt="Gulf HR Compliance logo" width="96">
+  <img src="gulf_hr_compliance/public/images/gulf-hr-compliance-logo.svg" alt="GCC HR Compliance logo" width="96">
 </p>
 
-## Gulf HR Compliance
+## GCC HR Compliance
 
 One Frappe HR app for HR and payroll compliance in all six GCC countries:
 United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.
@@ -13,6 +13,8 @@ follows the rule for its own country (`Company.country`).
 
 Works with **Frappe, ERPNext and HRMS version 15 or 16** (Python 3.10 – 3.14).
 
+The app's internal name is `gulf_hr_compliance` (used by `bench get-app`, `install-app` and the GitHub repository); the product is called **GCC HR Compliance**.
+
 📘 **[User manual](docs/user-manual.md)**: how HR and payroll teams use the app, step by step.
 
 ### Screenshots
@@ -21,7 +23,7 @@ Works with **Frappe, ERPNext and HRMS version 15 or 16** (Python 3.10 – 3.14).
 | --- | --- |
 | ![Apps screen](docs/screenshots/01-apps-screen.png) <br> **Apps screen**: the app tile | ![Workspace](docs/screenshots/02-workspace.png) <br> **Workspace and sidebar** |
 | ![Country rule – gratuity](docs/screenshots/04-country-rule-gratuity.png) <br> **Gulf Country Rule**: gratuity settings | ![Country rule – social insurance](docs/screenshots/05-country-rule-social-insurance.png) <br> **Gulf Country Rule**: social insurance rates |
-| ![Employee Gulf Compliance tab](docs/screenshots/06-employee-gulf-tab.png) <br> **Employee**: Gulf Compliance tab | ![Compliance documents](docs/screenshots/07-compliance-documents.png) <br> **Compliance documents** with expiry status |
+| ![Employee GCC Compliance tab](docs/screenshots/06-employee-gulf-tab.png) <br> **Employee**: GCC Compliance tab | ![Compliance documents](docs/screenshots/07-compliance-documents.png) <br> **Compliance documents** with expiry status |
 | ![Gratuity calculation](docs/screenshots/08-gratuity-calculation.png) <br> **Gratuity calculation** (KSA resignation) | ![Salary slip social insurance](docs/screenshots/09-salary-slip-social-insurance.png) <br> **Salary Slip**: social insurance section |
 | ![WPS payroll file](docs/screenshots/10-wps-payroll-file.png) <br> **WPS Payroll File** | ![WPS compliance report](docs/screenshots/11-report-wps-compliance.png) <br> **WPS Compliance Status** report |
 | ![Nationalization report](docs/screenshots/12-report-nationalization.png) <br> **Nationalization Ratio** report | ![Gratuity provision report](docs/screenshots/13-report-gratuity-provision.png) <br> **Gratuity Provision** report |
@@ -57,7 +59,7 @@ bench --site <site> migrate
 ```
 
 On install the app:
-- adds custom fields to Employee (**Gulf Compliance** tab), Company, Salary Component and Salary Slip
+- adds custom fields to Employee (**GCC Compliance** tab), Company, Salary Component and Salary Slip
 - creates a Gulf Country Rule for each Gulf country one of your Companies is in (a new company in another Gulf country gets its rule automatically)
 - creates Gulf Document Types and Gulf HR Settings
 
@@ -65,13 +67,13 @@ On Frappe v16 the app appears on the Apps screen and, in *Desktop Icons* mode, o
 
 ### Setup checklist
 
-1. **Company**: set *Country*, then fill in the *Gulf HR Compliance* section: employer or establishment ID, plus the WPS bank routing code, bank short name and IBAN.
+1. **Company**: set *Country*, then fill in the *GCC HR Compliance* section: employer or establishment ID, plus the WPS bank routing code, bank short name and IBAN.
 2. **Gulf Country Rule** (one per country):
    - *End of Service Gratuity* tab: add the **Base Wage Components**. For example, Basic for the UAE, or Basic + Housing + fixed allowances for KSA.
    - *Social Insurance* tab: add the **Contributory Wage Components** and set a **deduction Salary Component** on each contribution row. Don't also put those components in the Salary Structure.
    - Check every rate and threshold with your advisor. The defaults show common practice in late 2026.
 3. **Salary Components**: set the *WPS Earning Category* (Basic / Housing / Transport / Food / Social Allowance / Other Fixed / Variable). For variable pay, set the *Variable Pay Type*; for deductions, the *WPS Deduction Reason*.
-4. **Employee** › *Gulf Compliance* tab: set Nationality, residence ID, WPS person ID (UAE), bank routing code and IBAN.
+4. **Employee** › *GCC Compliance* tab: set Nationality, residence ID, WPS person ID (UAE), bank routing code and IBAN.
 5. **Gulf HR Settings**: reminder days, notification role, and the gratuity earning component.
 6. Optional: open each Gulf Country Rule and click **Create Leave Types & Policy**.
 

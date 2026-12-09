@@ -2,7 +2,7 @@ CATEGORY_OPTIONS = "\nNationals\nGCC Nationals\nExpatriates"
 
 CUSTOM_FIELDS = {
 	"Employee": [
-		{"fieldname": "gulf_compliance_tab", "fieldtype": "Tab Break", "label": "Gulf Compliance", "insert_after": "iban"},
+		{"fieldname": "gulf_compliance_tab", "fieldtype": "Tab Break", "label": "GCC Compliance", "insert_after": "iban"},
 		{"fieldname": "gulf_nationality", "fieldtype": "Link", "label": "Nationality", "options": "Country",
 		 "insert_after": "gulf_compliance_tab", "in_standard_filter": 1},
 		{"fieldname": "gulf_nationality_category", "fieldtype": "Select", "label": "Nationality Category",
@@ -45,7 +45,7 @@ CUSTOM_FIELDS = {
 		 "insert_after": "gulf_bank_routing_code"},
 	],
 	"Company": [
-		{"fieldname": "gulf_compliance_section", "fieldtype": "Section Break", "label": "Gulf HR Compliance",
+		{"fieldname": "gulf_compliance_section", "fieldtype": "Section Break", "label": "GCC HR Compliance",
 		 "insert_after": "registration_details", "collapsible": 1},
 		{"fieldname": "gulf_employer_id", "fieldtype": "Data", "label": "Labour Ministry Employer / Establishment ID",
 		 "insert_after": "gulf_compliance_section"},
@@ -76,7 +76,7 @@ CUSTOM_FIELDS = {
 		 "description": "Qatar WPS deduction reason code. Empty = 99 (Other, with the component names as notes)"},
 	],
 	"Additional Salary": [
-		{"fieldname": "gulf_overtime_section", "fieldtype": "Section Break", "label": "Overtime Hours (Gulf)",
+		{"fieldname": "gulf_overtime_section", "fieldtype": "Section Break", "label": "Overtime Hours (GCC)",
 		 "insert_after": "overwrite_salary_structure_amount", "collapsible": 1,
 		 "description": "Enter hours to price overtime from the Gulf Country Rule and check the legal limits"},
 		{"fieldname": "gulf_overtime_hours", "fieldtype": "Float", "label": "Overtime Hours",
@@ -92,7 +92,7 @@ CUSTOM_FIELDS = {
 	"Salary Slip": [
 		# Net Pay Info tab, after the net pay figures. Anchored on a field that is followed by a
 		# Section Break: v16 moves a custom section forward to the next Section Break, past tabs.
-		{"fieldname": "gulf_si_section", "fieldtype": "Section Break", "label": "Social Insurance (Gulf)",
+		{"fieldname": "gulf_si_section", "fieldtype": "Section Break", "label": "Social Insurance (GCC)",
 		 "insert_after": "base_month_to_date", "collapsible": 0},
 		{"fieldname": "gulf_si_scheme", "fieldtype": "Data", "label": "Scheme", "read_only": 1,
 		 "insert_after": "gulf_si_section"},

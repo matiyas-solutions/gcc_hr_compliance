@@ -11,7 +11,7 @@
  "icon": "shield-check",
  "idx": 0,
  "is_hidden": 0,
- "label": "Gulf HR Compliance",
+ "label": "GCC HR Compliance",
  "links": [
   {
    "hidden": 0,
@@ -263,10 +263,10 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-02 15:10:00.000000",
+ "modified": "2026-12-09 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Gulf HR Compliance",
- "name": "Gulf HR Compliance",
+ "name": "GCC HR Compliance",
  "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
@@ -326,6 +326,6 @@
   }
  ],
  "standard": 1,
- "title": "Gulf HR Compliance",
+ "title": "GCC HR Compliance",
  "type": "Workspace"
 }
