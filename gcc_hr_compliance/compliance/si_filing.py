@@ -38,7 +38,7 @@ KEYWORDS = [
 	("Contributory Wage", ("wage", "salary", "contributory", "الأجر", "الراتب")),
 	("Employee Name", ("name", "الاسم", "اسم")),
 	("Insurance No", ("insurance", "insured", "social security", "pension no", "رقم المؤمن", "رقم التأمين", "رقم الاشتراك")),
-	("National / Residence ID", ("civil", "national id", "iqama", "cpr", "qid", "emirates id", "resident", "id no", "الرقم المدني", "الهوية", "الإقامة", "السجل")),
+	("National / Residence ID", ("civil", "national id", "iqama", "cpr", "qid", "emirates id", "resident", "id no", "الرقم المدني", "الهوية", "الإقامة")),
 	("Nationality", ("nationality", "الجنسية")),
 	("Employer No", ("employer", "establishment", "صاحب العمل", "المنشأة")),
 	("Period (YYYY-MM)", ("month", "period", "الشهر", "الفترة")),

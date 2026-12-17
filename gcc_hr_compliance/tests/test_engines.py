@@ -509,13 +509,13 @@ class TestSIFiling(unittest.TestCase):
 	def test_template_headers(self):
 		guesses = {h: guess_source(h) for h in (
 			"Civil ID No", "Insured Name", "Social Security No.", "Basic Salary", "Employee Share", "Employer Share",
-			"Total Contribution", "Month", "Record Type", "الرقم المدني", "الاسم", "الأجر الخاضع للاشتراك", "حصة صاحب العمل")}
+			"Total Contribution", "Month", "Record Type", "الرقم المدني", "الاسم", "الأجر الخاضع للاشتراك", "حصة صاحب العمل", "نوع السجل")}
 		self.assertEqual(guesses, {
 			"Civil ID No": "National / Residence ID", "Insured Name": "Employee Name", "Social Security No.": "Insurance No",
 			"Basic Salary": "Contributory Wage", "Employee Share": "Employee Share", "Employer Share": "Employer Share",
 			"Total Contribution": "Total", "Month": "Period (YYYY-MM)", "Record Type": "Fixed Value",
 			"الرقم المدني": "National / Residence ID", "الاسم": "Employee Name", "الأجر الخاضع للاشتراك": "Contributory Wage",
-			"حصة صاحب العمل": "Employer Share"})
+			"حصة صاحب العمل": "Employer Share", "نوع السجل": "Fixed Value"})
 		self.assertEqual(len(columns_from_headers(["A", None, " ", "Name"])), 2)  # blank headers skipped
 
 
