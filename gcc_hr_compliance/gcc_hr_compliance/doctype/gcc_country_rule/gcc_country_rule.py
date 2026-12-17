@@ -108,6 +108,36 @@ class GCCCountryRule(Document):
 				frappe.throw(_("{0}: rows {1} and {2} overlap").format(label, row.idx, nxt.idx))
 
 	@frappe.whitelist()
+	def import_filing_template(self, file_url):
+		"""Fill Filing File Columns from the header row of the authority's template (Excel or CSV)."""
+		import csv
+		import io
+
+		from gcc_hr_compliance.compliance.si_filing import columns_from_headers
+
+		frappe.only_for(("HR Manager", "System Manager"))
+		file = frappe.get_doc("File", {"file_url": file_url})
+		content = file.get_content()
+		if file.file_name.lower().endswith((".xlsx", ".xlsm")):
+			from openpyxl import load_workbook
+
+			ws = load_workbook(io.BytesIO(content), read_only=True).active
+			headers = next(ws.iter_rows(max_row=1, values_only=True), ())
+			self.si_filing_file_type = "Excel"
+		elif file.file_name.lower().endswith(".csv"):
+			text = content.decode("utf-8-sig") if isinstance(content, bytes) else content
+			headers = next(csv.reader(io.StringIO(text)), [])
+			self.si_filing_file_type = "CSV"
+		else:
+			frappe.throw(_("Upload the template as an Excel (.xlsx) or CSV file"))
+		columns = columns_from_headers(list(headers))
+		if not columns:
+			frappe.throw(_("No column headers found in the first row of {0}").format(file.file_name))
+		self.set("si_filing_columns", columns)
+		self.save()
+		return {"columns": len(columns), "unmatched": [c["column_header"] for c in columns if c["source"] == "Fixed Value"]}
+
+	@frappe.whitelist()
 	def create_leave_types_and_policy(self):
 		frappe.only_for(("HR Manager", "System Manager"))
 		created = []

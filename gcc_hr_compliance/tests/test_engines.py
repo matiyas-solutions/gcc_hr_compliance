@@ -11,7 +11,7 @@ from gcc_hr_compliance.compliance import wps
 from gcc_hr_compliance.compliance.benefits import _shift_end, air_ticket_accrual, leave_provision, unearned_allocation
 from gcc_hr_compliance.compliance.documents import document_status, reminder_due
 from gcc_hr_compliance.compliance.gratuity import calculate_gratuity
-from gcc_hr_compliance.compliance.si_filing import DEFAULT_COLUMNS, build_rows, write_file
+from gcc_hr_compliance.compliance.si_filing import DEFAULT_COLUMNS, build_rows, columns_from_headers, guess_source, write_file
 from gcc_hr_compliance.compliance.social_insurance import clamp, compute_contributions, contributory_wage
 from gcc_hr_compliance.compliance.utils import arabic_amount_in_words, category_matches, classify_nationality, parse_day_list
 from gcc_hr_compliance.setup.country_rules import COUNTRY_RULES
@@ -505,6 +505,18 @@ class TestSIFiling(unittest.TestCase):
 		self.assertEqual(rows, [["SI-1", 375.0, "M"]])
 		self.assertEqual(write_file(header, rows, "CSV", 3).decode().splitlines()[1], "SI-1,375.000,M")
 		self.assertEqual(write_file(header, rows, "Excel")[:2], b"PK")  # xlsx is a zip
+
+	def test_template_headers(self):
+		guesses = {h: guess_source(h) for h in (
+			"Civil ID No", "Insured Name", "Social Security No.", "Basic Salary", "Employee Share", "Employer Share",
+			"Total Contribution", "Month", "Record Type", "الرقم المدني", "الاسم", "الأجر الخاضع للاشتراك", "حصة صاحب العمل")}
+		self.assertEqual(guesses, {
+			"Civil ID No": "National / Residence ID", "Insured Name": "Employee Name", "Social Security No.": "Insurance No",
+			"Basic Salary": "Contributory Wage", "Employee Share": "Employee Share", "Employer Share": "Employer Share",
+			"Total Contribution": "Total", "Month": "Period (YYYY-MM)", "Record Type": "Fixed Value",
+			"الرقم المدني": "National / Residence ID", "الاسم": "Employee Name", "الأجر الخاضع للاشتراك": "Contributory Wage",
+			"حصة صاحب العمل": "Employer Share"})
+		self.assertEqual(len(columns_from_headers(["A", None, " ", "Name"])), 2)  # blank headers skipped
 
 
 if __name__ == "__main__":

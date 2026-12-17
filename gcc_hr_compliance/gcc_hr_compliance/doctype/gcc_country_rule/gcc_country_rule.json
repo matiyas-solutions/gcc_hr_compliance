@@ -99,6 +99,7 @@
   "statutory_leaves",
   "leave_wage_gross",
   "leave_base_components",
+  "leave_include_in_kind",
   "wps_tab",
   "wps_format",
   "wps_due_days",
@@ -607,6 +608,12 @@
    "description": "Earnings used to value unused annual leave paid out on exit (Leave and Air Ticket Provision). Empty = gross pay if ticked above, otherwise the gratuity wage base. Oman: gross wage (RD 53/2023). UAE and Qatar: basic wage. KSA: actual wage (basic + allowances). Bahrain: basic + social allowance, as for gratuity (Law 36/2012)."
   },
   {
+   "fieldname": "leave_include_in_kind",
+   "fieldtype": "Check",
+   "label": "Include In-Kind Benefits in Leave Wage",
+   "description": "Add the employee's Monthly In-Kind Benefits (e.g. provided housing) to the leave wage. Kuwait: Art. 55 counts cash and in-kind benefits in the wage; lawyers differ on whether they apply to leave pay, so tick it if your advisor says so."
+  },
+  {
    "fieldname": "wps_tab",
    "fieldtype": "Tab Break",
    "label": "WPS"
@@ -706,7 +713,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-17 19:00:00.000000",
+ "modified": "2026-12-17 21:00:00.000000",
  "modified_by": "Administrator",
  "module": "GCC HR Compliance",
  "name": "GCC Country Rule",

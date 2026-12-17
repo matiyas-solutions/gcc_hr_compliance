@@ -125,7 +125,9 @@ Go to **Setup › GCC HR Settings**.
 - **Ramadan**: enter the start and end dates each year once they are announced, and the time the Ramadan shift starts.
   **Apply Ramadan Hours** assigns a shift of the country's Ramadan hours (from the GCC Country Rule) for those dates to
   every active employee with **Reduced Ramadan Hours** ticked. Running it again skips employees who already have the shift.
-  The shifts matter only if you track attendance with shifts and check-ins in Frappe HR.
+  The shifts matter only if you track attendance with shifts and check-ins in Frappe HR. Without shifts, the Ramadan
+  dates still apply to overtime: hours entered for a date in Ramadan are checked against the Ramadan working day, and the
+  calculation reminds you that hours beyond it are overtime.
 - **Sync Countries with Companies**: creates rules for GCC countries your companies are in, and removes
   rules and document types for countries where you have no company. Records already in use are kept.
 
@@ -135,7 +137,8 @@ On the **Statutory Leave** tab of each GCC Country Rule, set the wage unused ann
 leaves: list **Leave Wage Components**, or tick **Value Leave on Gross Pay** to use all regular earnings of the last
 salary slip (ticked for Oman, which pays on the gross wage, and Kuwait, where the leave cash equivalent follows the Article 55
 wage: basic plus periodic allowances). If neither is set, the gratuity wage base is used, which is right for the UAE and
-Qatar (basic), KSA (basic plus allowances) and Bahrain (basic plus social allowance).
+Qatar (basic), KSA (basic plus allowances) and Bahrain (basic plus social allowance). Tick **Include In-Kind Benefits in
+Leave Wage** to add each employee's **Monthly In-Kind Benefits** (Kuwait lawyers differ on this; ask your advisor).
 
 On each GCC Country Rule, click **Create Leave Types & Policy**. The app creates the statutory leave
 types (for example *Sick Leave – Half Pay* as a partly paid leave) and a draft **Leave Policy** with the
@@ -183,7 +186,8 @@ Open an **Employee** and go to the **GCC Compliance** tab.
 | **Bank Routing / Agent Code, Bank Short Name / BIC** | Used in WPS files. The IBAN is taken from the employee's standard **IBAN** field. |
 | **Air Ticket Every (Months), Ticket Value, Destination** | The contractual home-leave ticket, for example every 12 or 24 months, and the fare for one entitlement (employee and covered family). Leave **Every** at 0 if there is none. |
 | **Last Ticket Taken On** | Update it when the employee uses a ticket: the accrual starts again from this date. If blank, the Date of Joining is used. |
-| **Reduced Ramadan Hours** | Ticked by default. Untick it where the law limits Ramadan hours to Muslims (for example KSA) and the employee is not covered. |
+| **Monthly In-Kind Benefits** | Value of benefits that are not on the payslip, such as housing the employer provides. Added to the leave wage where the country rule has **Include In-Kind Benefits in Leave Wage** ticked. |
+| **Reduced Ramadan Hours** | Ticked by default. Inside the Ramadan dates, overtime for these employees is checked against the Ramadan working day. Untick it where the law limits Ramadan hours to Muslims (for example KSA) and the employee is not covered. |
 
 ![Employee – air ticket and Ramadan](screenshots/21-employee-air-ticket.png)
 
@@ -413,7 +417,7 @@ All reports are under **GCC HR Compliance › Reports**.
 | **WPS Compliance Status** | Each company and month: WPS file, due date, submission date, days late, share of wages covered, status |
 | **Gratuity Provision** | Gratuity owed to every active employee at a date, and the change since the previous month end. **Make Journal Entry** books the change as a draft Journal Entry (expense / provision accounts chosen per company; defaults from GCC HR Settings). |
 | **Nationalization Ratio** | Nationals counted against the target by company, branch, department or designation (profession quotas), with nationals still needed and an estimated penalty |
-| **Social Insurance Contribution Register** | Contributory wage and employee / employer contributions per salary slip. Choose a company and click **Download Filing File** for a CSV to upload or key in on the authority's portal. To match the authority's template, open the GCC Country Rule, go to **Social Insurance / Pension › Filing File**, choose **CSV** or **Excel** and list the **Filing File Columns** in the template's order: the header text, and which value goes in it (insurance number, ID, wage, shares, period as YYYY-MM or MM/YYYY, or a fixed value). If the table is empty, a standard layout is used. GOSI and SPF calculate contributions themselves from the wages registered on their portals and issue a monthly invoice: use the file to check that invoice and to spot wages that need updating. |
+| **Social Insurance Contribution Register** | Contributory wage and employee / employer contributions per salary slip. Choose a company and click **Download Filing File** for a CSV to upload or key in on the authority's portal. To match the authority's template, download it from the portal, open the GCC Country Rule and click **Import Filing Columns from Template** (Excel or CSV): the app reads the header row, sets the file type and guesses each column's value in English or Arabic. Check the guesses and pick a value for any column it lists as unmatched. You can also edit the columns by hand under **Social Insurance / Pension › Filing File**: choose **CSV** or **Excel** and list the **Filing File Columns** in the template's order: the header text, and which value goes in it (insurance number, ID, wage, shares, period as YYYY-MM or MM/YYYY, or a fixed value). If the table is empty, a standard layout is used. GOSI and SPF calculate contributions themselves from the wages registered on their portals and issue a monthly invoice: use the file to check that invoice and to spot wages that need updating. |
 | **Expiring Employee Documents** | Documents expiring within a number of days, or mandatory documents that are missing |
 | **Government Fees Forecast** | Monthly and yearly cost of government fees (KSA expatriate levy, Bahrain LMRA fees) by company |
 | **Overtime Compliance** | Overtime hours per employee and month against the daily, total-daily and annual limits |

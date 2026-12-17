@@ -30,6 +30,36 @@ DEFAULT_COLUMNS = [
 ]
 
 
+# header words -> value, checked in order (first match wins); English and Arabic
+KEYWORDS = [
+	("Employer Share", ("employer share", "employer contribution", "حصة صاحب العمل", "حصة المنشأة")),
+	("Employee Share", ("employee share", "employee contribution", "insured share", "حصة الموظف", "حصة المؤمن", "حصة العامل")),
+	("Total", ("total", "الإجمالي", "المجموع")),
+	("Contributory Wage", ("wage", "salary", "contributory", "الأجر", "الراتب")),
+	("Employee Name", ("name", "الاسم", "اسم")),
+	("Insurance No", ("insurance", "insured", "social security", "pension no", "رقم المؤمن", "رقم التأمين", "رقم الاشتراك")),
+	("National / Residence ID", ("civil", "national id", "iqama", "cpr", "qid", "emirates id", "resident", "id no", "الرقم المدني", "الهوية", "الإقامة", "السجل")),
+	("Nationality", ("nationality", "الجنسية")),
+	("Employer No", ("employer", "establishment", "صاحب العمل", "المنشأة")),
+	("Period (YYYY-MM)", ("month", "period", "الشهر", "الفترة")),
+	("Category", ("category", "الفئة")),
+	("Scheme", ("scheme", "branch", "النظام")),
+]
+
+
+def guess_source(header: str) -> str:
+	"""Best value for a template column header; "Fixed Value" when nothing matches."""
+	text = (header or "").strip().lower()
+	for source, words in KEYWORDS:
+		if any(w in text for w in words):
+			return source
+	return "Fixed Value"
+
+
+def columns_from_headers(headers: list) -> list[dict]:
+	return [{"column_header": str(h).strip(), "source": guess_source(str(h))} for h in headers if str(h or "").strip()]
+
+
 def build_rows(records: list[dict], columns: list[dict] | None = None) -> tuple[list[str], list[list]]:
 	"""Header and rows for `records` (dicts keyed by SOURCES) in the given column layout."""
 	columns = columns or DEFAULT_COLUMNS

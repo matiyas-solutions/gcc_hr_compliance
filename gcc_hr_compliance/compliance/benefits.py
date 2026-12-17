@@ -63,8 +63,17 @@ def get_leave_balance(employee: str, leave_types: list[str], as_on) -> float:
 
 
 def leave_wage(employee: str, rule_doc, as_on) -> float:
-	"""Monthly wage unused leave is valued on: the rule's leave components, else gross regular
-	earnings if ticked, else the gratuity wage base."""
+	"""Monthly wage unused leave is valued on, plus the employee's in-kind benefits if the rule says so."""
+	import frappe
+
+	wage = _leave_pay_wage(employee, rule_doc, as_on)
+	if rule_doc.leave_include_in_kind:
+		wage += float(frappe.db.get_value("Employee", employee, "gcc_in_kind_benefits") or 0)
+	return wage
+
+
+def _leave_pay_wage(employee: str, rule_doc, as_on) -> float:
+	"""The rule's leave components, else gross regular earnings if ticked, else the gratuity wage base."""
 	import frappe
 
 	from gcc_hr_compliance.compliance.gratuity import get_wage_from_last_slip
