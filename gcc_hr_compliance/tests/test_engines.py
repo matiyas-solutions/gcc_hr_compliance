@@ -11,6 +11,7 @@ from gcc_hr_compliance.compliance import wps
 from gcc_hr_compliance.compliance.benefits import _shift_end, air_ticket_accrual, leave_provision, unearned_allocation
 from gcc_hr_compliance.compliance.documents import document_status, reminder_due
 from gcc_hr_compliance.compliance.gratuity import calculate_gratuity
+from gcc_hr_compliance.compliance.si_filing import DEFAULT_COLUMNS, build_rows, write_file
 from gcc_hr_compliance.compliance.social_insurance import clamp, compute_contributions, contributory_wage
 from gcc_hr_compliance.compliance.utils import category_matches, classify_nationality, parse_day_list
 from gcc_hr_compliance.setup.country_rules import COUNTRY_RULES
@@ -477,6 +478,25 @@ class TestBenefits(unittest.TestCase):
 	def test_shift_end(self):
 		self.assertEqual(_shift_end("09:00:00", 6), "15:00:00")
 		self.assertEqual(_shift_end("20:30:00", 6), "02:30:00")
+
+
+class TestSIFiling(unittest.TestCase):
+	REC = {"Insurance No": "SI-1", "Employee Name": "A", "Contributory Wage": 375.0, "Employee Share": 30.0}
+
+	def test_default_layout(self):
+		header, rows = build_rows([self.REC])
+		self.assertEqual(header, [c["column_header"] for c in DEFAULT_COLUMNS])
+		self.assertEqual(rows[0][header.index("Insurance No")], "SI-1")
+
+	def test_custom_layout(self):
+		cols = [{"column_header": "رقم المشترك", "source": "Insurance No"},
+				{"column_header": "Wage", "source": "Contributory Wage"},
+				{"column_header": "Type", "source": "Fixed Value", "fixed_value": "M"}]
+		header, rows = build_rows([self.REC], cols)
+		self.assertEqual(header, ["رقم المشترك", "Wage", "Type"])
+		self.assertEqual(rows, [["SI-1", 375.0, "M"]])
+		self.assertEqual(write_file(header, rows, "CSV", 3).decode().splitlines()[1], "SI-1,375.000,M")
+		self.assertEqual(write_file(header, rows, "Excel")[:2], b"PK")  # xlsx is a zip
 
 
 if __name__ == "__main__":

@@ -86,6 +86,9 @@
   "social_insurance_base_components",
   "sb_si_rules",
   "social_insurance_rules",
+  "sb_si_filing",
+  "si_filing_file_type",
+  "si_filing_columns",
   "leave_tab",
   "annual_leave_days",
   "annual_leave_days_senior",
@@ -529,6 +532,26 @@
    "options": "GCC Social Insurance Rule"
   },
   {
+   "collapsible": 1,
+   "fieldname": "sb_si_filing",
+   "fieldtype": "Section Break",
+   "label": "Filing File"
+  },
+  {
+   "default": "CSV",
+   "fieldname": "si_filing_file_type",
+   "fieldtype": "Select",
+   "label": "File Type",
+   "options": "CSV\nExcel"
+  },
+  {
+   "description": "Column layout of Download Filing File on the Social Insurance Contribution Register. Copy the headers from the template your authority's portal gives you. Empty = a standard layout.",
+   "fieldname": "si_filing_columns",
+   "fieldtype": "Table",
+   "label": "Filing File Columns",
+   "options": "GCC Filing Column"
+  },
+  {
    "fieldname": "leave_tab",
    "fieldtype": "Tab Break",
    "label": "Statutory Leave"
@@ -676,7 +699,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-17 12:00:00.000000",
+ "modified": "2026-12-17 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "GCC HR Compliance",
  "name": "GCC Country Rule",
