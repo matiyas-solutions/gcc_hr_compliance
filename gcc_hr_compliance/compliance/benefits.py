@@ -1,0 +1,138 @@
+"""Leave and air-ticket provisions, the air ticket on final settlement, and Ramadan hours."""
+
+from datetime import date, timedelta
+
+AIR_TICKET = "Air Ticket"
+
+
+def air_ticket_accrual(start: date, as_on: date, every_months: int, value: float) -> dict:
+	"""Ticket value earned since `start` (last ticket or joining) and the next due date. Pure function.
+
+	Unused entitlements keep accruing: a ticket not taken is still owed."""
+	if not every_months or as_on < start:
+		return {"accrued": 0.0, "next_due": None}
+	months = (as_on - start).days * 12 / 365
+	month, year = start.month - 1 + int(every_months), start.year
+	year, month = year + month // 12, month % 12 + 1
+	day = min(start.day, 28 if month == 2 else 30 if month in (4, 6, 9, 11) else 31)
+	return {"accrued": round(float(value or 0) * months / int(every_months), 2), "next_due": date(year, month, day)}
+
+
+def leave_provision(balance_days: float, monthly_wage: float, month_days: float) -> float:
+	"""Value of unused leave days at the daily wage. Pure function."""
+	return round(max(float(balance_days or 0), 0) * float(monthly_wage or 0) / float(month_days or 30), 2)
+
+
+# --------------------------------------------------------------------------- frappe
+
+
+def annual_leave_types(rule_doc) -> list[str]:
+	"""Statutory leaves that carry forward and are paid: the annual leave owed on exit."""
+	return [r.leave_type_name for r in rule_doc.statutory_leaves if r.is_carry_forward and not r.is_lwp]
+
+
+def get_leave_balance(employee: str, leave_types: list[str], as_on) -> float:
+	import frappe
+	from hrms.hr.doctype.leave_application.leave_application import get_leave_balance_on
+
+	return sum(
+		float(get_leave_balance_on(employee, lt, as_on) or 0)
+		for lt in leave_types
+		if frappe.db.exists("Leave Type", lt)
+	)
+
+
+def get_air_ticket(employee: str, as_on) -> dict | None:
+	import frappe
+	from frappe.utils import getdate
+
+	emp = frappe.db.get_value(
+		"Employee",
+		employee,
+		["date_of_joining", "gcc_air_ticket_every_months", "gcc_air_ticket_value", "gcc_air_ticket_last_date",
+		 "gcc_air_ticket_destination"],
+		as_dict=True,
+	)
+	if not emp or not emp.gcc_air_ticket_every_months or not emp.date_of_joining:
+		return None
+	start = getdate(emp.gcc_air_ticket_last_date or emp.date_of_joining)
+	res = air_ticket_accrual(start, getdate(as_on), emp.gcc_air_ticket_every_months, emp.gcc_air_ticket_value)
+	res.update(start=start, destination=emp.gcc_air_ticket_destination, value=emp.gcc_air_ticket_value)
+	return res
+
+
+def add_air_ticket_to_settlement(doc, method=None):
+	"""Full and Final Statement before_insert: add the unused air ticket as a payable."""
+	from frappe import _
+
+	if not doc.relieving_date or any(r.component == AIR_TICKET for r in doc.payables):
+		return
+	ticket = get_air_ticket(doc.employee, doc.relieving_date)
+	if ticket and ticket["accrued"] > 0:
+		doc.append(
+			"payables",
+			{
+				"status": "Unsettled",
+				"component": AIR_TICKET,
+				"amount": ticket["accrued"],
+				"remark": _("Accrued since {0} (GCC HR Compliance). Replace with the actual fare if the contract says so.").format(
+					ticket["start"]
+				),
+			},
+		)
+
+
+def _shift_end(start, hours: float) -> str:
+	from frappe.utils import to_timedelta
+
+	end = (to_timedelta(start) + timedelta(hours=float(hours))).total_seconds() % 86400
+	return f"{int(end // 3600):02d}:{int(end % 3600 // 60):02d}:00"
+
+
+def ramadan_shift_type(hours: float, start) -> str:
+	import frappe
+
+	name = f"Ramadan {float(hours):g}h"
+	if not frappe.db.exists("Shift Type", name):
+		frappe.get_doc(
+			{"doctype": "Shift Type", "__newname": name, "start_time": start, "end_time": _shift_end(start, hours)}
+		).insert()
+	return name
+
+
+def apply_ramadan_hours(settings) -> dict:
+	"""Assign a reduced-hours shift for the Ramadan dates to active employees marked for it,
+	per company, using the hours in its GCC Country Rule."""
+	import frappe
+	from frappe import _
+
+	if not (settings.ramadan_start and settings.ramadan_end):
+		frappe.throw(_("Set the Ramadan start and end dates first"))
+	created, skipped = 0, []
+	rules = frappe.get_all("GCC Country Rule", {"enabled": 1, "ramadan_daily_hours": (">", 0)}, ["name", "ramadan_daily_hours"])
+	for rule in rules:
+		shift = ramadan_shift_type(rule.ramadan_daily_hours, settings.ramadan_shift_start or "09:00:00")
+		for company in frappe.get_all("Company", {"country": rule.name}, pluck="name"):
+			employees = frappe.get_all("Employee", {"company": company, "status": "Active", "gcc_ramadan_hours": 1}, pluck="name")
+			for emp in employees:
+				if frappe.db.exists(
+					"Shift Assignment",
+					{"employee": emp, "shift_type": shift, "start_date": settings.ramadan_start, "docstatus": 1},
+				):
+					continue
+				try:
+					frappe.get_doc(
+						{
+							"doctype": "Shift Assignment",
+							"employee": emp,
+							"company": company,
+							"shift_type": shift,
+							"start_date": settings.ramadan_start,
+							"end_date": settings.ramadan_end,
+						}
+					).submit()
+					created += 1
+				except frappe.ValidationError as e:  # e.g. an overlapping shift; report it and carry on
+					frappe.clear_messages()
+					skipped.append(f"{emp}: {e}")
+	return {"created": created, "skipped": skipped}

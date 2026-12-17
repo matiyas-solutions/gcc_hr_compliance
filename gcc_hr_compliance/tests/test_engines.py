@@ -8,6 +8,7 @@ import unittest
 from datetime import date, datetime
 
 from gcc_hr_compliance.compliance import wps
+from gcc_hr_compliance.compliance.benefits import _shift_end, air_ticket_accrual, leave_provision
 from gcc_hr_compliance.compliance.documents import document_status, reminder_due
 from gcc_hr_compliance.compliance.gratuity import calculate_gratuity
 from gcc_hr_compliance.compliance.social_insurance import clamp, compute_contributions, contributory_wage
@@ -448,6 +449,27 @@ class TestOvertime(unittest.TestCase):
 		self.assertEqual(len(limit_breaches([4.5], 100, om)), 2)  # over 4 h/day and over 12 h total
 		self.assertEqual(spread(9, 3), [3, 3, 3])
 		self.assertEqual(spread(5, 0), [5])
+
+
+class TestBenefits(unittest.TestCase):
+	def test_air_ticket_accrual(self):
+		r = air_ticket_accrual(date(2026, 1, 1), date(2026, 7, 2), 12, 2400)  # 182 days of a 12-month cycle
+		self.assertAlmostEqual(r["accrued"], 2400 * 182 * 12 / 365 / 12, places=2)
+		self.assertEqual(r["next_due"], date(2027, 1, 1))
+		self.assertEqual(air_ticket_accrual(date(2025, 8, 31), date(2026, 1, 1), 6, 1000)["next_due"], date(2026, 2, 28))
+		self.assertEqual(air_ticket_accrual(date(2026, 1, 1), date(2025, 12, 1), 12, 1000)["accrued"], 0)
+		self.assertEqual(air_ticket_accrual(date(2026, 1, 1), date(2026, 6, 1), 0, 1000)["accrued"], 0)
+		# unused tickets keep accruing past the due date
+		self.assertGreater(air_ticket_accrual(date(2024, 1, 1), date(2026, 1, 1), 12, 1000)["accrued"], 1990)
+
+	def test_leave_provision(self):
+		self.assertEqual(leave_provision(10, 9000, 30), 3000)
+		self.assertEqual(leave_provision(-2, 9000, 30), 0)  # overdrawn leave is not an asset
+		self.assertEqual(leave_provision(5, 3000, 0), 500)  # no divisor -> 30
+
+	def test_shift_end(self):
+		self.assertEqual(_shift_end("09:00:00", 6), "15:00:00")
+		self.assertEqual(_shift_end("20:30:00", 6), "02:30:00")
 
 
 if __name__ == "__main__":

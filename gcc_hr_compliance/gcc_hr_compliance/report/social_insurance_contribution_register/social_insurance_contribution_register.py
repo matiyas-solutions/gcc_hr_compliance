@@ -1,6 +1,9 @@
 # Copyright (c) 2026, Matiyas Solutions LLP
 # For license information, please see license.txt
 
+import csv
+import io
+
 import frappe
 from frappe import _
 from frappe.utils import flt
@@ -61,3 +64,38 @@ def get_columns():
 		{"label": _("Breakdown"), "fieldname": "gcc_si_breakdown", "fieldtype": "Data", "width": 300},
 		{"label": _("Currency"), "fieldname": "currency", "fieldtype": "Link", "options": "Currency", "hidden": 1},
 	]
+
+
+@frappe.whitelist()
+def download_filing_file(filters):
+	"""The register as a contribution-return CSV, one row per employee and month, for the
+	authority's portal (GOSI, GPSSA, SIO, SPF, PIFSS). Confirm the column layout with the authority."""
+	frappe.only_for(("HR Manager", "HR User", "System Manager"))
+	filters = frappe._dict(frappe.parse_json(filters))
+	if not filters.company:
+		frappe.throw(_("Select a Company: each authority takes its own file"))
+	_columns, rows = execute(filters)
+	ids = {
+		e.name: e
+		for e in frappe.get_all(
+			"Employee",
+			filters={"name": ("in", list({r.employee for r in rows}))},
+			fields=["name", "gcc_residence_id", "gcc_nationality"],
+		)
+	}
+	employer_no = frappe.db.get_value("Company", filters.company, "gcc_social_insurance_employer_no") or ""
+	out = io.StringIO()
+	writer = csv.writer(out)
+	writer.writerow(["Employer No", "Scheme", "Period", "Insurance No", "National / Residence ID", "Employee Name",
+					 "Nationality", "Category", "Contributory Wage", "Employee Share", "Employer Share", "Total"])
+	for r in rows:
+		emp = ids.get(r.employee) or frappe._dict()
+		places = 3 if r.currency in ("KWD", "BHD", "OMR") else 2  # the GCC's three-decimal currencies
+		writer.writerow([employer_no, r.gcc_si_scheme, r.start_date.strftime("%Y-%m"), r.social_insurance_no or "",
+						 emp.gcc_residence_id or "", r.employee_name, emp.gcc_nationality or "", r.gcc_si_category]
+						+ [f"{flt(v, places):.{places}f}" for v in (r.gcc_si_base, r.gcc_si_employee_contribution,
+																   r.gcc_si_employer_contribution, r.total)])
+	scheme = (rows[0].gcc_si_scheme if rows else "contributions").replace(" ", "_")
+	frappe.response["filename"] = f"{scheme}-{frappe.scrub(filters.company)}-{filters.from_date}.csv"
+	frappe.response["filecontent"] = out.getvalue()
+	frappe.response["type"] = "download"

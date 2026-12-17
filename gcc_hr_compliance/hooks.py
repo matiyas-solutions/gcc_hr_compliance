@@ -62,6 +62,9 @@ doc_events = {
 	"Overtime Slip": {
 		"validate": "gcc_hr_compliance.compliance.overtime.validate_overtime_slip",
 	},
+	"Full and Final Statement": {
+		"before_insert": "gcc_hr_compliance.compliance.benefits.add_air_ticket_to_settlement",
+	},
 	"Salary Slip": {
 		"validate": [
 			"gcc_hr_compliance.compliance.social_insurance.apply_social_insurance",
