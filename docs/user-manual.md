@@ -131,9 +131,11 @@ Go to **Setup › GCC HR Settings**.
 
 ### 1.5 Leave types (optional)
 
-On the **Statutory Leave** tab of each GCC Country Rule, fill in **Leave Wage Components**: the earnings unused
-annual leave is paid on when an employee leaves (Oman: gross wage; UAE and Qatar: basic; KSA: basic plus allowances).
-If it is empty, the gratuity wage base is used.
+On the **Statutory Leave** tab of each GCC Country Rule, set the wage unused annual leave is paid on when an employee
+leaves: list **Leave Wage Components**, or tick **Value Leave on Gross Pay** to use all regular earnings of the last
+salary slip (ticked for Oman, which pays on the gross wage). If neither is set, the gratuity wage base is used, which is
+right for the UAE and Qatar (basic), KSA (basic plus allowances) and Bahrain (basic plus social allowance). Kuwait sources
+differ between basic and full wage: confirm with your advisor.
 
 On each GCC Country Rule, click **Create Leave Types & Policy**. The app creates the statutory leave
 types (for example *Sick Leave – Half Pay* as a partly paid leave) and a draft **Leave Policy** with the
@@ -170,6 +172,7 @@ Open an **Employee** and go to the **GCC Compliance** tab.
 | --- | --- |
 | **Nationality** | Required. The app compares it with the company's country to set the **Nationality Category**: Nationals, GCC Nationals or Expatriates. This decides social insurance, gratuity and nationalisation counting. If it is blank, only rules for *All Employees* apply. |
 | **Contract Type / End Date** | Limited (fixed term) or Unlimited |
+| **Confirmation Date** (Joining tab) | End of probation. The Compliance Calendar uses it; if blank it shows the legal maximum probation. |
 | **Pay Basis** | Monthly, Daily or Hourly. Kuwait and Oman have different notice and probation for staff not paid monthly. |
 | **Contract Registered with Ministry** | Tick when the contract is registered (Qiwa, MOHRE, Qatar MOL e-contract, Oman MOL). Saudi Arabia counts only Saudis with a registered Qiwa contract for Nitaqat. |
 | **Social Insurance / Pension No.** | The employee's registration number |
@@ -251,7 +254,7 @@ stops the slip from being saved.
 ### Printing payslips in English and Arabic
 
 On a salary slip, click **Print** and choose the **Salary Slip English Arabic** format. Each component shows its
-**Name in Arabic** from the Salary Component, and social insurance shares are listed when they apply.
+**Name in Arabic** from the Salary Component, the net pay is written out in Arabic words, and social insurance shares are listed when they apply.
 
 ![English / Arabic payslip](screenshots/20-payslip-english-arabic.png)
 
@@ -406,9 +409,9 @@ All reports are under **GCC HR Compliance › Reports**.
 | Report | Use it for |
 | --- | --- |
 | **Compliance Calendar** | Everything due in a date range: document expiries, contract ends, probation ends, WPS deadlines, air tickets due and Ramadan. Negative *Days Left* means overdue. |
-| **Leave and Air Ticket Provision** | Annual leave earned and not yet taken, and air tickets earned, per employee, with the change since the previous month end. Leave is valued on the rule's **Leave Wage Components** (the gratuity wage base if empty) divided by the days-in-month divisor. Leave given up front for a whole year counts only the part earned so far, so the provision builds up month by month. |
+| **Leave and Air Ticket Provision** | Annual leave earned and not yet taken, and air tickets earned, per employee, with the change since the previous month end. Leave is valued on the rule's **Leave Wage Components** (the gratuity wage base if empty) divided by the days-in-month divisor. Leave given up front for a whole year counts only the part earned so far, so the provision builds up month by month. Unpaid leave does not earn air ticket value. **Make Journal Entry** books the change as a draft Journal Entry. |
 | **WPS Compliance Status** | Each company and month: WPS file, due date, submission date, days late, share of wages covered, status |
-| **Gratuity Provision** | Gratuity owed to every active employee at a date, and the change since the previous month end. Use the change for the monthly provision journal entry. |
+| **Gratuity Provision** | Gratuity owed to every active employee at a date, and the change since the previous month end. **Make Journal Entry** books the change as a draft Journal Entry (expense / provision accounts chosen per company; defaults from GCC HR Settings). |
 | **Nationalization Ratio** | Nationals counted against the target by company, branch, department or designation (profession quotas), with nationals still needed and an estimated penalty |
 | **Social Insurance Contribution Register** | Contributory wage and employee / employer contributions per salary slip. Choose a company and click **Download Filing File** for a CSV to upload or key in on the authority's portal. To match the authority's template, open the GCC Country Rule, go to **Social Insurance / Pension › Filing File**, choose **CSV** or **Excel** and list the **Filing File Columns** in the template's order: the header text, and which value goes in it (insurance number, ID, wage, shares, period as YYYY-MM or MM/YYYY, or a fixed value). If the table is empty, a standard layout is used. GOSI and SPF calculate contributions themselves from the wages registered on their portals and issue a monthly invoice: use the file to check that invoice and to spot wages that need updating. |
 | **Expiring Employee Documents** | Documents expiring within a number of days, or mandatory documents that are missing |

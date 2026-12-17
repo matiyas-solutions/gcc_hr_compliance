@@ -552,6 +552,7 @@ COUNTRY_RULES = [
 			   "adjust Effective From", from_date="2027-07-19", basic_wage_only=1),
 		],
 		"annual_leave_days": 30,
+		"leave_wage_gross": 1,
 		"annual_leave_days_senior": 30,
 		"annual_leave_seniority_years": 0,
 		"statutory_leaves": [

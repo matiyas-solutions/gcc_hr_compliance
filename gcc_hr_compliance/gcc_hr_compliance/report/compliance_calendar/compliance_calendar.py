@@ -46,12 +46,13 @@ def execute(filters=None):
 		if e.company not in rules:
 			rules[e.company] = get_country_rule_for_company(e.company)
 		rule = rules[e.company]
-		probation = e.final_confirmation_date
+		probation, note = e.final_confirmation_date, _("Confirm or end employment before this date")
 		if not probation and rule and e.date_of_joining:
+			note = _("Legal maximum probation. Set the Confirmation Date on the Employee for the actual date")
 			days = (e.gcc_pay_basis != "Monthly" and rule.max_probation_days_non_monthly) or rule.max_probation_days
 			probation = add_days(e.date_of_joining, days) if days else None
 		if probation and start <= getdate(probation) <= end:
-			add(probation, _("Probation End"), _("Confirm or end employment before this date"), e.name, e.company, "Employee", e.name)
+			add(probation, _("Probation End"), note, e.name, e.company, "Employee", e.name)
 		if e.gcc_air_ticket_every_months:
 			ticket = get_air_ticket(e.name, end)
 			if ticket and ticket["next_due"] and ticket["next_due"] <= end:

@@ -13,7 +13,7 @@ from gcc_hr_compliance.compliance.documents import document_status, reminder_due
 from gcc_hr_compliance.compliance.gratuity import calculate_gratuity
 from gcc_hr_compliance.compliance.si_filing import DEFAULT_COLUMNS, build_rows, write_file
 from gcc_hr_compliance.compliance.social_insurance import clamp, compute_contributions, contributory_wage
-from gcc_hr_compliance.compliance.utils import category_matches, classify_nationality, parse_day_list
+from gcc_hr_compliance.compliance.utils import arabic_amount_in_words, category_matches, classify_nationality, parse_day_list
 from gcc_hr_compliance.setup.country_rules import COUNTRY_RULES
 
 RULES = {r["country"]: r for r in COUNTRY_RULES}
@@ -460,6 +460,9 @@ class TestBenefits(unittest.TestCase):
 		self.assertEqual(air_ticket_accrual(date(2025, 8, 31), date(2026, 1, 1), 6, 1000)["next_due"], date(2026, 2, 28))
 		self.assertEqual(air_ticket_accrual(date(2026, 1, 1), date(2025, 12, 1), 12, 1000)["accrued"], 0)
 		self.assertEqual(air_ticket_accrual(date(2026, 1, 1), date(2026, 6, 1), 0, 1000)["accrued"], 0)
+		# unpaid leave does not earn ticket value
+		with_lwp = air_ticket_accrual(date(2026, 1, 1), date(2026, 7, 2), 12, 2400, unpaid_days=30)["accrued"]
+		self.assertAlmostEqual(with_lwp, 2400 * 152 * 12 / 365 / 12, places=2)
 		# unused tickets keep accruing past the due date
 		self.assertGreater(air_ticket_accrual(date(2024, 1, 1), date(2026, 1, 1), 12, 1000)["accrued"], 1990)
 
@@ -474,6 +477,11 @@ class TestBenefits(unittest.TestCase):
 		self.assertEqual(unearned_allocation(30, y0, y1, y1), 0)
 		self.assertEqual(unearned_allocation(30, y0, y1, date(2027, 2, 1)), 0)
 		self.assertAlmostEqual(unearned_allocation(30, y0, y1, date(2025, 12, 1)), 30)  # nothing earned before it starts
+
+	def test_arabic_amount_in_words(self):
+		self.assertEqual(arabic_amount_in_words(8662, "AED"), "فقط ثمانية آلاف و ستمائة و اثنان و ستون درهم إماراتي لا غير")
+		self.assertIn("و 567/1000", arabic_amount_in_words(1234.567, "KWD"))
+		self.assertIn("و 50/100", arabic_amount_in_words(10.5, "SAR"))
 
 	def test_shift_end(self):
 		self.assertEqual(_shift_end("09:00:00", 6), "15:00:00")

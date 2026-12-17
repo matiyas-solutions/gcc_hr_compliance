@@ -5,13 +5,12 @@ from datetime import date, timedelta
 AIR_TICKET = "Air Ticket"
 
 
-def air_ticket_accrual(start: date, as_on: date, every_months: int, value: float) -> dict:
-	"""Ticket value earned since `start` (last ticket or joining) and the next due date. Pure function.
-
-	Unused entitlements keep accruing: a ticket not taken is still owed."""
+def air_ticket_accrual(start: date, as_on: date, every_months: int, value: float, unpaid_days: float = 0) -> dict:
+	"""Ticket value earned since `start` (last ticket or joining), less unpaid leave, and the next
+	due date. Pure function. Unused entitlements keep accruing: a ticket not taken is still owed."""
 	if not every_months or as_on < start:
 		return {"accrued": 0.0, "next_due": None}
-	months = (as_on - start).days * 12 / 365
+	months = max((as_on - start).days - float(unpaid_days or 0), 0) * 12 / 365
 	month, year = start.month - 1 + int(every_months), start.year
 	year, month = year + month // 12, month % 12 + 1
 	day = min(start.day, 28 if month == 2 else 30 if month in (4, 6, 9, 11) else 31)
@@ -63,6 +62,27 @@ def get_leave_balance(employee: str, leave_types: list[str], as_on) -> float:
 	return round(total, 2)
 
 
+def leave_wage(employee: str, rule_doc, as_on) -> float:
+	"""Monthly wage unused leave is valued on: the rule's leave components, else gross regular
+	earnings if ticked, else the gratuity wage base."""
+	import frappe
+
+	from gcc_hr_compliance.compliance.gratuity import get_wage_from_last_slip
+
+	if rule_doc.leave_base_components or not rule_doc.leave_wage_gross:
+		base = rule_doc.leave_base_components or rule_doc.gratuity_base_components
+		return get_wage_from_last_slip(employee, {c.salary_component: c.max_amount for c in base}, as_on)[0]
+	_wage, slip = get_wage_from_last_slip(employee, [], as_on)
+	if not slip:
+		return 0.0
+	regular = frappe.get_all(
+		"Salary Detail",
+		filters={"parent": slip, "parenttype": "Salary Slip", "parentfield": "earnings", "additional_salary": ("is", "not set")},
+		pluck="salary_component",
+	)
+	return get_wage_from_last_slip(employee, regular, as_on)[0]
+
+
 def get_air_ticket(employee: str, as_on) -> dict | None:
 	import frappe
 	from frappe.utils import getdate
@@ -76,8 +96,11 @@ def get_air_ticket(employee: str, as_on) -> dict | None:
 	)
 	if not emp or not emp.gcc_air_ticket_every_months or not emp.date_of_joining:
 		return None
-	start = getdate(emp.gcc_air_ticket_last_date or emp.date_of_joining)
-	res = air_ticket_accrual(start, getdate(as_on), emp.gcc_air_ticket_every_months, emp.gcc_air_ticket_value)
+	from gcc_hr_compliance.compliance.gratuity import get_unpaid_leave_days
+
+	start, as_on = getdate(emp.gcc_air_ticket_last_date or emp.date_of_joining), getdate(as_on)
+	unpaid = get_unpaid_leave_days(employee, start, as_on) if as_on >= start else 0
+	res = air_ticket_accrual(start, as_on, emp.gcc_air_ticket_every_months, emp.gcc_air_ticket_value, unpaid)
 	res.update(start=start, destination=emp.gcc_air_ticket_destination, value=emp.gcc_air_ticket_value)
 	return res
 

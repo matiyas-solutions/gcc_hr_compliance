@@ -27,6 +27,8 @@ add_to_apps_screen = [
 	}
 ]
 
+jinja = {"methods": ["gcc_hr_compliance.compliance.utils.arabic_amount_in_words"]}
+
 # Installation
 # ------------
 

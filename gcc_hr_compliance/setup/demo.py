@@ -102,8 +102,7 @@ COMPANIES = {
 		"wps": {"gcc_employer_id": "1234567", "gcc_wps_bank_short_name": "BMCT",
 				"gcc_wps_employer_iban": "OM810180000001299123456", "gcc_social_insurance_employer_no": "SPF-90871"},
 		"si_component": "SPF Employee",
-		# unused leave is paid on the gross wage in Oman
-		"gratuity_base": ["Basic"], "leave_base": FIXED_ALLOWANCES, "si_base": ["Basic", "Housing Allowance"],
+		"gratuity_base": ["Basic"], "si_base": ["Basic", "Housing Allowance"],
 		"residence_doc": "Oman Resident Card", "national_doc": "Oman National ID", "extra_docs": [],
 		"national_names": [("Said", "Al Busaidi", "Male"), ("Aisha", "Al Balushi", "Female")],
 		"gcc": ("United Arab Emirates", "Rashid", "Al Nuaimi", "Male"),
@@ -291,7 +290,6 @@ def make_holiday_list(company, weekend):
 def configure_country_rule(country, cfg):
 	rule = frappe.get_doc("GCC Country Rule", country)
 	rule.set("gratuity_base_components", [{"salary_component": c} for c in cfg["gratuity_base"]])
-	rule.set("leave_base_components", [{"salary_component": c} for c in cfg.get("leave_base", cfg["gratuity_base"])])
 	rule.set(
 		"social_insurance_base_components",
 		[{"salary_component": c, "max_amount": cfg.get("si_limits", {}).get(c, 0)} for c in cfg["si_base"]],

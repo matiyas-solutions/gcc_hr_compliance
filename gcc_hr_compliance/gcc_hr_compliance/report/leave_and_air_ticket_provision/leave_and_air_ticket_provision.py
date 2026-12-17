@@ -8,8 +8,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_months, flt, get_last_day, getdate
 
-from gcc_hr_compliance.compliance.benefits import annual_leave_types, get_air_ticket, get_leave_balance, leave_provision
-from gcc_hr_compliance.compliance.gratuity import get_wage_from_last_slip
+from gcc_hr_compliance.compliance.benefits import annual_leave_types, get_air_ticket, get_leave_balance, leave_provision, leave_wage
 from gcc_hr_compliance.compliance.utils import get_country_rule_for_company
 from gcc_hr_compliance.gcc_hr_compliance.report.gratuity_provision.gratuity_provision import get_employees
 
@@ -23,12 +22,10 @@ def execute(filters=None):
 	if not rule:
 		frappe.throw(_("No enabled GCC Country Rule for the country of Company {0}").format(filters.company))
 	leave_types = annual_leave_types(rule)
-	base = rule.leave_base_components or rule.gratuity_base_components
-	components = {c.salary_component: c.max_amount for c in base}
 
 	data = []
 	for emp in get_employees(filters, as_on):
-		wage, _slip = get_wage_from_last_slip(emp.name, components, as_on)
+		wage = leave_wage(emp.name, rule, as_on)
 		balance = get_leave_balance(emp.name, leave_types, as_on)
 		ticket = get_air_ticket(emp.name, as_on)
 		leave_amount = leave_provision(balance, wage, rule.month_days_divisor)
