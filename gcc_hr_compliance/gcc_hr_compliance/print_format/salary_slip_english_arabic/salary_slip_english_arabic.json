@@ -15,7 +15,7 @@
  "margin_left": 15.0,
  "margin_right": 15.0,
  "margin_top": 15.0,
- "modified": "2026-12-17 10:00:00.000000",
+ "modified": "2026-12-17 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "GCC HR Compliance",
  "name": "Salary Slip English Arabic",
@@ -24,5 +24,6 @@
  "print_format_type": "Jinja",
  "raw_printing": 0,
  "show_section_headings": 0,
- "standard": "Yes"
+ "standard": "Yes",
+ "print_format_for": "DocType"
 }
