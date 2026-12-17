@@ -28,6 +28,7 @@ The app's name is `gcc_hr_compliance` (a Frappe app name must be a valid Python 
 | ![WPS payroll file](docs/screenshots/10-wps-payroll-file.png) <br> **WPS Payroll File** | ![WPS compliance report](docs/screenshots/11-report-wps-compliance.png) <br> **WPS Compliance Status** report |
 | ![Nationalization report](docs/screenshots/12-report-nationalization.png) <br> **Nationalization Ratio** report | ![Gratuity provision report](docs/screenshots/13-report-gratuity-provision.png) <br> **Gratuity Provision** report |
 | ![Compliance calendar](docs/screenshots/18-report-compliance-calendar.png) <br> **Compliance Calendar** | ![English / Arabic payslip](docs/screenshots/20-payslip-english-arabic.png) <br> **English / Arabic payslip** |
+| ![Leave and air ticket provision](docs/screenshots/19-report-leave-air-ticket-provision.png) <br> **Leave and Air Ticket Provision** | ![Filing file columns](docs/screenshots/22-country-rule-filing-file.png) <br> **Filing File** columns on the country rule |
 
 More screenshots are in [`docs/screenshots`](docs/screenshots).
 

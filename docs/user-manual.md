@@ -427,6 +427,8 @@ All reports are under **GCC HR Compliance › Reports**.
 
 ![Leave and Air Ticket Provision report](screenshots/19-report-leave-air-ticket-provision.png)
 
+![Filing File columns on the GCC Country Rule](screenshots/22-country-rule-filing-file.png)
+
 ![WPS Compliance Status report](screenshots/11-report-wps-compliance.png)
 
 ![Nationalization Ratio report](screenshots/12-report-nationalization.png)
