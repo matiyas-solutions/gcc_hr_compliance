@@ -133,9 +133,9 @@ Go to **Setup › GCC HR Settings**.
 
 On the **Statutory Leave** tab of each GCC Country Rule, set the wage unused annual leave is paid on when an employee
 leaves: list **Leave Wage Components**, or tick **Value Leave on Gross Pay** to use all regular earnings of the last
-salary slip (ticked for Oman, which pays on the gross wage). If neither is set, the gratuity wage base is used, which is
-right for the UAE and Qatar (basic), KSA (basic plus allowances) and Bahrain (basic plus social allowance). Kuwait sources
-differ between basic and full wage: confirm with your advisor.
+salary slip (ticked for Oman, which pays on the gross wage, and Kuwait, where the leave cash equivalent follows the Article 55
+wage: basic plus periodic allowances). If neither is set, the gratuity wage base is used, which is right for the UAE and
+Qatar (basic), KSA (basic plus allowances) and Bahrain (basic plus social allowance).
 
 On each GCC Country Rule, click **Create Leave Types & Policy**. The app creates the statutory leave
 types (for example *Sick Leave – Half Pay* as a partly paid leave) and a draft **Leave Policy** with the
