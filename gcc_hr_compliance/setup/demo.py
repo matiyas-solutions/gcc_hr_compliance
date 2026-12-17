@@ -199,6 +199,8 @@ ARABIC_COMPONENT_NAMES = {
 	"Performance Bonus": "مكافأة الأداء",
 	"Salary Advance Deduction": "خصم سلفة الراتب",
 	"End of Service Gratuity": "مكافأة نهاية الخدمة",
+	**{f"{scheme} Employee": "اشتراك التأمينات الاجتماعية - حصة الموظف"
+	   for scheme in ("GPSSA", "GOSI", "GRSIA", "PIFSS", "SIO", "SPF")},
 }
 
 
