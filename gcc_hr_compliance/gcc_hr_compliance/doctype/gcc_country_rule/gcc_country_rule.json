@@ -94,6 +94,7 @@
   "leave_policy",
   "sb_l2",
   "statutory_leaves",
+  "leave_base_components",
   "wps_tab",
   "wps_format",
   "wps_due_days",
@@ -569,6 +570,13 @@
    "options": "GCC Statutory Leave"
   },
   {
+   "fieldname": "leave_base_components",
+   "fieldtype": "Table",
+   "label": "Leave Wage Components",
+   "options": "GCC Salary Component Item",
+   "description": "Earnings used to value unused annual leave paid out on exit (Leave and Air Ticket Provision). Empty = the gratuity wage base. Oman: gross wage (RD 53/2023). UAE and Qatar: basic wage. KSA: actual wage (basic + allowances). Confirm Kuwait and Bahrain with your advisor."
+  },
+  {
    "fieldname": "wps_tab",
    "fieldtype": "Tab Break",
    "label": "WPS"
@@ -668,7 +676,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-02 15:05:00.000000",
+ "modified": "2026-12-17 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "GCC HR Compliance",
  "name": "GCC Country Rule",

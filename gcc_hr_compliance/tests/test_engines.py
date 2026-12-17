@@ -8,7 +8,7 @@ import unittest
 from datetime import date, datetime
 
 from gcc_hr_compliance.compliance import wps
-from gcc_hr_compliance.compliance.benefits import _shift_end, air_ticket_accrual, leave_provision
+from gcc_hr_compliance.compliance.benefits import _shift_end, air_ticket_accrual, leave_provision, unearned_allocation
 from gcc_hr_compliance.compliance.documents import document_status, reminder_due
 from gcc_hr_compliance.compliance.gratuity import calculate_gratuity
 from gcc_hr_compliance.compliance.social_insurance import clamp, compute_contributions, contributory_wage
@@ -466,6 +466,13 @@ class TestBenefits(unittest.TestCase):
 		self.assertEqual(leave_provision(10, 9000, 30), 3000)
 		self.assertEqual(leave_provision(-2, 9000, 30), 0)  # overdrawn leave is not an asset
 		self.assertEqual(leave_provision(5, 3000, 0), 500)  # no divisor -> 30
+
+	def test_unearned_allocation(self):
+		y0, y1 = date(2026, 1, 1), date(2026, 12, 31)
+		self.assertAlmostEqual(unearned_allocation(30, y0, y1, date(2026, 6, 30)), 30 * 184 / 365)  # half a year earned
+		self.assertEqual(unearned_allocation(30, y0, y1, y1), 0)
+		self.assertEqual(unearned_allocation(30, y0, y1, date(2027, 2, 1)), 0)
+		self.assertAlmostEqual(unearned_allocation(30, y0, y1, date(2025, 12, 1)), 30)  # nothing earned before it starts
 
 	def test_shift_end(self):
 		self.assertEqual(_shift_end("09:00:00", 6), "15:00:00")

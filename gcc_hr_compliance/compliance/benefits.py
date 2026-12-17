@@ -18,6 +18,13 @@ def air_ticket_accrual(start: date, as_on: date, every_months: int, value: float
 	return {"accrued": round(float(value or 0) * months / int(every_months), 2), "next_due": date(year, month, day)}
 
 
+def unearned_allocation(new_leaves: float, from_date: date, to_date: date, as_on: date) -> float:
+	"""Part of an up-front allocation not yet earned on `as_on` (leave accrues evenly over the period). Pure function."""
+	total = (to_date - from_date).days + 1
+	remaining = min(max((to_date - as_on).days, 0), total)
+	return float(new_leaves or 0) * remaining / total if total > 0 else 0.0
+
+
 def leave_provision(balance_days: float, monthly_wage: float, month_days: float) -> float:
 	"""Value of unused leave days at the daily wage. Pure function."""
 	return round(max(float(balance_days or 0), 0) * float(monthly_wage or 0) / float(month_days or 30), 2)
@@ -32,14 +39,28 @@ def annual_leave_types(rule_doc) -> list[str]:
 
 
 def get_leave_balance(employee: str, leave_types: list[str], as_on) -> float:
+	"""Leave earned and not taken by `as_on`. Allocations given up front for a whole period are
+	counted only for the part already earned; earned-leave types already accrue in HRMS."""
 	import frappe
+	from frappe.utils import getdate
 	from hrms.hr.doctype.leave_application.leave_application import get_leave_balance_on
 
-	return sum(
-		float(get_leave_balance_on(employee, lt, as_on) or 0)
-		for lt in leave_types
-		if frappe.db.exists("Leave Type", lt)
-	)
+	as_on, total = getdate(as_on), 0.0
+	for lt in leave_types:
+		if not frappe.db.exists("Leave Type", lt):
+			continue
+		total += float(get_leave_balance_on(employee, lt, as_on) or 0)
+		if frappe.db.get_value("Leave Type", lt, "is_earned_leave"):
+			continue
+		alloc = frappe.db.get_value(
+			"Leave Allocation",
+			{"employee": employee, "leave_type": lt, "docstatus": 1, "from_date": ("<=", as_on), "to_date": (">=", as_on)},
+			["new_leaves_allocated", "from_date", "to_date"],
+			as_dict=True,
+		)
+		if alloc:
+			total -= unearned_allocation(alloc.new_leaves_allocated, getdate(alloc.from_date), getdate(alloc.to_date), as_on)
+	return round(total, 2)
 
 
 def get_air_ticket(employee: str, as_on) -> dict | None:

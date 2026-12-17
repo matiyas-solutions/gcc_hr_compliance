@@ -23,8 +23,8 @@ def execute(filters=None):
 	if not rule:
 		frappe.throw(_("No enabled GCC Country Rule for the country of Company {0}").format(filters.company))
 	leave_types = annual_leave_types(rule)
-	# shortcut: leave is valued on the gratuity wage base; add a leave-wage table to the rule if a country differs
-	components = {c.salary_component: c.max_amount for c in rule.gratuity_base_components}
+	base = rule.leave_base_components or rule.gratuity_base_components
+	components = {c.salary_component: c.max_amount for c in base}
 
 	data = []
 	for emp in get_employees(filters, as_on):

@@ -125,10 +125,15 @@ Go to **Setup › GCC HR Settings**.
 - **Ramadan**: enter the start and end dates each year once they are announced, and the time the Ramadan shift starts.
   **Apply Ramadan Hours** assigns a shift of the country's Ramadan hours (from the GCC Country Rule) for those dates to
   every active employee with **Reduced Ramadan Hours** ticked. Running it again skips employees who already have the shift.
+  The shifts matter only if you track attendance with shifts and check-ins in Frappe HR.
 - **Sync Countries with Companies**: creates rules for GCC countries your companies are in, and removes
   rules and document types for countries where you have no company. Records already in use are kept.
 
 ### 1.5 Leave types (optional)
+
+On the **Statutory Leave** tab of each GCC Country Rule, fill in **Leave Wage Components**: the earnings unused
+annual leave is paid on when an employee leaves (Oman: gross wage; UAE and Qatar: basic; KSA: basic plus allowances).
+If it is empty, the gratuity wage base is used.
 
 On each GCC Country Rule, click **Create Leave Types & Policy**. The app creates the statutory leave
 types (for example *Sick Leave – Half Pay* as a partly paid leave) and a draft **Leave Policy** with the
@@ -401,11 +406,11 @@ All reports are under **GCC HR Compliance › Reports**.
 | Report | Use it for |
 | --- | --- |
 | **Compliance Calendar** | Everything due in a date range: document expiries, contract ends, probation ends, WPS deadlines, air tickets due and Ramadan. Negative *Days Left* means overdue. |
-| **Leave and Air Ticket Provision** | Unused annual leave (valued at the gratuity wage base divided by the days-in-month divisor) and air tickets earned, per employee, with the change since the previous month end |
+| **Leave and Air Ticket Provision** | Annual leave earned and not yet taken, and air tickets earned, per employee, with the change since the previous month end. Leave is valued on the rule's **Leave Wage Components** (the gratuity wage base if empty) divided by the days-in-month divisor. Leave given up front for a whole year counts only the part earned so far, so the provision builds up month by month. |
 | **WPS Compliance Status** | Each company and month: WPS file, due date, submission date, days late, share of wages covered, status |
 | **Gratuity Provision** | Gratuity owed to every active employee at a date, and the change since the previous month end. Use the change for the monthly provision journal entry. |
 | **Nationalization Ratio** | Nationals counted against the target by company, branch, department or designation (profession quotas), with nationals still needed and an estimated penalty |
-| **Social Insurance Contribution Register** | Contributory wage and employee / employer contributions per salary slip. Choose a company and click **Download Filing File** for a CSV to upload or key in on the authority's portal. Check its columns against the authority's current template. |
+| **Social Insurance Contribution Register** | Contributory wage and employee / employer contributions per salary slip. Choose a company and click **Download Filing File** for a CSV to upload or key in on the authority's portal. Check its columns against the authority's current template. GOSI and SPF calculate contributions themselves from the wages registered on their portals and issue a monthly invoice: use the file to check that invoice and to spot wages that need updating. |
 | **Expiring Employee Documents** | Documents expiring within a number of days, or mandatory documents that are missing |
 | **Government Fees Forecast** | Monthly and yearly cost of government fees (KSA expatriate levy, Bahrain LMRA fees) by company |
 | **Overtime Compliance** | Overtime hours per employee and month against the daily, total-daily and annual limits |
