@@ -55,13 +55,14 @@ def execute(filters=None):
 				"provision": total,
 				"previous_provision": flt(prior, 2),
 				"movement": flt(total - prior, 2),
+				"currency": rule.currency,
 			}
 		)
-	return get_columns(rule.currency), data
+	return get_columns(), data
 
 
-def get_columns(currency):
-	money = {"fieldtype": "Currency", "options": currency, "width": 120}
+def get_columns():
+	money = {"fieldtype": "Currency", "options": "currency", "width": 120}
 	return [
 		{"label": _("Employee"), "fieldname": "employee", "fieldtype": "Link", "options": "Employee", "width": 130},
 		{"label": _("Employee Name"), "fieldname": "employee_name", "fieldtype": "Data", "width": 170},
@@ -74,4 +75,5 @@ def get_columns(currency):
 		{"label": _("Total Provision"), "fieldname": "provision", **money},
 		{"label": _("Prev. Month End"), "fieldname": "previous_provision", **money},
 		{"label": _("Movement"), "fieldname": "movement", **money},
+		{"label": _("Currency"), "fieldname": "currency", "fieldtype": "Link", "options": "Currency", "hidden": 1},
 	]

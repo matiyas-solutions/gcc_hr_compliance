@@ -55,7 +55,7 @@ def execute(filters=None):
 		if e.gcc_air_ticket_every_months:
 			ticket = get_air_ticket(e.name, end)
 			if ticket and ticket["next_due"] and ticket["next_due"] <= end:
-				add(ticket["next_due"], _("Air Ticket Due"), ticket["destination"] or "", e.name, e.company, "Employee", e.name)
+				add(ticket["next_due"], _("Air Ticket Due"), _("Ticket to {0}").format(ticket["destination"] or "-"), e.name, e.company, "Employee", e.name)
 
 	for company, _rule, period_start, _period_end, due in pending_periods():
 		if due <= end and (not filters.company or company == filters.company):

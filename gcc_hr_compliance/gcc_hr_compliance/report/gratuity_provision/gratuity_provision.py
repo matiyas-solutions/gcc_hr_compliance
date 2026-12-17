@@ -46,9 +46,10 @@ def execute(filters=None):
 				"previous_provision": prior_amount,
 				"movement": flt(res.amount - prior_amount, 2),
 				"note": res.note,
+				"currency": rule.currency,
 			}
 		)
-	return get_columns(rule.currency), data, None, get_chart(data)
+	return get_columns(), data, None, get_chart(data)
 
 
 def get_employees(filters, as_on):
@@ -70,7 +71,7 @@ def get_employees(filters, as_on):
 	]
 
 
-def get_columns(currency):
+def get_columns():
 	return [
 		{"label": _("Employee"), "fieldname": "employee", "fieldtype": "Link", "options": "Employee", "width": 130},
 		{"label": _("Employee Name"), "fieldname": "employee_name", "fieldtype": "Data", "width": 170},
@@ -79,12 +80,13 @@ def get_columns(currency):
 		{"label": _("Joined"), "fieldname": "date_of_joining", "fieldtype": "Date", "width": 100},
 		{"label": _("Service (Yrs)"), "fieldname": "service_years", "fieldtype": "Float", "precision": 2, "width": 100},
 		{"label": _("Unpaid Leave"), "fieldname": "unpaid_leave_days", "fieldtype": "Float", "width": 100},
-		{"label": _("Monthly Wage"), "fieldname": "monthly_wage", "fieldtype": "Currency", "options": currency, "width": 120},
-		{"label": _("Provision"), "fieldname": "provision", "fieldtype": "Currency", "options": currency, "width": 130},
+		{"label": _("Monthly Wage"), "fieldname": "monthly_wage", "fieldtype": "Currency", "options": "currency", "width": 120},
+		{"label": _("Provision"), "fieldname": "provision", "fieldtype": "Currency", "options": "currency", "width": 130},
 		{"label": _("Prev. Month End"), "fieldname": "previous_provision", "fieldtype": "Currency",
-		 "options": currency, "width": 130},
-		{"label": _("Movement"), "fieldname": "movement", "fieldtype": "Currency", "options": currency, "width": 120},
+		 "options": "currency", "width": 130},
+		{"label": _("Movement"), "fieldname": "movement", "fieldtype": "Currency", "options": "currency", "width": 120},
 		{"label": _("Note"), "fieldname": "note", "fieldtype": "Data", "width": 250},
+		{"label": _("Currency"), "fieldname": "currency", "fieldtype": "Link", "options": "Currency", "hidden": 1},
 	]
 
 
