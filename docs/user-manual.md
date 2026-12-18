@@ -144,6 +144,21 @@ On each GCC Country Rule, click **Create Leave Types & Policy**. The app creates
 types (for example *Sick Leave – Half Pay* as a partly paid leave) and a draft **Leave Policy** with the
 yearly allocations. Review the policy, submit it and assign it to employees in Frappe HR as usual.
 
+### 1.6 Public holidays
+
+Use ERPNext's own **Holiday List**: set the year's dates, choose the **Country** and click **Add Local Holidays**,
+then add the weekly offs. Islamic holidays (Eid, Arafat Day, Hijri New Year, the Prophet's Birthday) come out as
+estimates. When you save, the app lists the estimated dates; update them once they are officially announced. The
+**Compliance Calendar** shows the estimated dates still to confirm and warns when a company's holiday list ends
+with no list for the next year.
+
+### 1.7 Discipline
+
+The **Discipline** section of each GCC Country Rule holds the statutory time limits: days from discovering a
+violation to charging the employee, days from the end of the investigation to the penalty, and the most days'
+wage that can be fined in a month (for example KSA 30 / 30 / 5). Set **Disciplinary Fine Component** in GCC HR
+Settings to a deduction component for fines.
+
 ---
 
 ## 2. Finding your way around
@@ -191,6 +206,29 @@ Open an **Employee** and go to the **GCC Compliance** tab.
 
 ![Employee – air ticket and Ramadan](screenshots/21-employee-air-ticket.png)
 
+**Service certificate:** on an Employee, click **Print** and choose **Service Certificate English Arabic**. It
+shows the dates of service, period, job title, last gross salary and reason for leaving, in English and Arabic
+(UAE Art. 13, KSA Art. 64: on request, free of charge). Before the relieving date is set it prints as an
+**Employment Certificate**.
+
+![Service certificate](screenshots/25-service-certificate.png)
+
+### Disciplinary actions
+
+Record each case as a **GCC Disciplinary Action** (**Employees & Documents › Disciplinary Action**): the violation,
+when it was discovered, when the employee was charged in writing, when the investigation ended, the employee's
+defence and the penalty. The form shows the **Charge Deadline** and **Penalty Deadline** from the country rule and
+warns as soon as a limit is broken. Submitting is blocked when:
+
+- the employee was charged after the charge deadline, or the penalty was decided after the penalty deadline;
+- a penalty other than a written notice is decided without a written charge and a completed investigation;
+- fines in the same month would exceed the monthly cap.
+
+For a submitted **Fine**, click **Create Fine Deduction** to deduct the days' wage (gross pay / 30) through an
+Additional Salary in that month. Open cases and their deadlines appear in the Compliance Calendar.
+
+![Disciplinary action](screenshots/24-disciplinary-action.png)
+
 ---
 
 ## 4. Compliance documents and expiry reminders
@@ -221,6 +259,10 @@ older document of the same type is marked **Inactive** automatically.
 **Reminders:** every day the app e-mails the employee, everyone with the notify role and the extra
 address on each reminder day (for example 60, 30 and 7 days before expiry, and on the expiry date). A
 document type can have its own reminder days.
+
+**Costs:** enter the **Annual Cost** of a document, for example the health insurance premium or the permit
+renewal fee. It shows as the renewal cost in **Expiring Employee Documents** and is added to the **Government
+Fees Forecast**, so insurance and permit costs are budgeted with the government fees.
 
 **Mandatory documents:** each document type can be mandatory for Nationals, Expatriates or everyone.
 Use the **Expiring Employee Documents** report with *Show = Missing Mandatory Documents* to find gaps.
@@ -254,6 +296,13 @@ The employer share is not a deduction. It is recorded on the slip for reporting 
 
 Breaches show as a message and in **Compliance Warnings** on the slip. A minimum-wage rule set to *Block*
 stops the slip from being saved.
+
+### Sick leave across pay tiers
+
+Sick leave is paid in tiers (for example KSA: 30 days full pay, 60 days at 75%, 30 days unpaid). Allocate the paid
+tiers to employees as usual. For a long sick leave, open a new **Leave Application**, choose the first sick leave
+type and the dates, and click **Split into Sick Leave Tiers** (you don't need to save it first). The app creates one
+draft application per tier, using each tier's remaining balance in order, so the right pay applies to every day.
 
 ### Printing payslips in English and Arabic
 
@@ -393,9 +442,16 @@ or "Not covered: employee category is Nationals".
 **To pay the gratuity:** submit the calculation and click **Create Additional Salary**. The amount is paid
 through the employee's final salary slip, or through Frappe HR's **Full and Final Statement**.
 
-**Air ticket:** when you create a **Full and Final Statement**, the app adds an **Air Ticket** payable with the ticket
-value earned since the last ticket. Change the amount if the contract pays the actual fare, then settle it like the
-other rows.
+**Final settlement in one click:** on a submitted calculation, click **Create Full and Final Statement**. The app
+sets the employee's relieving date if it is empty and creates the statement with Frappe HR's outstanding items, and
+fills in:
+
+- **Gratuity**: this calculation's amount, unless you already paid it through **Create Additional Salary**
+- **Leave Encashment**: the unused annual leave at the last working day, valued like the leave provision
+- **Air Ticket**: the ticket value earned since the last ticket (change it if the contract pays the actual fare)
+
+Settle each row as usual. Until a statement is submitted, the **Final Settlement Due By** date appears in the
+Compliance Calendar.
 
 **Printing:** use the **Gratuity Settlement English Arabic** print format for a bilingual settlement with a line for
 the employee's signature.
@@ -412,7 +468,8 @@ All reports are under **GCC HR Compliance › Reports**.
 
 | Report | Use it for |
 | --- | --- |
-| **Compliance Calendar** | Everything due in a date range: document expiries, contract ends, probation ends, WPS deadlines, air tickets due and Ramadan. Negative *Days Left* means overdue. |
+| **Compliance Calendar** | Everything due in a date range: document expiries, contract ends, probation ends, WPS deadlines, air tickets due, final settlements due, disciplinary deadlines, holiday dates to confirm, holiday lists ending and Ramadan. Negative *Days Left* means overdue. |
+| **Working Hours Compliance** | From submitted Attendance, per employee and week: hours, overtime above the legal week, days over the daily maximum, Ramadan days over the reduced hours, and runs of 7 or more days without a rest day. |
 | **Leave and Air Ticket Provision** | Annual leave earned and not yet taken, and air tickets earned, per employee, with the change since the previous month end. Leave is valued on the rule's **Leave Wage Components** (the gratuity wage base if empty) divided by the days-in-month divisor. Leave given up front for a whole year counts only the part earned so far, so the provision builds up month by month. Unpaid leave does not earn air ticket value. **Make Journal Entry** books the change as a draft Journal Entry. |
 | **WPS Compliance Status** | Each company and month: WPS file, due date, submission date, days late, share of wages covered, status |
 | **Gratuity Provision** | Gratuity owed to every active employee at a date, and the change since the previous month end. **Make Journal Entry** books the change as a draft Journal Entry (expense / provision accounts chosen per company; defaults from GCC HR Settings). |
@@ -424,6 +481,12 @@ All reports are under **GCC HR Compliance › Reports**.
 | **Omani Increment Planner** | Statutory annual increments for Omanis (2–5% of basic by appraisal score). Create the new salary structure assignments from this list. |
 
 ![Compliance Calendar report](screenshots/18-report-compliance-calendar.png)
+
+![Working Hours Compliance report](screenshots/23-report-working-hours.png)
+
+**Inspection pack:** on a **Company**, click **GCC HR Compliance › Download Inspection Pack** for one PDF with the
+employer details, headcount by category, registered contracts, open disciplinary cases and the latest WPS,
+nationalisation, document, overtime and working-time reports, ready for a labour inspection.
 
 ![Leave and Air Ticket Provision report](screenshots/19-report-leave-air-ticket-provision.png)
 

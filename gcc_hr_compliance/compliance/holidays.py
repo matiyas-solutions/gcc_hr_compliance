@@ -17,7 +17,7 @@ def warn_estimated_holidays(doc, method=None):
 	estimated = [h for h in doc.holidays if is_estimated(h.description)]
 	if estimated:
 		frappe.msgprint(
-			_("Confirm these dates once they are officially announced, then remove '(estimated)':")
+			_("These holidays are estimated. Confirm the dates once they are officially announced and update them:")
 			+ "<br>"
 			+ "<br>".join(f"{frappe.utils.formatdate(h.holiday_date)}: {frappe.utils.escape_html(h.description)}" for h in estimated[:20]),
 			title=_("Estimated holidays"),

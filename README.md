@@ -55,6 +55,14 @@ More screenshots are in [`docs/screenshots`](docs/screenshots).
 | **Social insurance filing file** | *Download Filing File* on the Social Insurance Contribution Register: a CSV per company and month with insurance number, ID, wage and both shares, for the GOSI, GPSSA, SIO, SPF or PIFSS portal. The columns and file type (CSV or Excel) are set per country to match the portal's template. |
 | **Ramadan hours** | Ramadan dates in GCC HR Settings. *Apply Ramadan Hours* assigns a shift of each country's Ramadan hours to employees marked for it. |
 | **Compliance calendar** | One list of upcoming document expiries, contract and probation ends, WPS deadlines, air tickets due and Ramadan dates. |
+| **Sick leave tiers** | *Split into Sick Leave Tiers* on a Leave Application creates one application per tier (full, partial, unpaid pay) from the remaining balances. |
+| **Final settlement** | *Create Full and Final Statement* on a GCC Gratuity Calculation: Frappe HR's outstanding items plus the gratuity, unused leave and air ticket; the due date is tracked in the Compliance Calendar. |
+| **Service certificate** | English / Arabic service (or employment) certificate print format on Employee. |
+| **Discipline** | *GCC Disciplinary Action* with each country's time limits and monthly fine cap; late penalties can't be submitted; fines are deducted through Additional Salary. |
+| **Working hours** | *Working Hours Compliance* report from attendance: weekly overtime, daily maximum, Ramadan hours and the weekly rest day. |
+| **Holidays** | Reminders for estimated Islamic holiday dates and holiday lists running out (the dates come from ERPNext's *Add Local Holidays*). |
+| **Document costs** | Annual cost on compliance documents (health insurance premiums, permits) in the renewal list and the Government Fees Forecast. |
+| **Inspection pack** | One PDF per company with the compliance reports for a labour inspection. |
 | **Statutory leave** | Leave entitlements for each country, including tiered sick leave as partially paid leave types. One click creates the Leave Types and a draft Leave Policy for each country. |
 
 ### Installation
