@@ -1,4 +1,4 @@
-"""Leave and air-ticket provisions, the air ticket on final settlement, and Ramadan hours."""
+"""Leave and air-ticket provisions, final settlement rows, and Ramadan hours."""
 
 from datetime import date, timedelta
 
@@ -114,25 +114,56 @@ def get_air_ticket(employee: str, as_on) -> dict | None:
 	return res
 
 
-def add_air_ticket_to_settlement(doc, method=None):
-	"""Full and Final Statement before_insert: add the unused air ticket as a payable."""
+def add_settlement_rows(doc, method=None):
+	"""Full and Final Statement before_insert: fill the GCC gratuity and unused leave into HRMS's
+	Gratuity and Leave Encashment rows (when still empty) and add the unused air ticket."""
+	import frappe
 	from frappe import _
 
-	if not doc.relieving_date or any(r.component == AIR_TICKET for r in doc.payables):
+	from gcc_hr_compliance.compliance.utils import get_country_rule_for_company
+
+	if not doc.relieving_date:
 		return
-	ticket = get_air_ticket(doc.employee, doc.relieving_date)
-	if ticket and ticket["accrued"] > 0:
-		doc.append(
-			"payables",
-			{
-				"status": "Unsettled",
-				"component": AIR_TICKET,
-				"amount": ticket["accrued"],
-				"remark": _("Accrued since {0} (GCC HR Compliance). Replace with the actual fare if the contract says so.").format(
-					ticket["start"]
-				),
-			},
-		)
+
+	def put(component, amount, remark):
+		row = next((r for r in doc.payables if r.component == component), None)
+		if row and row.amount:
+			return  # already filled by HRMS or the user
+		if not row:
+			row = doc.append("payables", {"status": "Unsettled", "component": component})
+		row.amount, row.remark = amount, remark
+
+	calc = frappe.db.get_value(
+		"GCC Gratuity Calculation",
+		{"employee": doc.employee, "docstatus": 1},
+		["name", "gratuity_amount", "additional_salary"],
+		as_dict=True,
+		order_by="relieving_date desc",
+	)
+	if calc and calc.gratuity_amount and not calc.additional_salary:  # not already paid through a salary slip
+		put("Gratuity", calc.gratuity_amount, _("GCC Gratuity Calculation {0}").format(calc.name))
+
+	rule = get_country_rule_for_company(doc.company)
+	if rule:
+		days = get_leave_balance(doc.employee, annual_leave_types(rule), doc.relieving_date)
+		amount = leave_provision(days, leave_wage(doc.employee, rule, doc.relieving_date), rule.month_days_divisor)
+		if amount:
+			put("Leave Encashment", amount, _("{0} unused annual leave days (GCC HR Compliance)").format(days))
+
+	if not any(r.component == AIR_TICKET for r in doc.payables):
+		ticket = get_air_ticket(doc.employee, doc.relieving_date)
+		if ticket and ticket["accrued"] > 0:
+			doc.append(
+				"payables",
+				{
+					"status": "Unsettled",
+					"component": AIR_TICKET,
+					"amount": ticket["accrued"],
+					"remark": _("Accrued since {0} (GCC HR Compliance). Replace with the actual fare if the contract says so.").format(
+						ticket["start"]
+					),
+				},
+			)
 
 
 def _shift_end(start, hours: float) -> str:

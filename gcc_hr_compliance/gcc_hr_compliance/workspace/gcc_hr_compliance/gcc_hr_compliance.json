@@ -69,7 +69,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Documents",
-   "link_count": 2,
+   "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -91,6 +91,17 @@
    "label": "Employee",
    "link_count": 0,
    "link_to": "Employee",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GCC Disciplinary Action",
+   "link_count": 0,
+   "link_to": "GCC Disciplinary Action",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -170,7 +181,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Reports",
-   "link_count": 10,
+   "link_count": 11,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -192,6 +203,17 @@
    "label": "Overtime Compliance",
    "link_count": 0,
    "link_to": "Overtime Compliance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Working Hours Compliance",
+   "link_count": 0,
+   "link_to": "Working Hours Compliance",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
@@ -285,7 +307,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-17 10:00:00.000000",
+ "modified": "2026-12-18 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "GCC HR Compliance",
  "name": "GCC HR Compliance",

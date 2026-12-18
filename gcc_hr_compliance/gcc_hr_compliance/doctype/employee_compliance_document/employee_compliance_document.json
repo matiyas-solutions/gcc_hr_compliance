@@ -23,6 +23,7 @@
   "status",
   "days_to_expiry",
   "last_reminder_on",
+  "annual_cost",
   "sb_att",
   "attachment",
   "notes"
@@ -146,6 +147,12 @@
    "read_only": 1
   },
   {
+   "fieldname": "annual_cost",
+   "fieldtype": "Currency",
+   "label": "Annual Cost",
+   "description": "Yearly cost to the employer, e.g. the health insurance premium or permit renewal fee. Used in the Government Fees Forecast and shown on expiring documents"
+  },
+  {
    "fieldname": "sb_att",
    "fieldtype": "Section Break"
   },
@@ -162,7 +169,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-30 19:00:00.000000",
+ "modified": "2026-12-18 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "GCC HR Compliance",
  "name": "Employee Compliance Document",

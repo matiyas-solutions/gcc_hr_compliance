@@ -7,3 +7,4 @@ gcc_hr_compliance.patches.v0_3.research_updates_dec_2026
 gcc_hr_compliance.patches.v0_5.overtime_limits
 gcc_hr_compliance.patches.v0_6.rename_to_gcc_hr_compliance
 gcc_hr_compliance.patches.v0_8.leave_wage_gross
+gcc_hr_compliance.patches.v0_9.discipline_defaults

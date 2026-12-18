@@ -60,6 +60,12 @@
   "final_settlement_days_employee",
   "forfeit_gratuity_without_notice",
   "contract_notes",
+  "sb_discipline",
+  "discipline_charge_days",
+  "discipline_penalty_days",
+  "cb_d1",
+  "discipline_max_fine_days",
+  "discipline_notes",
   "gratuity_tab",
   "gratuity_applies_to",
   "min_service_years",
@@ -383,6 +389,39 @@
    "fieldname": "contract_notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "sb_discipline",
+   "fieldtype": "Section Break",
+   "label": "Discipline",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "discipline_charge_days",
+   "fieldtype": "Int",
+   "label": "Charge within (Days of Discovery)",
+   "description": "0 = not checked"
+  },
+  {
+   "fieldname": "discipline_penalty_days",
+   "fieldtype": "Int",
+   "label": "Penalty within (Days after Investigation)",
+   "description": "0 = not checked"
+  },
+  {
+   "fieldname": "cb_d1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "discipline_max_fine_days",
+   "fieldtype": "Float",
+   "label": "Max Fines per Month (Days' Wage)",
+   "description": "0 = not checked"
+  },
+  {
+   "fieldname": "discipline_notes",
+   "fieldtype": "Small Text",
+   "label": "Discipline Notes"
   },
   {
    "fieldname": "gratuity_tab",
@@ -713,7 +752,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-17 21:00:00.000000",
+ "modified": "2026-12-18 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "GCC HR Compliance",
  "name": "GCC Country Rule",

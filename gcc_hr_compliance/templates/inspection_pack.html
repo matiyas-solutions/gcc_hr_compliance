@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+body { font-family: Arial, sans-serif; font-size: 10px; color: #111827; }
+h1 { font-size: 18px; margin: 0 0 4px; } h2 { font-size: 13px; margin: 18px 0 6px; border-bottom: 1px solid #d1d5db; padding-bottom: 3px; }
+table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #d1d5db; padding: 3px 5px; text-align: left; vertical-align: top; }
+th { background: #f3f4f6; } .muted { color: #6b7280; } .grid td { width: 25%; }
+</style></head>
+<body>
+<h1>{{ _("Inspection Pack") }}: {{ company.company_name }}</h1>
+<div class="muted">{{ _("Prepared on {0} with GCC HR Compliance").format(on) }}</div>
+
+<h2>{{ _("Employer") }}</h2>
+<table class="grid">
+<tr><th>{{ _("Country") }}</th><td>{{ company.country or "" }}</td><th>{{ _("Labour Ministry Employer ID") }}</th><td>{{ company.gcc_employer_id or "" }}</td></tr>
+<tr><th>{{ _("Social Insurance Employer No.") }}</th><td>{{ company.gcc_social_insurance_employer_no or "" }}</td><th>{{ _("WPS Payer ID") }}</th><td>{{ company.gcc_wps_payer_id or "" }}</td></tr>
+<tr><th>{{ _("Active Employees") }}</th><td>{{ headcount }}</td><th>{{ _("Contracts Registered with Ministry") }}</th><td>{{ registered }} / {{ headcount }}</td></tr>
+<tr><th>{{ _("By Category") }}</th><td>{% for k, v in counts.items() %}{{ k }}: {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+<th>{{ _("Open Disciplinary Actions") }}</th><td>{{ open_discipline }}</td></tr>
+</table>
+
+{% for s in sections %}
+<h2>{{ s.title }}</h2>
+{% if s.rows %}
+<table>
+<tr>{% for h in s.headers %}<th>{{ h }}</th>{% endfor %}</tr>
+{% for r in s.rows %}<tr>{% for v in r %}<td>{{ v if v is not none else "" }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+{% if s.more %}<div class="muted">{{ _("{0} more rows in the report").format(s.more) }}</div>{% endif %}
+{% else %}<div class="muted">{{ _("Nothing to report.") }}</div>{% endif %}
+{% endfor %}
+</body></html>

@@ -615,3 +615,42 @@ DOCUMENT_TYPES = [
 	("Oman Resident Card", "Oman", "Non-Nationals", 1, None),
 	("Oman National ID", "Oman", "Nationals", 1, None),
 ]
+
+
+# Disciplinary time limits and fine cap (0 = not checked). Sources differ for some countries;
+# the stricter figure is used and the notes say so.
+DISCIPLINE = {
+	"United Arab Emirates": {
+		"discipline_charge_days": 30, "discipline_penalty_days": 0, "discipline_max_fine_days": 5,
+		"discipline_notes": "Cabinet Resolution 1/2022: no charge more than 30 days after the violation is discovered. "
+		"Decree-Law 33/2021 Art. 39: penalties from written notice to dismissal; fine commonly cited as up to 5 days' wage. "
+		"Art. 40: suspension during investigation up to 30 days at half pay.",
+	},
+	"Saudi Arabia": {
+		"discipline_charge_days": 30, "discipline_penalty_days": 30, "discipline_max_fine_days": 5,
+		"discipline_notes": "Art. 71: no charge after 30 days from discovery; no penalty more than 30 days after the "
+		"investigation ends; written charge and hearing first. Art. 70: fines up to 5 days' wage a month. "
+		"Art. 72: written notice of the penalty.",
+	},
+	"Qatar": {
+		"discipline_charge_days": 15, "discipline_penalty_days": 0, "discipline_max_fine_days": 5,
+		"discipline_notes": "Law 14/2004 disciplinary chapter: no charge more than 15 days after the employer learns of it "
+		"(commentary; check the text). Fines up to 5 days' wage a month.",
+	},
+	"Kuwait": {
+		"discipline_charge_days": 0, "discipline_penalty_days": 0, "discipline_max_fine_days": 0,
+		"discipline_notes": "Set from your approved penalties regulation; no statutory defaults loaded.",
+	},
+	"Bahrain": {
+		"discipline_charge_days": 0, "discipline_penalty_days": 0, "discipline_max_fine_days": 0,
+		"discipline_notes": "Set from your penalties regulation; no statutory defaults loaded.",
+	},
+	"Oman": {
+		"discipline_charge_days": 15, "discipline_penalty_days": 30, "discipline_max_fine_days": 5,
+		"discipline_notes": "RD 53/2023: sources give 15 or 30 days from discovery to charge and 30 or 60 days from proof "
+		"to penalty; the stricter figures are loaded. Fines up to 5 days' wage a month. Employers with 25+ workers need "
+		"a Ministry-approved penalties regulation.",
+	},
+}
+for _rule in COUNTRY_RULES:
+	_rule.update(DISCIPLINE[_rule["country"]])
