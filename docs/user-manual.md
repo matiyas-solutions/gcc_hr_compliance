@@ -277,6 +277,8 @@ number of **Dependants Covered**; include their cost in the Annual Cost.
 (for example 1448-03-15) into *Expiry Date (Hijri)* with the Gregorian date empty and it is converted. The
 conversion uses the tabular calendar and can differ by a day or two from Umm al-Qura, so check it against the card.
 
+![Hijri expiry on a compliance document](screenshots/28-document-hijri-expiry.png)
+
 **Mandatory documents:** each document type can be mandatory for Nationals, Expatriates or everyone.
 Use the **Expiring Employee Documents** report with *Show = Missing Mandatory Documents* to find gaps.
 
@@ -314,6 +316,8 @@ stops the slip from being saved.
 User drafts a **GCC Compliance Exception** (employee, check, dates, reason) and an HR Manager submits it. While it
 is approved, a *Block* for that check becomes a warning that names the exception, and the warning stays on the
 Salary Slip (*Compliance Warnings*) as evidence. The document history shows who submitted it and when.
+
+![GCC Compliance Exception](screenshots/27-compliance-exception.png)
 
 **DIFC DEWS.** Tick *DIFC DEWS Member* on the Employee (GCC Compliance tab). The UAE rule's two *DIFC DEWS*
 contribution rows then record the employer share on each Salary Slip: 5.83% of basic wage for the first 5 years of
@@ -413,6 +417,8 @@ Each month, after the salary slips are submitted, create the salary file your ba
 | Any | **Custom Bank Layout** | Set *File Format* to this on the GCC Country Rule, then press *Import Bank Columns from Template* and upload the salary template your bank gave you (Excel or CSV). Each header is matched to a value (IBAN, net pay, civil ID ...); check the ones left as *Fixed Value*. One row per employee, no header block. Amounts have 3 decimals for KWD, BHD and OMR. |
 | Any | **Generic Bank CSV** | A simple file for banks without a WPS format |
 
+![Custom Bank Layout columns on a GCC Country Rule](screenshots/29-custom-bank-layout.png)
+
 ### Deadlines
 
 Each file shows a **Due Date** and a **Status**:
@@ -505,6 +511,8 @@ All reports are under **GCC HR Compliance › Reports**.
 | **Government Fees Forecast** | Monthly and yearly cost of government fees (KSA expatriate levy, Bahrain LMRA fees) by company. Choose a company and click **Make Journal Entry** to book one month of fees as a draft Journal Entry. |
 | **Overtime Compliance** | Overtime hours per employee and month against the daily, total-daily and annual limits |
 | **Omani Increment Planner** | Statutory annual increments for Omanis (2–5% of basic by appraisal score). Create the new salary structure assignments from this list. |
+
+![Nationalization Cost Planner report](screenshots/26-report-nationalization-cost-planner.png)
 
 ![Compliance Calendar report](screenshots/18-report-compliance-calendar.png)
 

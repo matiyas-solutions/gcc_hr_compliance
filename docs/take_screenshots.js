@@ -19,11 +19,11 @@ const out = path.join(__dirname, "screenshots");
 const wait = (page, ms = 1500) => page.waitForTimeout(ms);
 
 async function login(page) {
-	await page.goto(`${base}/login`);
-	await page.fill("#login_email", user);
-	await page.fill("#login_password", password);
-	await page.click(".btn-login");
-	await page.waitForURL(/\/(app|desk)/, { timeout: 30000 });
+	// API login: the login page buttons differ between Frappe 15 and 16
+	const r = await page.context().request.post(`${base}/api/method/login`, { form: { usr: user, pwd: password } });
+	if (!r.ok()) throw new Error(`login failed: ${r.status()}`);
+	await page.goto(`${base}/desk`);
+	if (page.url().includes("/login") || !/\/(app|desk)/.test(page.url())) await page.goto(`${base}/app`);
 }
 
 async function first(context, doctype, filters = "") {
@@ -46,7 +46,7 @@ async function form(page, desk, doctype, name) {
 	await login(page);
 	const desk = page.url().includes("/desk") ? "desk" : "app"; // Frappe 16 uses /desk, 15 uses /app
 	const shot = (file) => page.screenshot({ path: path.join(out, file) });
-	const clickTab = (label) => page.locator(`.form-tabs a.nav-link:has-text("${label}")`).first().click().then(() => wait(page, 500));
+	const clickTab = (label) => page.locator(`.form-tabs .nav-link:has-text("${label}")`).first().click().then(() => wait(page, 500));
 
 	const shots = {
 		// updated: the dashboard number cards sit at the top of the workspace
@@ -77,7 +77,7 @@ async function form(page, desk, doctype, name) {
 		},
 		// new: hire or pay planner
 		"26-report-nationalization-cost-planner.png": async () => {
-			await page.goto(`${base}/${desk}/query-report/Nationalization%20Cost%20Planner?cost_per_national=15000`);
+			await page.goto(`${base}/${desk}/query-report/Nationalization%20Cost%20Planner?company=GCC%20Demo%20KSA%20Co&as_on_date=2026-11-30&cost_per_national=15000`);
 			await wait(page, 4000);
 			await shot("26-report-nationalization-cost-planner.png");
 		},
