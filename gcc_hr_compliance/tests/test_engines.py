@@ -16,6 +16,7 @@ from gcc_hr_compliance.compliance.benefits import _shift_end, air_ticket_accrual
 from gcc_hr_compliance.compliance.documents import document_status, gregorian_to_hijri, hijri_to_gregorian, reminder_due
 from gcc_hr_compliance.compliance.gratuity import calculate_gratuity
 from gcc_hr_compliance.compliance.si_filing import DEFAULT_COLUMNS, build_rows, columns_from_headers, guess_source, write_file
+from gcc_hr_compliance.setup.country_rules import DEWS_RULES
 from gcc_hr_compliance.compliance.social_insurance import clamp, compute_contributions, contributory_wage
 from gcc_hr_compliance.compliance.utils import arabic_amount_in_words, category_matches, classify_nationality, parse_day_list
 from gcc_hr_compliance.setup.country_rules import COUNTRY_RULES
@@ -573,6 +574,18 @@ class TestCustomBankLayout(unittest.TestCase):
 		self.assertTrue(name.endswith("202611.csv"))
 		self.assertEqual(content.splitlines(), ["Staff IBAN,Civil ID,Amount (KWD),Note", "KW81CBKU0000,290,512.346,"])
 		self.assertEqual(wps.validate("Custom Bank Layout", {}, rows), ["Add the Bank File Columns on the GCC Country Rule first."])
+
+
+class TestDEWS(unittest.TestCase):
+	def employer(self, years, member=True, category="Expatriates"):
+		got = compute_contributions(20000, DEWS_RULES, category, service_years=years, basic_wage=10000, dews_member=member)
+		return [round(c["employer_amount"], 2) for c in got]
+
+	def test_tiers_and_membership(self):
+		self.assertEqual(self.employer(2), [583.0])
+		self.assertEqual(self.employer(5), [833.0])
+		self.assertEqual(self.employer(2, member=False), [])
+		self.assertEqual(self.employer(2, category="Nationals"), [])
 
 
 class TestHijri(unittest.TestCase):

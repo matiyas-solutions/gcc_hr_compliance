@@ -387,7 +387,8 @@ Each month, after the salary slips are submitted, create the salary file your ba
 | Qatar | **Qatar SIF** (V1) | Housing, food, transport and overtime columns; a deduction reason code when there are deductions |
 | Oman | **Oman WPS CSV** | 3-decimal amounts; file names numbered `_001`, `_002` for files made on the same day |
 | Bahrain | **Bahrain LMRA Excel** | LMRA's own template, uploaded in the LMRA portal (EMS) by the Wages Responsible Person; deductions are netted from Fixed Salary |
-| Kuwait | **Kuwait Bank Salary Excel** | ABK's bulk salary sheet. Press *Validate the Input Data* in ABK's template to get the Hash Total. Other banks may need their own layout. |
+| Kuwait | **Kuwait Bank Salary Excel** | ABK's bulk salary sheet. Press *Validate the Input Data* in ABK's template to get the Hash Total. Other banks: use *Custom Bank Layout*. |
+| Any | **Custom Bank Layout** | Set *File Format* to this on the GCC Country Rule, then press *Import Bank Columns from Template* and upload the salary template your bank gave you (Excel or CSV). Each header is matched to a value (IBAN, net pay, civil ID ...); check the ones left as *Fixed Value*. One row per employee, no header block. Amounts have 3 decimals for KWD, BHD and OMR. |
 | Any | **Generic Bank CSV** | A simple file for banks without a WPS format |
 
 ### Deadlines
@@ -563,3 +564,9 @@ These are the defaults shipped with the app, checked in November–December 2026
 ---
 
 © 2026 Matiyas Solutions LLP · GCC HR Compliance v0.6
+
+### DIFC DEWS and Hijri dates
+
+- **DIFC DEWS.** Tick *DIFC DEWS Member* on the Employee (GCC Compliance tab). The UAE rule's two *DIFC DEWS* contribution rows then record the employer share on each Salary Slip: 5.83% of basic wage for the first 5 years of service and 8.33% after. Check with DIFCA who is covered. DEWS replaces gratuity for service from 1 Feb 2020, so also tick *Exempt from End of Service Gratuity* if all of the employee's service is under DEWS.
+- **Hijri expiry.** An *Employee Compliance Document* shows its expiry in Hijri. Type the Hijri date from an Iqama (e.g. 1448-03-15) into *Expiry Date (Hijri)* with the Gregorian date empty and it is converted. The conversion uses the tabular calendar and can differ by a day or two from Umm al-Qura, so check it against the card.
+- **Government fees in the books.** On *Government Fees Forecast*, choose a Company and press *Make Journal Entry* to book the month's fees as a draft Journal Entry.

@@ -51,7 +51,8 @@ def _date(value):
 
 
 def rule_applies(
-	rule: dict, category: str | None, on_date=None, insured_on=None, wage=0.0, service_years=None, nationality=None
+	rule: dict, category: str | None, on_date=None, insured_on=None, wage=0.0, service_years=None, nationality=None,
+	dews_member=False,
 ) -> bool:
 	"""Whether one contribution rule covers this employee for this period. Pure function.
 
@@ -59,6 +60,8 @@ def rule_applies(
 	are exclusive except to_date (the last effective day).
 	"""
 	if not category_matches(rule.get("applies_to"), category):
+		return False
+	if rule.get("free_zone_only") and not dews_member:
 		return False
 	if rule.get("nationality") and rule["nationality"] != nationality:
 		return False
@@ -97,6 +100,7 @@ def compute_contributions(
 	max_base=None,
 	nationality=None,
 	basic_wage=None,
+	dews_member=False,
 ) -> list[dict]:
 	"""Applicable contributions for one employee. Pure function.
 
@@ -107,7 +111,7 @@ def compute_contributions(
 	country_base = clamp(base, min_base, max_base)
 	out = []
 	for rule in rules:
-		if not rule_applies(rule, category, on_date, insured_on, country_base, service_years, nationality):
+		if not rule_applies(rule, category, on_date, insured_on, country_base, service_years, nationality, dews_member):
 			continue
 		raw = float(basic_wage or 0) if rule.get("basic_wage_only") else base
 		rule_base = clamp(raw, rule.get("min_base") or min_base, rule.get("max_base") or max_base)
@@ -154,7 +158,7 @@ def apply_social_insurance(doc, method=None):
 		emp = frappe.get_cached_value(
 			"Employee",
 			doc.employee,
-			["gcc_social_insurance_start_date", "date_of_joining", "gcc_nationality"],
+			["gcc_social_insurance_start_date", "date_of_joining", "gcc_nationality", "gcc_dews_member"],
 			as_dict=True,
 		)
 		service_years = (
@@ -172,6 +176,7 @@ def apply_social_insurance(doc, method=None):
 			max_base=rule.si_max_base,
 			nationality=emp.gcc_nationality,
 			basic_wage=wage_by_category(doc, "Basic"),
+			dews_member=emp.gcc_dews_member,
 		)
 
 	per_component = {}

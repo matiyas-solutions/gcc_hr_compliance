@@ -24,6 +24,7 @@
   "service_years_to",
   "nationality",
   "basic_wage_only",
+  "free_zone_only",
   "sb_limits",
   "min_base",
   "cb_c3",
@@ -144,6 +145,12 @@
    "fieldname": "basic_wage_only",
    "fieldtype": "Check",
    "label": "Contribute on Basic Wage Only"
+  },
+  {
+   "description": "Applies only to employees ticked DIFC DEWS Member on the Employee (e.g. the DIFC DEWS employer contribution)",
+   "fieldname": "free_zone_only",
+   "fieldtype": "Check",
+   "label": "DIFC DEWS Members Only"
   },
   {
    "description": "Override the country's minimum / maximum contributory wage for this row",

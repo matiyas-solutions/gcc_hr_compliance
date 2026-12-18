@@ -42,6 +42,7 @@ Applicable After (Working Days),تسري بعد (أيام عمل)
 Applies To,تنطبق على
 Applies from Headcount,تنطبق من عدد موظفين
 Applies from Headcount in Profession,تنطبق من عدد الموظفين في المهنة
+Applies only to employees ticked DIFC DEWS Member on the Employee (e.g. the DIFC DEWS employer contribution),تنطبق فقط على الموظفين المفعّل لديهم «عضو DEWS» في بطاقة الموظف (مثل اشتراك صاحب العمل في DEWS)
 Applies when the wage is at least this,تنطبق عندما يبلغ الأجر هذا الحد على الأقل
 Applies when the wage is below this,تنطبق عندما يقل الأجر عن هذا الحد
 Apply Ramadan Hours,تطبيق ساعات رمضان
@@ -53,7 +54,10 @@ As On,كما في
 Assign a shift of each country's Ramadan hours from {0} to {1} to active employees with Reduced Ramadan Hours ticked. Continue?,تعيين وردية بساعات رمضان لكل دولة من {0} إلى {1} للموظفين النشطين الذين فُعّلت لديهم ساعات رمضان المخفضة. هل تريد المتابعة؟
 Attachment,مرفق
 Bahrain LMRA Excel,ملف إكسل لهيئة تنظيم سوق العمل (البحرين)
+Bank File Columns,أعمدة ملف البنك
+Bank Name / BIC,اسم البنك / BIC
 Bank Routing / Agent Code,رمز توجيه البنك / رمز الوكيل
+Bank Salary File Layout,تخطيط ملف رواتب البنك
 Bank Short Name / BIC,الاسم المختصر للبنك / رمز BIC
 Base Wage Components,مكونات الأجر الأساسي
 Basic,الأساسي
@@ -77,6 +81,7 @@ Charged in Writing On,تاريخ الاتهام كتابياً
 Choose the value for: {0},اختر القيمة لـ: {0}
 Column Header,عنوان العمود
 Column layout of Download Filing File on the Social Insurance Contribution Register. Copy the headers from the template your authority's portal gives you. Empty = a standard layout.,تخطيط أعمدة تنزيل ملف الرفع في سجل اشتراكات التأمينات الاجتماعية. انسخ العناوين من النموذج الذي توفره بوابة الجهة. فارغ = تخطيط قياسي.
+Column layout of the WPS file when File Format is Custom Bank Layout: copy the headers from the salary template your bank gives you. One row per employee; no header block.,تخطيط أعمدة ملف حماية الأجور عندما تكون الصيغة «تخطيط بنكي مخصص»: انسخ العناوين من نموذج الرواتب الذي يقدمه بنكك. صف لكل موظف؛ دون كتلة رأس.
 "Comma separated, e.g. 90,60,30,7. Empty = use GCC HR Settings","مفصولة بفواصل، مثل 90,60,30,7. فارغ = استخدام إعدادات الموارد البشرية الخليجية"
 Companies below this headcount are reported as 'Not Applicable',الشركات التي يقل عدد موظفيها عن هذا الحد تُسجَّل «غير منطبق»
 Company,الشركة
@@ -128,6 +133,9 @@ Created Leave Policy,تم إنشاء سياسة الإجازات
 Created {0} draft application(s): {1},تم إنشاء {0} طلب (طلبات) مسودة: {1}
 Currency,العملة
 Current Basic,الأساسي الحالي
+Custom Bank Layout,تخطيط بنكي مخصص
+DIFC DEWS Member,عضو خطة ادخار نهاية الخدمة في مركز دبي المالي العالمي (DEWS)
+DIFC DEWS Members Only,لأعضاء DEWS في مركز دبي المالي العالمي فقط
 Daily,يومي
 Daily Limit (h),الحد اليومي (ساعة)
 Daily Wage,الأجر اليومي
@@ -193,6 +201,7 @@ Employee,الموظف
 Employee Compliance Document,مستند امتثال الموظف
 Employee Contribution,اشتراك الموظف
 Employee Deduction Component,مكوّن خصم الموظف
+Employee ID,رقم الموظف
 Employee Insured Before,موظف مؤمَّن قبل
 Employee Insured On/After,موظف مؤمَّن في / بعد
 Employee Name,اسم الموظف
@@ -328,6 +337,7 @@ Housing,السكن
 How this earning is reported in WPS salary files. Empty = Other Fixed.,كيفية الإبلاغ عن هذا المستحق في ملفات رواتب حماية الأجور. فارغ = ثابت آخر.
 IBAN / Account,آيبان / الحساب
 Ignore payment-day proration when computing the contributory wage,تجاهل التناسب مع أيام الدفع عند احتساب الأجر الخاضع للاشتراك
+Import Bank Columns from Template,استيراد أعمدة البنك من نموذج
 Import Filing Columns from Template,استيراد أعمدة الرفع من نموذج
 Inactive,غير نشط
 Include Already Expired,تضمين المنتهي بالفعل
@@ -711,6 +721,7 @@ Worked {0} days in a row: no weekly rest day,عمل {0} يوماً متتالي�
 Working Hours Compliance,الامتثال لساعات العمل
 Working Time & Overtime,وقت العمل والعمل الإضافي
 Working-time issues (last 3 months),ملاحظات وقت العمل (آخر 3 أشهر)
+"Works for a DIFC employer: the monthly DEWS contribution rules apply. DEWS replaces gratuity for service from 1 Feb 2020, so tick Exempt from End of Service Gratuity too if all service is under DEWS",يعمل لدى صاحب عمل في مركز دبي المالي العالمي: تنطبق قواعد اشتراك DEWS الشهري. تحل DEWS محل المكافأة عن الخدمة من 1 فبراير 2020، لذا فعّل «معفى من مكافأة نهاية الخدمة» أيضاً إذا كانت كل الخدمة ضمن DEWS
 Written Notice,إنذار كتابي
 Written Warning,تنبيه كتابي
 Written notice of the penalty,إخطار كتابي بالجزاء

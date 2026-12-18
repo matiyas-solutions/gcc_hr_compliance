@@ -30,6 +30,17 @@ def si(name, applies_to, ee, er, notes="", **conditions):
 	}
 
 
+# DIFC DEWS: employer-only monthly contribution on basic wage, only for employees ticked DIFC DEWS Member
+DEWS_RULES = [
+	si("DIFC DEWS (first 5 years)", "Expatriates", 0, 5.83,
+	   "DIFC Employment Law: 5.83% of basic wage for the first 5 years of service. Confirm who is covered with DIFCA",
+	   service_years_to=5, basic_wage_only=1, free_zone_only=1),
+	si("DIFC DEWS (after 5 years)", "Expatriates", 0, 8.33,
+	   "DIFC Employment Law: 8.33% of basic wage from the 5th year of service",
+	   service_years_from=5, basic_wage_only=1, free_zone_only=1),
+]
+
+
 def minwage(applies_to, amount, basis="Gross", action="Warn", from_date=None, notes=""):
 	return {"applies_to": applies_to, "min_amount": amount, "wage_basis": basis, "action": action,
 			"from_date": from_date, "notes": notes}
@@ -130,6 +141,7 @@ COUNTRY_RULES = [
 			si("GPSSA Pension (Decree-Law 57/2023, AED 20,000+)", "Nationals", 11, 15,
 			   "Insured from 31 Oct 2023, contribution salary AED 20,000+: employer pays the government's 2.5% too",
 			   insured_from="2023-10-31", wage_from=20000),
+			*DEWS_RULES,
 		],
 		"annual_leave_days": 30,
 		"annual_leave_days_senior": 30,
