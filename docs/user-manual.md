@@ -262,7 +262,9 @@ document type can have its own reminder days.
 
 **Costs:** enter the **Annual Cost** of a document, for example the health insurance premium or the permit
 renewal fee. It shows as the renewal cost in **Expiring Employee Documents** and is added to the **Government
-Fees Forecast**, so insurance and permit costs are budgeted with the government fees.
+Fees Forecast**, so insurance and permit costs are budgeted with the government fees. For health insurance,
+also enter the **Insurance Class / Plan** (for example a CCHI class in KSA or a DHA / DOH plan in the UAE) and the
+number of **Dependants Covered**; include their cost in the Annual Cost.
 
 **Mandatory documents:** each document type can be mandatory for Nationals, Expatriates or everyone.
 Use the **Expiring Employee Documents** report with *Show = Missing Mandatory Documents* to find gaps.
@@ -485,8 +487,9 @@ All reports are under **GCC HR Compliance › Reports**.
 ![Working Hours Compliance report](screenshots/23-report-working-hours.png)
 
 **Inspection pack:** on a **Company**, click **GCC HR Compliance › Download Inspection Pack** for one PDF with the
-employer details, headcount by category, registered contracts, open disciplinary cases and the latest WPS,
-nationalisation, document, overtime and working-time reports, ready for a labour inspection.
+employer details, headcount by category, registered contracts, health insurance cover (insured, not insured,
+dependants and yearly cost), open disciplinary cases and the latest WPS, nationalisation, document, overtime and
+working-time reports, ready for a labour inspection. Headings and column names are in English and Arabic.
 
 ![Leave and Air Ticket Provision report](screenshots/19-report-leave-air-ticket-provision.png)
 

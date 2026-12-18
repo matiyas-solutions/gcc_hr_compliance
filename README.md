@@ -62,8 +62,8 @@ More screenshots are in [`docs/screenshots`](docs/screenshots).
 | **Discipline** | *GCC Disciplinary Action* with each country's time limits and monthly fine cap; late penalties can't be submitted; fines are deducted through Additional Salary. |
 | **Working hours** | *Working Hours Compliance* report from attendance: weekly overtime, daily maximum, Ramadan hours and the weekly rest day. |
 | **Holidays** | Reminders for estimated Islamic holiday dates and holiday lists running out (the dates come from ERPNext's *Add Local Holidays*). |
-| **Document costs** | Annual cost on compliance documents (health insurance premiums, permits) in the renewal list and the Government Fees Forecast. |
-| **Inspection pack** | One PDF per company with the compliance reports for a labour inspection. |
+| **Document costs** | Annual cost on compliance documents (health insurance premiums, permits) in the renewal list and the Government Fees Forecast; insurance class and dependants on health insurance. |
+| **Inspection pack** | One English / Arabic PDF per company with health insurance cover and the compliance reports, for a labour inspection. |
 | **Statutory leave** | Leave entitlements for each country, including tiered sick leave as partially paid leave types. One click creates the Leave Types and a draft Leave Policy for each country. |
 
 ### Installation

@@ -24,6 +24,8 @@
   "days_to_expiry",
   "last_reminder_on",
   "annual_cost",
+  "insurance_class",
+  "dependants_covered",
   "sb_att",
   "attachment",
   "notes"
@@ -153,6 +155,20 @@
    "description": "Yearly cost to the employer, e.g. the health insurance premium or permit renewal fee. Used in the Government Fees Forecast and shown on expiring documents"
   },
   {
+   "fieldname": "insurance_class",
+   "fieldtype": "Data",
+   "label": "Insurance Class / Plan",
+   "depends_on": "eval:(doc.document_type || '').toLowerCase().includes('insurance')",
+   "description": "e.g. CCHI class (KSA), DHA / DOH plan (UAE), basic or enhanced"
+  },
+  {
+   "fieldname": "dependants_covered",
+   "fieldtype": "Int",
+   "label": "Dependants Covered",
+   "depends_on": "eval:(doc.document_type || '').toLowerCase().includes('insurance')",
+   "description": "Spouse and children on this policy. Include their cost in Annual Cost"
+  },
+  {
    "fieldname": "sb_att",
    "fieldtype": "Section Break"
   },
@@ -169,7 +185,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-18 10:00:00.000000",
+ "modified": "2026-12-18 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "GCC HR Compliance",
  "name": "Employee Compliance Document",

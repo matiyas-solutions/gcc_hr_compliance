@@ -754,6 +754,7 @@ def make_benefits(country, cfg, company, employees):
 	log("  leave allocations and air tickets")
 
 
+INSURANCE_CLASS = {"Saudi Arabia": "CCHI Class B", "United Arab Emirates": "Enhanced Benefits Plan", "Qatar": "Basic"}
 COUNTRY_CODES = {"United Arab Emirates": "AE", "Saudi Arabia": "SA", "Qatar": "QA", "Kuwait": "KW", "Bahrain": "BH", "Oman": "OM"}
 
 
@@ -784,9 +785,10 @@ def make_lifecycle(country, cfg, company, employees):
 
 	premium = round(cfg["salary"][0] * 1.5, -1 if cfg["salary"][0] > 5000 else 0)
 	frappe.db.sql(
-		"""update `tabEmployee Compliance Document` set annual_cost = %s
+		"""update `tabEmployee Compliance Document` set annual_cost = %s, insurance_class = %s,
+			dependants_covered = (case when right(employee, 1) in ('1', '4', '7') then 2 else 0 end)
 		where company = %s and document_type = 'Health Insurance Card' and ifnull(annual_cost, 0) = 0""",
-		(premium, company),
+		(premium, INSURANCE_CLASS.get(country, "Standard"), company),
 	)
 
 	if not frappe.db.exists("GCC Disciplinary Action", {"company": company}):
