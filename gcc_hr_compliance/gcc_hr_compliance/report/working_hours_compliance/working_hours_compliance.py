@@ -57,11 +57,11 @@ def get_columns():
 		{"label": _("Employee"), "fieldname": "employee", "fieldtype": "Link", "options": "Employee", "width": 130},
 		{"label": _("Employee Name"), "fieldname": "employee_name", "fieldtype": "Data", "width": 160},
 		{"label": _("Week Starting"), "fieldname": "week_start", "fieldtype": "Date", "width": 110},
+		{"label": _("Issues"), "fieldname": "issues", "fieldtype": "Data", "width": 380},
 		{"label": _("Days Worked"), "fieldname": "days_worked", "fieldtype": "Int", "width": 100},
 		{"label": _("Hours"), "fieldname": "hours", "fieldtype": "Float", "precision": 2, "width": 80},
 		{"label": _("Overtime Hours"), "fieldname": "overtime_hours", "fieldtype": "Float", "precision": 2, "width": 110},
 		{"label": _("Days over Max"), "fieldname": "days_over_cap", "fieldtype": "Int", "width": 105},
 		{"label": _("Ramadan Days over"), "fieldname": "ramadan_days_over", "fieldtype": "Int", "width": 125},
-		{"label": _("Longest Run (Days)"), "fieldname": "longest_run", "fieldtype": "Int", "width": 125},
-		{"label": _("Issues"), "fieldname": "issues", "fieldtype": "Data", "width": 380},
+		{"label": _("Longest Run in Period"), "fieldname": "longest_run", "fieldtype": "Int", "width": 125},
 	]
