@@ -582,10 +582,10 @@ These are the defaults shipped with the app, checked in November–December 2026
 | Overtime entry refused | It is over a legal limit and GCC HR Settings is set to *Block*. Check the hours, or use *Warn* if your advisor approves. |
 | A WPS file shows **Overdue** | Submit the file to your bank or portal, then click **Mark as Submitted**. |
 | A country's rule or documents are missing | Save the company with its GCC country set, or click **Sync Countries with Companies** in GCC HR Settings. |
+| Arabic labels do not show | Set the user's *Language* to Arabic, then run `bench clear-cache` and reload. |
+| A minimum-wage or overtime block must be accepted | Create a *GCC Compliance Exception* and have an HR Manager submit it (see chapter 5). |
 | Reminder e-mails aren't arriving | Check that reminders are on in GCC HR Settings, an outgoing e-mail account is set up, and the scheduler is running. |
 
 ---
 
-© 2026 Matiyas Solutions LLP · GCC HR Compliance v0.6
-| Arabic labels do not show | Set the user's *Language* to Arabic, then run `bench clear-cache` and reload. |
-| A minimum-wage or overtime block must be accepted | Create a *GCC Compliance Exception* and have an HR Manager submit it (see chapter 5). |
+© 2026 Matiyas Solutions LLP · GCC HR Compliance v0.9
