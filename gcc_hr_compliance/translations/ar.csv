@@ -1,3 +1,6 @@
+"
+Ramadan: the normal day is {0} h, so count hours worked beyond {0} h a day as overtime.","
+رمضان: اليوم العادي {0} ساعة، لذا احتسب الساعات المعمولة بعد {0} ساعة يومياً كعمل إضافي."
 0 = no annual limit,0 = بلا حد سنوي
 0 = no cap. e.g. 24 for UAE,0 = بلا سقف. مثال: 24 للإمارات
 0 = no ceiling,0 = بلا حد أعلى
@@ -231,6 +234,8 @@ Expiring Employee Documents,مستندات الموظفين المنتهية ق�
 Expiring Soon,تنتهي قريباً
 Expiring Within (Days),تنتهي خلال (أيام)
 Expiry Date,تاريخ الانتهاء
+Expiry Date (Hijri),تاريخ الانتهاء (هجري)
+Expiry Date (Hijri) must look like 1448-03-15,يجب أن يكون تاريخ الانتهاء (هجري) بالشكل 1448-03-15
 Expiry Date cannot be before Issue Date,لا يمكن أن يسبق تاريخ الانتهاء تاريخ الإصدار
 Expiry Date is mandatory for {0},تاريخ الانتهاء إلزامي لـ {0}
 Fee,الرسوم
@@ -562,6 +567,7 @@ Save the settings first,احفظ الإعدادات أولاً
 Scheme,النظام
 Scheme / Authority,النظام / الجهة
 Score,الدرجة
+Select a Company,اختر شركة
 Select a Company: each authority takes its own file,اختر شركة: لكل جهة ملفها الخاص
 Send Document Expiry Reminders,إرسال تذكيرات انتهاء المستندات
 Seniority Threshold (Years),حد الأقدمية (سنوات)
@@ -708,13 +714,11 @@ Working-time issues (last 3 months),ملاحظات وقت العمل (آخر 3 �
 Written Notice,إنذار كتابي
 Written Warning,تنبيه كتابي
 Written notice of the penalty,إخطار كتابي بالجزاء
+"YYYY-MM-DD, e.g. 1448-03-15 as printed on a Saudi Iqama. Fills Expiry Date when that is empty; otherwise shows it in Hijri",سنة-شهر-يوم، مثل 1448-03-15 كما في الإقامة السعودية. يملأ تاريخ الانتهاء إن كان فارغاً؛ وإلا يعرضه بالتقويم الهجري
 Year,السنة
 Year to Date (h),منذ بداية السنة (ساعة)
 "Yearly cost to the employer, e.g. the health insurance premium or permit renewal fee. Used in the Government Fees Forecast and shown on expiring documents",التكلفة السنوية على صاحب العمل، مثل قسط التأمين الصحي أو رسوم تجديد التصريح. تُستخدم في توقعات الرسوم الحكومية وتظهر على المستندات المنتهية
 Years,سنوات
-"
-Ramadan: the normal day is {0} h, so count hours worked beyond {0} h a day as overtime.","
-رمضان: اليوم العادي {0} ساعة، لذا احتسب الساعات المعمولة بعد {0} ساعة يومياً كعمل إضافي."
 currency,العملة
 "e.g. 0.3333 for one third, 1 for full",مثال: 0.3333 للثلث، 1 للكامل
 "e.g. CCHI class (KSA), DHA / DOH plan (UAE), basic or enhanced",مثال: فئة مجلس الضمان الصحي (السعودية)، خطة هيئة الصحة بدبي / دائرة الصحة (الإمارات)، أساسية أو محسّنة

@@ -19,6 +19,7 @@
   "sb_dates",
   "issue_date",
   "expiry_date",
+  "expiry_date_hijri",
   "cb2",
   "status",
   "days_to_expiry",
@@ -122,6 +123,12 @@
    "in_list_view": 1,
    "label": "Expiry Date",
    "search_index": 1
+  },
+  {
+   "description": "YYYY-MM-DD, e.g. 1448-03-15 as printed on a Saudi Iqama. Fills Expiry Date when that is empty; otherwise shows it in Hijri",
+   "fieldname": "expiry_date_hijri",
+   "fieldtype": "Data",
+   "label": "Expiry Date (Hijri)"
   },
   {
    "fieldname": "cb2",

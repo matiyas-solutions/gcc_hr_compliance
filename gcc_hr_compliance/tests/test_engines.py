@@ -13,7 +13,7 @@ from gcc_hr_compliance.compliance.holidays import is_estimated
 from gcc_hr_compliance.compliance.leave import allocate_tiers
 from gcc_hr_compliance.compliance.working_hours import daily_cap, longest_run, weekly_summary
 from gcc_hr_compliance.compliance.benefits import _shift_end, air_ticket_accrual, leave_provision, unearned_allocation
-from gcc_hr_compliance.compliance.documents import document_status, reminder_due
+from gcc_hr_compliance.compliance.documents import document_status, gregorian_to_hijri, hijri_to_gregorian, reminder_due
 from gcc_hr_compliance.compliance.gratuity import calculate_gratuity
 from gcc_hr_compliance.compliance.si_filing import DEFAULT_COLUMNS, build_rows, columns_from_headers, guess_source, write_file
 from gcc_hr_compliance.compliance.social_insurance import clamp, compute_contributions, contributory_wage
@@ -561,6 +561,17 @@ class TestLifecycle(unittest.TestCase):
 		self.assertTrue(is_estimated("عيد الفطر (تقديري)"))
 		self.assertFalse(is_estimated("National Day"))
 
+
+
+class TestHijri(unittest.TestCase):
+	def test_known_dates_and_round_trip(self):
+		self.assertEqual(hijri_to_gregorian(1445, 1, 1), date(2023, 7, 19))
+		self.assertEqual(gregorian_to_hijri(date(2026, 2, 18)), (1447, 9, 1))
+		for n in range(0, 30000, 37):
+			day = date.fromordinal(730000 + n)
+			self.assertEqual(hijri_to_gregorian(*gregorian_to_hijri(day)), day)
+		with self.assertRaises(ValueError):
+			hijri_to_gregorian(1447, 13, 1)
 
 
 class TestArabicTranslations(unittest.TestCase):

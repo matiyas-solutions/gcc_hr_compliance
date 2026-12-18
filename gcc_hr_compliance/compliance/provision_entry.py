@@ -1,14 +1,16 @@
-"""Draft Journal Entry for the movement shown on a provision report."""
+"""Draft Journal Entry for the amount shown on a provision or government fees report."""
 
 import frappe
 from frappe import _
 from frappe.utils import flt
 
+_REPORT = "gcc_hr_compliance.gcc_hr_compliance.report.{0}.{0}.execute"
+# report -> (execute path, column holding the amount to book)
 REPORTS = {
-	"Gratuity Provision": "gcc_hr_compliance.gcc_hr_compliance.report.gratuity_provision.gratuity_provision.execute",
-	"Leave and Air Ticket Provision": (
-		"gcc_hr_compliance.gcc_hr_compliance.report.leave_and_air_ticket_provision.leave_and_air_ticket_provision.execute"
-	),
+	"Gratuity Provision": (_REPORT.format("gratuity_provision"), "movement"),
+	"Leave and Air Ticket Provision": (_REPORT.format("leave_and_air_ticket_provision"), "movement"),
+	# a month of fees is an accrual: expense debited, payable credited
+	"Government Fees Forecast": (_REPORT.format("government_fees_forecast"), "monthly"),
 }
 
 
@@ -20,11 +22,14 @@ def make_provision_entry(report, filters, expense_account, provision_account, co
 	if report not in REPORTS:
 		frappe.throw(_("Unknown provision report {0}").format(report))
 	filters = frappe._dict(frappe.parse_json(filters))
+	if not filters.company:
+		frappe.throw(_("Select a Company"))
 	for account in (expense_account, provision_account):
 		if frappe.db.get_value("Account", account, "company") != filters.company:
 			frappe.throw(_("Account {0} does not belong to Company {1}").format(account, filters.company))
-	data = frappe.get_attr(REPORTS[report])(filters)[1]
-	amount = flt(sum(flt(r.get("movement")) for r in data), 3)
+	path, column = REPORTS[report]
+	data = frappe.get_attr(path)(filters)[1]
+	amount = flt(sum(flt(r.get(column)) for r in data), 3)
 	if not amount:
 		frappe.throw(_("There is no movement to book"))
 	debit, credit = (expense_account, provision_account) if amount > 0 else (provision_account, expense_account)
