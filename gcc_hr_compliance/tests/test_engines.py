@@ -562,5 +562,15 @@ class TestLifecycle(unittest.TestCase):
 		self.assertFalse(is_estimated("National Day"))
 
 
+
+class TestArabicTranslations(unittest.TestCase):
+	def test_placeholders_match(self):
+		import csv, os, re
+		path = os.path.join(os.path.dirname(__file__), "..", "translations", "ar.csv")
+		with open(path, encoding="utf-8") as f:
+			for source, target in csv.reader(f):
+				self.assertTrue(target.strip(), source)
+				self.assertEqual(set(re.findall(r"\{\d\}", source)), set(re.findall(r"\{\d\}", target)), source)
+
 if __name__ == "__main__":
 	unittest.main()

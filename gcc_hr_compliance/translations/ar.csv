@@ -1,0 +1,731 @@
+0 = no annual limit,0 = بلا حد سنوي
+0 = no cap. e.g. 24 for UAE,0 = بلا سقف. مثال: 24 للإمارات
+0 = no ceiling,0 = بلا حد أعلى
+0 = no upper limit,0 = بلا حد أعلى
+0 = not checked,0 = غير مفحوص
+01 - Working Hours,01 - ساعات العمل
+02 - Work Arrangements,02 - تنظيم العمل
+03 - Harm or Damage,03 - الضرر أو التلف
+04 - Advance Payment,04 - دفعة مقدمة
+"1 = full, 0.5 = half, 0 = not counted",1 = كامل، 0.5 = نصف، 0 = غير محتسب
+99 - Other,99 - أخرى
+<p>The <b>{0}</b> (No. {1}) of <b>{2}</b> ({3}) {4} on <b>{5}</b>.</p>,<p><b>{0}</b> (رقم {1}) الخاص بـ <b>{2}</b> ({3}): {4} بتاريخ <b>{5}</b>.</p>
+Account {0} does not belong to Company {1},الحساب {0} لا يتبع الشركة {1}
+Accrual restarts from this date. Empty = Date of Joining,يبدأ الاستحقاق من جديد من هذا التاريخ. فارغ = تاريخ الالتحاق
+Accrued since {0} (GCC HR Compliance). Replace with the actual fare if the contract says so.,مستحق منذ {0} (الامتثال للموارد البشرية الخليجية). استبدله بقيمة التذكرة الفعلية إذا نص العقد على ذلك.
+Active,نشط
+"Add the employee's Monthly In-Kind Benefits (e.g. provided housing) to the leave wage. Kuwait: Art. 55 counts cash and in-kind benefits in the wage; lawyers differ on whether they apply to leave pay, so tick it if your advisor says so.",أضف المزايا العينية الشهرية للموظف (مثل السكن المقدم) إلى أجر الإجازة. الكويت: المادة 55 تحتسب المزايا النقدية والعينية في الأجر؛ ويختلف القانونيون في انطباقها على أجر الإجازة، لذا فعّلها إذا نصحك مستشارك بذلك.
+Added: {0},تمت الإضافة: {0}
+Additional Salary,راتب إضافي
+Adds the employee share as a deduction and records the employer share on each Salary Slip,يضيف حصة الموظف كخصم ويسجل حصة صاحب العمل في كل قسيمة راتب
+Air Ticket Due,تذكرة الطيران المستحقة
+Air Ticket Every (Months),تذكرة طيران كل (شهر)
+Air Ticket Provision,مخصص تذاكر الطيران
+Alert HR (Days before Deadline),تنبيه الموارد البشرية (أيام قبل الموعد النهائي)
+All Employees,جميع الموظفين
+All conditions are optional; empty = no condition,جميع الشروط اختيارية؛ فارغ = بلا شرط
+Allocated through the country Leave Policy. 0 = not allocated (applied ad hoc).,يُخصص عبر سياسة الإجازات للدولة. 0 = غير مخصص (يُطبق عند الحاجة).
+Also Notify (Email),إشعار إضافي (بريد إلكتروني)
+Amended From,معدّل من
+Amount,المبلغ
+Amounts,المبالغ
+Annual,سنوي
+Annual Cost,التكلفة السنوية
+Annual Cost on Employee Compliance Documents,التكلفة السنوية لمستندات امتثال الموظفين
+Annual Leave (Days),الإجازة السنوية (أيام)
+Annual Leave after Seniority (Days),الإجازة السنوية بعد الأقدمية (أيام)
+Annual Limit (h),الحد السنوي (ساعة)
+Applicable After (Working Days),تسري بعد (أيام عمل)
+Applies To,تنطبق على
+Applies from Headcount,تنطبق من عدد موظفين
+Applies from Headcount in Profession,تنطبق من عدد الموظفين في المهنة
+Applies when the wage is at least this,تنطبق عندما يبلغ الأجر هذا الحد على الأقل
+Applies when the wage is below this,تنطبق عندما يقل الأجر عن هذا الحد
+Apply Ramadan Hours,تطبيق ساعات رمضان
+Apply Ramadan Hours creates a shift of the country's Ramadan hours from this time,يُنشئ تطبيق ساعات رمضان وردية بساعات رمضان للدولة بدءاً من هذا التاريخ
+Apply Social Insurance in Salary Slips,تطبيق التأمينات الاجتماعية في قسائم الرواتب
+Appraisal,تقييم الأداء
+Appraisal Score From,درجة التقييم من
+As On,كما في
+Assign a shift of each country's Ramadan hours from {0} to {1} to active employees with Reduced Ramadan Hours ticked. Continue?,تعيين وردية بساعات رمضان لكل دولة من {0} إلى {1} للموظفين النشطين الذين فُعّلت لديهم ساعات رمضان المخفضة. هل تريد المتابعة؟
+Attachment,مرفق
+Bahrain LMRA Excel,ملف إكسل لهيئة تنظيم سوق العمل (البحرين)
+Bank Routing / Agent Code,رمز توجيه البنك / رمز الوكيل
+Bank Short Name / BIC,الاسم المختصر للبنك / رمز BIC
+Base Wage Components,مكونات الأجر الأساسي
+Basic,الأساسي
+Benefits & Ramadan,المزايا ورمضان
+Block,منع
+Book the movement as a draft Journal Entry,تسجيل الحركة كقيد يومية مسودة
+Breakdown,التفصيل
+Busiest Day (h),أطول يوم (ساعة)
+CSV,CSV
+Calculation,الحساب
+Calculation Note,ملاحظة الحساب
+Cancel Additional Salary {0} first,ألغِ الراتب الإضافي {0} أولاً
+Cancelled,ملغى
+Cap (Months of Base Wage),السقف (أشهر من الأجر الأساسي)
+Carry Forward,ترحيل
+Category,الفئة
+Charge Deadline,الموعد النهائي للاتهام
+Charge within (Days of Discovery),توجيه الاتهام خلال (أيام من الاكتشاف)
+Charged On,تاريخ توجيه الاتهام
+Charged in Writing On,تاريخ الاتهام كتابياً
+Choose the value for: {0},اختر القيمة لـ: {0}
+Column Header,عنوان العمود
+Column layout of Download Filing File on the Social Insurance Contribution Register. Copy the headers from the template your authority's portal gives you. Empty = a standard layout.,تخطيط أعمدة تنزيل ملف الرفع في سجل اشتراكات التأمينات الاجتماعية. انسخ العناوين من النموذج الذي توفره بوابة الجهة. فارغ = تخطيط قياسي.
+"Comma separated, e.g. 90,60,30,7. Empty = use GCC HR Settings","مفصولة بفواصل، مثل 90,60,30,7. فارغ = استخدام إعدادات الموارد البشرية الخليجية"
+Companies below this headcount are reported as 'Not Applicable',الشركات التي يقل عدد موظفيها عن هذا الحد تُسجَّل «غير منطبق»
+Company,الشركة
+Company Headcount of That Group From,عدد موظفي الشركة في تلك المجموعة من
+Company Headcount of That Group Up To,عدد موظفي الشركة في تلك المجموعة حتى
+Compared with the employee's Social Insurance Registration Date (or Date of Joining),يُقارن بتاريخ تسجيل الموظف في التأمينات الاجتماعية (أو تاريخ الالتحاق)
+Compliance Calendar,تقويم الامتثال
+Compliance Check,فحص الامتثال
+Compliance Warnings,تحذيرات الامتثال
+Compliance warning for {0},تحذير امتثال لـ {0}
+Conditions,الشروط
+Confirm Holiday Date,تأكيد تاريخ العطلة
+Confirm or end employment before this date,ثبّت التوظيف أو أنهِه قبل هذا التاريخ
+Contract,العقد
+Contract End,نهاية العقد
+Contract End Date,تاريخ انتهاء العقد
+Contract Registered On,تاريخ تسجيل العقد
+Contract Registered with Ministry,العقد مسجل لدى الوزارة
+Contract Type,نوع العقد
+"Contractual home-leave ticket, e.g. 12 or 24. 0 = none",تذكرة إجازة العودة للوطن حسب العقد، مثل 12 أو 24. 0 = لا يوجد
+Contribute on Basic Wage Only,الاشتراك على الأجر الأساسي فقط
+Contribute on Full Monthly Wage,الاشتراك على كامل الأجر الشهري
+Contribution,الاشتراك
+Contribution Rates,نسب الاشتراك
+Contribution Rules,قواعد الاشتراك
+Contribution row {0}: Effective From is after Effective Till,صف الاشتراك {0}: تاريخ السريان من يقع بعد تاريخ السريان حتى
+Contributory Wage,الأجر الخاضع للاشتراك
+Contributory Wage Below,الأجر الخاضع للاشتراك أقل من
+Contributory Wage Components,مكونات الأجر الخاضع للاشتراك
+Contributory Wage From,الأجر الخاضع للاشتراك من
+Cost Center,مركز التكلفة
+Count GCC Nationals towards Target,احتساب مواطني دول الخليج ضمن المستهدف
+Count Only Nationals with Registered Contracts,احتساب المواطنين أصحاب العقود المسجلة فقط
+Count Service Only Until,احتساب الخدمة حتى تاريخ
+Counting Weights by Wage,أوزان الاحتساب حسب الأجر
+Countries in use: {0},الدول المستخدمة: {0}
+Country,الدولة
+Country Rule,قاعدة الدولة
+Counts As,يُحتسب كـ
+Create,إنشاء
+Create Additional Salary,إنشاء راتب إضافي
+Create Fine Deduction,إنشاء خصم غرامة
+Create Full and Final Statement,إنشاء كشف التسوية النهائية
+Create Leave Types & Policy,إنشاء أنواع الإجازات والسياسة
+Create Overtime Types,إنشاء أنواع العمل الإضافي
+Create next year's list (Add Local Holidays) and assign it,أنشئ قائمة العام القادم (إضافة العطلات المحلية) وعيّنها
+"Create rules for GCC countries your Companies are in, and delete rules and document types for countries with no Company (records already in use are kept). Continue?",إنشاء قواعد لدول الخليج التي تعمل بها شركاتك، وحذف القواعد وأنواع المستندات للدول التي لا توجد بها شركة (السجلات المستخدمة تبقى). هل تريد المتابعة؟
+Created Leave Policy,تم إنشاء سياسة الإجازات
+Created {0} draft application(s): {1},تم إنشاء {0} طلب (طلبات) مسودة: {1}
+Currency,العملة
+Current Basic,الأساسي الحالي
+Daily,يومي
+Daily Limit (h),الحد اليومي (ساعة)
+Daily Wage,الأجر اليومي
+Date,التاريخ
+Date of Joining,تاريخ الالتحاق
+Date the employee was told of the charge in writing,تاريخ إبلاغ الموظف بالتهمة كتابياً
+Days,الأيام
+Days / Year,أيام / سنة
+Days Late,أيام التأخير
+Days Left,الأيام المتبقية
+Days Wage per Year,أجر أيام عن كل سنة
+Days Worked,أيام العمل
+Days after the last working day; 0 = not tracked,أيام بعد آخر يوم عمل؛ 0 = غير متابع
+Days in Month (Daily Wage Divisor),أيام الشهر (مقسوم الأجر اليومي)
+Days in Month and Days in Service Year must be greater than zero,يجب أن تكون أيام الشهر وأيام سنة الخدمة أكبر من صفر
+Days in Period,أيام الفترة
+Days in Service Year,أيام سنة الخدمة
+Days over Max,أيام تجاوز الحد
+Days to Expiry,الأيام حتى الانتهاء
+Deadline,الموعد النهائي
+Deadline for paying / filing the month's WPS. 0 = not tracked,الموعد النهائي لدفع / رفع نظام حماية الأجور للشهر. 0 = غير متابع
+Death,الوفاة
+Deduction Reason Code,رمز سبب الخصم
+Deduction component the employee share is posted to. Leave empty to only track it.,مكوّن الخصم الذي تُسجَّل عليه حصة الموظف. اتركه فارغاً للمتابعة فقط.
+Deduction component used by Create Fine Deduction on a GCC Disciplinary Action,مكوّن الخصم الذي يستخدمه إنشاء خصم غرامة في الإجراء التأديبي
+Deductions,الخصومات
+Default Reminder Days Before Expiry,أيام التذكير الافتراضية قبل الانتهاء
+Defaults are based on published law but rates and rules change often. Have them confirmed by your legal or payroll advisor.,القيم الافتراضية مبنية على القانون المنشور، لكن النسب والقواعد تتغير كثيراً. تأكد منها مع مستشارك القانوني أو مستشار الرواتب.
+Department,القسم
+Dependants Covered,المعالون المشمولون
+Description,الوصف
+Designation,المسمى الوظيفي
+Detail,التفاصيل
+Details,التفاصيل
+Disability,العجز
+Disciplinary Deadline,الموعد النهائي للجزاء التأديبي
+Disciplinary Fine Component,مكوّن الغرامة التأديبية
+Disciplinary time limits,المهل الزمنية التأديبية
+Discipline,التأديب
+Discipline Notes,ملاحظات تأديبية
+Discovered On,تاريخ الاكتشاف
+Dismissal,الفصل
+Dismissal - Gratuity Forfeited,الفصل - سقوط مكافأة نهاية الخدمة
+Document,المستند
+Document Expiry,انتهاء المستند
+Document Number,رقم المستند
+Document Type,نوع المستند
+Documents,المستندات
+Documents expired or expiring within 60 days,مستندات منتهية أو تنتهي خلال 60 يوماً
+Download Filing File,تنزيل ملف الرفع
+Download Inspection Pack,تنزيل حزمة التفتيش
+Draft,مسودة
+"Drives notice / probation for non-monthly staff (Kuwait, Oman)",يحدد الإشعار / فترة التجربة للموظفين غير الشهريين (الكويت، عُمان)
+Due Date,تاريخ الاستحقاق
+Earnings that form the wage for gratuity (e.g. Basic for UAE; Basic + Housing + fixed allowances for KSA),المستحقات التي تكوّن أجر المكافأة (مثل الأساسي للإمارات؛ الأساسي + السكن + البدلات الثابتة للسعودية)
+"Earnings used to value unused annual leave paid out on exit (Leave and Air Ticket Provision). Empty = gross pay if ticked above, otherwise the gratuity wage base. Oman: gross wage (RD 53/2023). UAE and Qatar: basic wage. KSA: actual wage (basic + allowances). Bahrain: basic + social allowance, as for gratuity (Law 36/2012).",المستحقات المستخدمة لتقييم الإجازة السنوية غير المستخدمة عند الخروج (مخصص الإجازات وتذاكر الطيران). فارغ = إجمالي الراتب إذا فُعّل أعلاه، وإلا أساس أجر المكافأة. عُمان: الأجر الإجمالي (م.س 53/2023). الإمارات وقطر: الأجر الأساسي. السعودية: الأجر الفعلي (الأساسي + البدلات). البحرين: الأساسي + البدل الاجتماعي كما في المكافأة (قانون 36/2012).
+Effective From,ساري من
+Effective Till,ساري حتى
+Eligible Service (Years),الخدمة المؤهلة (سنوات)
+Eligible Service Days,أيام الخدمة المؤهلة
+"Emirates ID, Iqama / National ID, QID, Civil ID, CPR or Resident Card No.",رقم الهوية الإماراتية أو الإقامة / الهوية الوطنية أو البطاقة القطرية أو البطاقة المدنية أو بطاقة CPR أو بطاقة المقيم
+Employee,الموظف
+Employee Compliance Document,مستند امتثال الموظف
+Employee Contribution,اشتراك الموظف
+Employee Deduction Component,مكوّن خصم الموظف
+Employee Insured Before,موظف مؤمَّن قبل
+Employee Insured On/After,موظف مؤمَّن في / بعد
+Employee Name,اسم الموظف
+Employee Notified On,تاريخ إبلاغ الموظف
+Employee Rate %,نسبة الموظف %
+Employee Share,حصة الموظف
+Employee {0} has no Date of Joining,الموظف {0} ليس له تاريخ التحاق
+Employee's Defence,دفاع الموظف
+Employees,الموظفون
+Employer / Payer,صاحب العمل / الدافع
+Employer Bank Routing Code,رمز توجيه بنك صاحب العمل
+Employer Bank Short Name / BIC,الاسم المختصر لبنك صاحب العمل / BIC
+Employer Contribution,اشتراك صاحب العمل
+Employer IBAN / Account,آيبان / حساب صاحب العمل
+Employer ID,رقم صاحب العمل
+Employer No,رقم صاحب العمل
+Employer Rate %,نسبة صاحب العمل %
+Employer Reference,مرجع صاحب العمل
+Employer Share,حصة صاحب العمل
+Employer liability stops at this date (e.g. Bahrain expatriates: SIO pays service from 1 Mar 2024),تتوقف مسؤولية صاحب العمل عند هذا التاريخ (مثل وافدي البحرين: الهيئة تدفع الخدمة من 1 مارس 2024)
+Enabled,مفعّل
+End of Fixed-Term Contract,انتهاء العقد محدد المدة
+End of Service Gratuity,مكافأة نهاية الخدمة
+Enter each year once the date is announced,أدخل كل سنة بعد إعلان التاريخ
+Enter hours to price overtime from the GCC Country Rule and check the legal limits,أدخل الساعات لتسعير العمل الإضافي من قاعدة الدولة والتحقق من الحدود القانونية
+Entitlement Factor,معامل الاستحقاق
+Est. Penalty / Month,الغرامة التقديرية / شهر
+Estimated holidays,عطلات تقديرية
+Event,الحدث
+Exactly as in the authority's template,مطابق تماماً لنموذج الجهة
+Excel,إكسل
+Exclude Unpaid Leave from Service,استبعاد الإجازة بدون راتب من الخدمة
+Exclude from Social Insurance,استبعاد من التأمينات الاجتماعية
+Exempt from End of Service Gratuity,معفى من مكافأة نهاية الخدمة
+Expatriates,الوافدون
+Expense Account,حساب المصروف
+Expired,منتهٍ
+Expiring Employee Documents,مستندات الموظفين المنتهية قريباً
+Expiring Soon,تنتهي قريباً
+Expiring Within (Days),تنتهي خلال (أيام)
+Expiry Date,تاريخ الانتهاء
+Expiry Date cannot be before Issue Date,لا يمكن أن يسبق تاريخ الانتهاء تاريخ الإصدار
+Expiry Date is mandatory for {0},تاريخ الانتهاء إلزامي لـ {0}
+Fee,الرسوم
+Fees & Increments,الرسوم والعلاوات
+Fetch salary slips first,اجلب قسائم الرواتب أولاً
+Fetched from approved LWP leave applications; can be edited,مجلوب من طلبات الإجازة بدون راتب المعتمدة؛ يمكن تعديله
+File,الملف
+File Format,صيغة الملف
+File Name,اسم الملف
+File Type,نوع الملف
+Filing File,ملف الرفع
+Filing File Columns,أعمدة ملف الرفع
+Final Settlement Due,موعد التسوية النهائية
+Final Settlement Due (Days) - Employee Ends,موعد التسوية النهائية (أيام) - إنهاء من الموظف
+Final Settlement Due (Days) - Employer Ends,موعد التسوية النهائية (أيام) - إنهاء من صاحب العمل
+Final Settlement Due By,موعد استحقاق التسوية النهائية
+Fine,غرامة
+Fine (Days' Wage),الغرامة (أجر أيام)
+Fine Deduction,خصم الغرامة
+"First date insured (GPSSA, GOSI ...). Decides old vs new law rates. Empty = Date of Joining",أول تاريخ تأمين (الهيئة العامة للمعاشات، التأمينات الاجتماعية ...). يحدد نسب القانون القديم أو الجديد. فارغ = تاريخ الالتحاق
+Fix these before generating the {0} file,عالج هذه الملاحظات قبل إنشاء ملف {0}
+Fixed Income (WPS),الدخل الثابت (حماية الأجور)
+Fixed Value,قيمة ثابتة
+Fixed-term contract ends,ينتهي العقد محدد المدة
+Food,الطعام
+Food Allowance,بدل الطعام
+Format,الصيغة
+Fraction of Daily Salary Paid,نسبة الراتب اليومي المدفوعة
+Fraction of Entitlement,نسبة من الاستحقاق
+Frequency,التكرار
+From Date,من تاريخ
+From Date cannot be after To Date,لا يمكن أن يكون «من تاريخ» بعد «إلى تاريخ»
+From Year (Service),من سنة (الخدمة)
+GCC Compliance,الامتثال الخليجي
+GCC Country Rule,قاعدة دولة خليجية
+GCC Country Rule {0} has no gratuity slabs,قاعدة الدولة {0} ليس بها شرائح مكافأة
+GCC Disciplinary Action,إجراء تأديبي خليجي
+GCC Document Type,نوع مستند خليجي
+GCC Filing Column,عمود ملف رفع خليجي
+GCC Government Fee,رسوم حكومية خليجية
+GCC Gratuity Calculation,حساب المكافأة الخليجية
+GCC Gratuity Calculation Detail,تفصيل حساب المكافأة الخليجية
+GCC Gratuity Calculation {0},حساب المكافأة الخليجية {0}
+GCC Gratuity Resignation Factor,معامل الاستقالة للمكافأة الخليجية
+GCC Gratuity Slab,شريحة المكافأة الخليجية
+GCC HR Compliance,الامتثال للموارد البشرية الخليجية
+GCC HR Compliance rules for {0} were created. Review them in GCC Country Rule.,تم إنشاء قواعد الامتثال للموارد البشرية الخليجية لـ {0}. راجعها في قاعدة الدولة الخليجية.
+GCC HR Settings,إعدادات الموارد البشرية الخليجية
+GCC Increment Rule,قاعدة العلاوة الخليجية
+GCC Minimum Wage Rule,قاعدة الحد الأدنى للأجور الخليجية
+GCC Nationalisation Target,مستهدف التوطين الخليجي
+GCC Nationalisation Weight,وزن التوطين الخليجي
+GCC Nationals,مواطنو دول الخليج
+GCC Profession Quota,حصة المهنة الخليجية
+GCC Salary Component Item,بند مكوّن الراتب الخليجي
+GCC Social Insurance Rule,قاعدة التأمينات الاجتماعية الخليجية
+GCC Statutory Leave,الإجازة النظامية الخليجية
+General,عام
+Generate File,إنشاء الملف
+Generated,تم الإنشاء
+Generated File,الملف المُنشأ
+Generated On,تاريخ الإنشاء
+Generic Bank CSV,ملف CSV مصرفي عام
+Get Salary Slips,جلب قسائم الرواتب
+Government Fees,الرسوم الحكومية
+Government Fees Forecast,توقعات الرسوم الحكومية
+Gratuity,المكافأة
+Gratuity Applies To,تنطبق المكافأة على
+Gratuity Earning Component,مكوّن مستحقات المكافأة
+Gratuity Forfeited on Resignation without Notice,سقوط المكافأة عند الاستقالة دون إشعار
+Gratuity Payable,المكافأة المستحقة
+Gratuity Provision,مخصص المكافأة
+Gratuity Provision (Liability) Account,حساب مخصص المكافأة (الالتزام)
+Gratuity Provision Expense Account,حساب مصروف مخصص المكافأة
+Gratuity Slabs,شرائح المكافأة
+Gratuity payable is zero,المكافأة المستحقة صفر
+Gross,الإجمالي
+Gross + Premium on Basic,الإجمالي + علاوة على الأساسي
+Gross = full-month earnings; Basic = components with WPS Earning Category Basic,الإجمالي = مستحقات الشهر كاملة؛ الأساسي = المكونات ذات فئة مستحقات حماية الأجور «أساسي»
+Gross Entitlement,الاستحقاق الإجمالي
+Gross Pay,إجمالي الراتب
+Group By,تجميع حسب
+"HRMS Overtime Types multiply one set of components, so they cannot pay the wage plus a premium on",تضرب أنواع العمل الإضافي في نظام الموارد البشرية مجموعة واحدة من المكونات، لذا لا يمكنها دفع الأجر مع علاوة على
+Has Expiry Date,له تاريخ انتهاء
+Headcount,عدد الموظفين
+Holiday List Ends,تنتهي قائمة العطلات
+Hourly,بالساعة
+Hours,الساعات
+Housing,السكن
+How this earning is reported in WPS salary files. Empty = Other Fixed.,كيفية الإبلاغ عن هذا المستحق في ملفات رواتب حماية الأجور. فارغ = ثابت آخر.
+IBAN / Account,آيبان / الحساب
+Ignore payment-day proration when computing the contributory wage,تجاهل التناسب مع أيام الدفع عند احتساب الأجر الخاضع للاشتراك
+Import Filing Columns from Template,استيراد أعمدة الرفع من نموذج
+Inactive,غير نشط
+Include Already Expired,تضمين المنتهي بالفعل
+Include EVP Lines,تضمين أسطر EVP
+Include Holidays,تضمين العطلات
+Include In-Kind Benefits in Leave Wage,تضمين المزايا العينية في أجر الإجازة
+Increment,العلاوة
+Increment %,نسبة العلاوة %
+Increment % of Basic,نسبة العلاوة % من الأساسي
+Increment Applies To,تنطبق العلاوة على
+Increment by Appraisal Score,العلاوة حسب درجة التقييم
+Insurance Class / Plan,فئة / خطة التأمين
+Insurance No,رقم التأمين
+Insurance No.,رقم التأمين
+Investigation Completed On,تاريخ اكتمال التحقيق
+Issue Date,تاريخ الإصدار
+Issues,الملاحظات
+Issuing Country,دولة الإصدار
+Joined,التحق
+KSA Art. 107: hourly wage plus the premium on the hourly basic wage,السعودية م. 107: الأجر بالساعة مع العلاوة على الأجر الأساسي بالساعة
+Kept (already referenced): {0},تم الإبقاء (مستخدم بالفعل): {0}
+Kuwait Bank Salary Excel,ملف إكسل لرواتب البنوك (الكويت)
+Labour Law Reference,مرجع قانون العمل
+Labour Ministry Employer / Establishment ID,رقم صاحب العمل / المنشأة لدى وزارة العمل
+Last Reminder Sent On,تاريخ آخر تذكير
+Last Salary Slip,آخر قسيمة راتب
+Last Ticket Taken On,تاريخ آخر تذكرة
+Last Working Day,آخر يوم عمل
+Last Working Day cannot be before Date of Joining,لا يمكن أن يسبق آخر يوم عمل تاريخ الالتحاق
+Last day to charge the employee in writing,آخر يوم لاتهام الموظف كتابياً
+Last day to decide the penalty,آخر يوم لتقرير الجزاء
+Leave Days,أيام الإجازة
+Leave Encashment,صرف الإجازة
+Leave Policy {0} is already submitted. Cancel it or clear the link to create a new one.,سياسة الإجازات {0} معتمدة بالفعل. ألغها أو أزل الربط لإنشاء سياسة جديدة.
+Leave Policy {0} is ready for review and submission.,سياسة الإجازات {0} جاهزة للمراجعة والاعتماد.
+Leave Provision,مخصص الإجازات
+Leave Type,نوع الإجازة
+Leave Types created: {0},أنواع الإجازات المنشأة: {0}
+Leave Wage Components,مكونات أجر الإجازة
+Leave and Air Ticket Provision,مخصص الإجازات وتذاكر الطيران
+Leave empty if resignation earns full gratuity,اتركه فارغاً إذا كانت الاستقالة تستحق مكافأة كاملة
+Leave empty if used in every country,اتركه فارغاً إذا كان مستخدماً في كل الدول
+Leave empty to use the format set in the company's GCC Country Rule,اتركه فارغاً لاستخدام الصيغة المحددة في قاعدة دولة الشركة
+Legal Reference / Notes,المرجع القانوني / ملاحظات
+Legal maximum probation. Set the Confirmation Date on the Employee for the actual date,الحد الأقصى القانوني لفترة التجربة. حدد تاريخ التثبيت في الموظف للتاريخ الفعلي
+Less than {0} months' service,خدمة أقل من {0} شهر
+Limited / Fixed Term,محدد المدة
+Longest Run in Period,أطول فترة عمل متواصلة
+Make Journal Entry,إنشاء قيد يومية
+Mandatory For,إلزامي لـ
+Manual,يدوي
+Mark as Submitted,تحديد كمُقدَّم
+Marked {0} older {1} record(s) as inactive,تم تعطيل {0} سجل (سجلات) {1} أقدم
+Max Continuous Days,الحد الأقصى للأيام المتواصلة
+Max Daily Hours,الحد الأقصى للساعات اليومية
+Max Days Carried Forward,الحد الأقصى للأيام المرحّلة
+Max Deductions % of Gross,الحد الأقصى للخصومات % من الإجمالي
+Max Fines per Month (Days' Wage),الحد الأقصى للغرامات شهرياً (أجر أيام)
+Max Overtime Hours / Day,الحد الأقصى لساعات العمل الإضافي / يوم
+Max Overtime Hours / Year,الحد الأقصى لساعات العمل الإضافي / سنة
+Max Probation (Days),الحد الأقصى لفترة التجربة (أيام)
+Max Probation for Non-Monthly Paid (Days),الحد الأقصى لفترة التجربة لغير الشهريين (أيام)
+Max Total Hours / Day (incl. Overtime),الحد الأقصى لإجمالي الساعات / يوم (شاملة الإضافي)
+Max Weekly Hours,الحد الأقصى للساعات الأسبوعية
+Maximum Amount Counted,الحد الأقصى للمبلغ المحتسب
+Maximum Contributory Wage,الحد الأقصى للأجر الخاضع للاشتراك
+Minimum % of Wages Paid through WPS,الحد الأدنى % من الأجور المدفوعة عبر حماية الأجور
+Minimum Contributory Wage,الحد الأدنى للأجر الخاضع للاشتراك
+Minimum Monthly Amount,الحد الأدنى للمبلغ الشهري
+Minimum Service (Months),الحد الأدنى للخدمة (أشهر)
+Minimum Service (Years),الحد الأدنى للخدمة (سنوات)
+Minimum Wage,الحد الأدنى للأجر
+Minimum Wage to Count,الحد الأدنى للأجر للاحتساب
+Minimum wage not met,الحد الأدنى للأجر غير مستوفى
+Missing Document,المستند الناقص
+Missing mandatory documents,مستندات إلزامية ناقصة
+Month,الشهر
+Monthly,شهري
+Monthly Cost,التكلفة الشهرية
+Monthly In-Kind Benefits,المزايا العينية الشهرية
+Monthly Wage,الأجر الشهري
+Monthly Wage for Gratuity,الأجر الشهري للمكافأة
+"Monthly limit for this component in the wage base (e.g. Qatar GRSIA housing QAR 6,000). 0 = no limit","الحد الشهري لهذا المكوّن في أساس الأجر (مثل سكن الهيئة العامة للتقاعد القطرية 6,000 ريال). 0 = بلا حد"
+Movement,الحركة
+Name in Arabic,الاسم بالعربية
+National %,نسبة المواطنين
+National / Residence ID,الهوية الوطنية / الإقامة
+Nationalisation,التوطين
+Nationality,الجنسية
+Nationality Category,فئة الجنسية
+Nationality Not Set,الجنسية غير محددة
+Nationality not set,الجنسية غير محددة
+Nationalization Ratio,نسبة التوطين
+Nationals,المواطنون
+Nationals Called,المواطنون المحتسبون
+Nationals Counted,المواطنون المحتسبون
+Nationals Needed,المواطنون المطلوبون
+Nationals Required %,نسبة المواطنين المطلوبة
+Net Pay,صافي الراتب
+Net Wages,صافي الأجور
+Net pay in this file as a share of all submitted salary slips of the period,صافي الراتب في هذا الملف كنسبة من جميع قسائم الرواتب المعتمدة للفترة
+New Basic,الأساسي الجديد
+Next Ticket Due,موعد التذكرة القادمة
+Night,ليلي
+Night Work From,العمل الليلي من
+Night Work Until,العمل الليلي حتى
+No Expiry,بلا انتهاء
+No column headers found in the first row of {0},لم يتم العثور على عناوين أعمدة في الصف الأول من {0}
+No enabled GCC Country Rule for the country of Company {0},لا توجد قاعدة دولة خليجية مفعّلة لدولة الشركة {0}
+No gratuity below this continuous service,لا مكافأة لخدمة متصلة أقل من هذه المدة
+No regular earnings found: set the WPS Earning Category on the components of your active salary structures,لم يتم العثور على مستحقات منتظمة: حدد فئة مستحقات حماية الأجور على مكونات هياكل الرواتب النشطة
+No salary slip found for {0} to price overtime hours; enter the amount instead,لا توجد قسيمة راتب لـ {0} لتسعير ساعات العمل الإضافي؛ أدخل المبلغ بدلاً من ذلك
+No salary slip found for {0} to value the fine,لا توجد قسيمة راتب لـ {0} لتقدير الغرامة
+No submitted Salary Slip found for {0}; use Manual wage source,لا توجد قسيمة راتب معتمدة لـ {0}؛ استخدم مصدر الأجر اليدوي
+No submitted Salary Slips found for the selected period,لا توجد قسائم رواتب معتمدة للفترة المحددة
+No submitted appraisal,لا يوجد تقييم معتمد
+Non-Nationals,غير المواطنين
+Normal,عادي
+Not Set,غير محدد
+Not set,غير محدد
+Not supported for this country,غير مدعوم لهذه الدولة
+Note,ملاحظة
+Notes,ملاحظات
+Notice & Payment,الإشعار والدفع
+Notice During Probation (Days),الإشعار خلال التجربة (أيام)
+Notice Seniority Threshold (Years),حد الأقدمية للإشعار (سنوات)
+Notice after Seniority (Days),الإشعار بعد الأقدمية (أيام)
+Notice by Employee (Days),الإشعار من الموظف (أيام)
+Notice by Employer (Days),الإشعار من صاحب العمل (أيام)
+Notice for Non-Monthly Paid (Days),الإشعار لغير الشهريين (أيام)
+Notify Employee,إشعار الموظف
+Notify Role,إشعار الدور
+Number,الرقم
+Number of days these hours were spread over,عدد الأيام التي توزعت عليها هذه الساعات
+Oman WPS CSV,ملف CSV لحماية الأجور (عُمان)
+Omani Increment Planner,مخطط العلاوات العُمانية
+On Breach,عند المخالفة
+Only Weeks with Issues,الأسابيع ذات الملاحظات فقط
+Only a draft Leave Application can be split,يمكن تقسيم طلب إجازة مسودة فقط
+Only a submitted fine without a deduction can be deducted,يمكن خصم الغرامة المعتمدة التي لم يُنشأ لها خصم فقط
+Only for Nationality,لجنسية محددة فقط
+Open,مفتوح
+Other,أخرى
+Other Fixed,ثابت آخر
+Other Fixed Earnings,مستحقات ثابتة أخرى
+Overdue,متأخر
+Override the country's minimum / maximum contributory wage for this row,تجاوز الحد الأدنى / الأقصى للأجر الخاضع للاشتراك للدولة في هذا الصف
+Overtime,العمل الإضافي
+Overtime Compliance,الامتثال للعمل الإضافي
+Overtime Earning Component,مكوّن مستحقات العمل الإضافي
+Overtime Hours,ساعات العمل الإضافي
+Overtime Hours (GCC),ساعات العمل الإضافي (الخليج)
+Overtime Multiplier (Night),معامل العمل الإضافي (ليلاً)
+Overtime Multiplier (Normal),معامل العمل الإضافي (عادي)
+Overtime Multiplier (Public Holiday),معامل العمل الإضافي (عطلة رسمية)
+Overtime Multiplier (Rest Day),معامل العمل الإضافي (يوم راحة)
+Overtime Notes,ملاحظات العمل الإضافي
+Overtime Pay,أجر العمل الإضافي
+Overtime Priced On,يُسعَّر العمل الإضافي على
+Overtime Type,نوع العمل الإضافي
+Overtime Types need Frappe HR version 16 or later,تتطلب أنواع العمل الإضافي الإصدار 16 أو أحدث من Frappe HR
+Overtime Types ready: {0}. Use them on Attendance / Overtime Slips.,أنواع العمل الإضافي جاهزة: {0}. استخدمها في الحضور / قسائم العمل الإضافي.
+Overtime against legal limits ({0}),العمل الإضافي مقابل الحدود القانونية ({0})
+Overtime limit ({0}) for {1},حد العمل الإضافي ({0}) لـ {1}
+Part-time National Counts As,يُحتسب المواطن بدوام جزئي كـ
+Partially Paid,مدفوع جزئياً
+Pay Basis,أساس الدفع
+Pay End,نهاية الدفع
+Pay Rules,قواعد الدفع
+Pay Start,بداية الدفع
+Pay all end-of-service dues,دفع جميع مستحقات نهاية الخدمة
+Payer ID (QID / EID / CR),رقم الدافع (QID / EID / CR)
+Payment Date,تاريخ الدفع
+Payment Days,أيام الدفع
+Payroll Entry,قيد الرواتب
+Penalty,الجزاء
+Penalty Deadline,الموعد النهائي للجزاء
+Penalty Decided,تم تقرير الجزاء
+Penalty Decided On,تاريخ تقرير الجزاء
+Penalty per Missing National / Month,الغرامة لكل مواطن ناقص / شهر
+Penalty within (Days after Investigation),الجزاء خلال (أيام بعد التحقيق)
+Per Employee Who Is,لكل موظف
+Period,الفترة
+Period (MM/YYYY),الفترة (شهر/سنة)
+Period (YYYY-MM),الفترة (سنة-شهر)
+Period Start,بداية الفترة
+Posting Date,تاريخ الترحيل
+Prev. Month End,نهاية الشهر السابق
+Probation End,نهاية فترة التجربة
+Procedure,الإجراء
+Profession Quotas,حصص المهن
+Programme,البرنامج
+Programme Name,اسم البرنامج
+Provision,المخصص
+Provision (Liability) Account,حساب المخصص (الالتزام)
+Public Holiday,عطلة رسمية
+Qatar SIF,ملف SIF (قطر)
+"Qatar WPS deduction reason code. Empty = 99 (Other, with the component names as notes)",رمز سبب الخصم في حماية الأجور (قطر). فارغ = 99 (أخرى، مع أسماء المكونات كملاحظات)
+"Qiwa (KSA), MOHRE, Qatar MOL e-contract, Oman MOL ...",قوى (السعودية)، وزارة الموارد البشرية والتوطين (الإمارات)، العقد الإلكتروني لوزارة العمل القطرية، وزارة العمل العُمانية ...
+Ramadan,رمضان
+Ramadan Days over,أيام تجاوز ساعات رمضان
+Ramadan Ends,نهاية رمضان
+Ramadan Ends On,ينتهي رمضان في
+Ramadan Max Daily Hours (Muslims),الحد الأقصى لساعات رمضان اليومية (المسلمون)
+Ramadan Shift Starts At,تبدأ وردية رمضان في
+Ramadan Starts,بداية رمضان
+Ramadan Starts On,يبدأ رمضان في
+Rate,النسبة
+Rating,التقييم
+Reduced Ramadan Hours,ساعات رمضان المخفضة
+Reduced working hours apply,تنطبق ساعات العمل المخفضة
+Reduction applied for resignation / forfeiture,التخفيض المطبق للاستقالة / السقوط
+Reference,المرجع
+Reference Type,نوع المرجع
+"Relative to the Company's country. Drives nationalisation, gratuity and social insurance.",نسبةً إلى دولة الشركة. يحدد التوطين والمكافأة والتأمينات الاجتماعية.
+Remarks,ملاحظات
+Reminder Days Before Expiry,أيام التذكير قبل الانتهاء
+Removed: {0},تمت الإزالة: {0}
+Renew,تجديد
+Renewal Cost,تكلفة التجديد
+Required %,النسبة المطلوبة
+Residence / National ID,الإقامة / الهوية الوطنية
+Residence / National ID No.,رقم الإقامة / الهوية الوطنية
+Resignation,استقالة
+Resignation - Statutory Exception (Full Entitlement),استقالة - استثناء نظامي (استحقاق كامل)
+Resignation Reduction Factors,معاملات تخفيض الاستقالة
+Resignation without Required Notice,استقالة دون الإشعار المطلوب
+Rest Day,يوم راحة
+Retirement,تقاعد
+Row {0}: resignation fraction must be between 0 and 1,الصف {0}: يجب أن تكون نسبة الاستقالة بين 0 و1
+Salary Component,مكوّن الراتب
+Salary Slip,قسيمة الراتب
+Salary Slip Used,قسيمة الراتب المستخدمة
+Salary file for {0},ملف الرواتب لـ {0}
+Saudi Mudad CSV,ملف CSV لمدد (السعودية)
+Save the settings first,احفظ الإعدادات أولاً
+Scheme,النظام
+Scheme / Authority,النظام / الجهة
+Score,الدرجة
+Select a Company: each authority takes its own file,اختر شركة: لكل جهة ملفها الخاص
+Send Document Expiry Reminders,إرسال تذكيرات انتهاء المستندات
+Seniority Threshold (Years),حد الأقدمية (سنوات)
+Separation Reason,سبب انتهاء الخدمة
+Series,السلسلة
+Service,الخدمة
+Service (Months),الخدمة (أشهر)
+Service (Yrs),الخدمة (سنوات)
+Service Years Below,سنوات الخدمة أقل من
+Service Years From,سنوات الخدمة من
+"Set the Base Wage Components in GCC Country Rule {0}, or switch Wage Source to Manual",حدد مكونات الأجر الأساسي في قاعدة الدولة {0}، أو غيّر مصدر الأجر إلى يدوي
+Set the Disciplinary Fine Component in GCC HR Settings,حدد مكوّن الغرامة التأديبية في إعدادات الموارد البشرية الخليجية
+Set the Employee and the dates first,حدد الموظف والتواريخ أولاً
+Set the Gratuity Earning Component in GCC HR Settings,حدد مكوّن مستحقات المكافأة في إعدادات الموارد البشرية الخليجية
+Set the Overtime Earning Component in GCC HR Settings,حدد مكوّن مستحقات العمل الإضافي في إعدادات الموارد البشرية الخليجية
+Set the Penalty and the date it was decided before submitting,حدد الجزاء وتاريخ تقريره قبل الاعتماد
+Set the Ramadan start and end dates first,حدد تاريخي بداية ونهاية رمضان أولاً
+Shift assignments created: {0},تم إنشاء تعيينات الورديات: {0}
+Show,عرض
+Shown on the English / Arabic payslip,يظهر في قسيمة الراتب بالإنجليزية / العربية
+Skipped:,تم التخطي:
+Slab,شريحة
+Slabs,الشرائح
+Slips,القسائم
+Social Allowance,البدل الاجتماعي
+Social Insurance,التأمينات الاجتماعية
+Social Insurance (GCC),التأمينات الاجتماعية (الخليج)
+Social Insurance / Pension,التأمينات الاجتماعية / التقاعد
+Social Insurance / Pension No.,رقم التأمينات الاجتماعية / التقاعد
+Social Insurance Contribution Register,سجل اشتراكات التأمينات الاجتماعية
+Social Insurance Employer No.,رقم صاحب العمل في التأمينات الاجتماعية
+Social Insurance Registration Date,تاريخ التسجيل في التأمينات الاجتماعية
+Social Security Deduction,خصم الضمان الاجتماعي
+Split into Sick Leave Tiers,تقسيم إلى شرائح الإجازة المرضية
+Spouse and children on this policy. Include their cost in Annual Cost,الزوج/الزوجة والأبناء على هذه الوثيقة. أدرج تكلفتهم في التكلفة السنوية
+Status,الحالة
+Statutory Annual Increment,العلاوة السنوية النظامية
+Statutory Cap,السقف النظامي
+Statutory Leave,إجازة نظامية
+Statutory Leaves,الإجازات النظامية
+Statutory Notice (Days),الإشعار النظامي (أيام)
+Submission,التقديم
+Submit the calculation first,اعتمد الحساب أولاً
+Submitted,مُقدَّم
+Submitted Late,مُقدَّم متأخراً
+Submitted On,تاريخ التقديم
+Submitted On cannot be in the future,لا يمكن أن يكون تاريخ التقديم في المستقبل
+Submitted to Bank / Portal On,تاريخ التقديم للبنك / البوابة
+Suspension (Days),الإيقاف (أيام)
+Suspension without Pay,إيقاف بدون أجر
+Sync Countries with Companies,مزامنة الدول مع الشركات
+Taken from the Company's country,مأخوذ من دولة الشركة
+Target %,المستهدف %
+Target % of Nationals,المستهدف % من المواطنين
+Targets & Penalties,المستهدفات والغرامات
+Termination by Employer,إنهاء من صاحب العمل
+There is no movement to book,لا توجد حركة للتسجيل
+These holidays are estimated. Confirm the dates once they are officially announced and update them:,هذه العطلات تقديرية. أكّد التواريخ بعد الإعلان الرسمي وحدّثها:
+This file covers {0}% of the period's wages; {1} requires at least {2}% through WPS.,يغطي هذا الملف {0}% من أجور الفترة؛ و{1} تشترط {2}% على الأقل عبر حماية الأجور.
+This penalty breaks the statutory rules:,هذا الجزاء يخالف الأحكام النظامية:
+Ticket Destination,وجهة التذكرة
+Ticket Value per Entitlement,قيمة التذكرة لكل استحقاق
+Ticket to {0},تذكرة إلى {0}
+To Date,إلى تاريخ
+To Year (Service),إلى سنة (الخدمة)
+Total,الإجمالي
+Total Net Pay,إجمالي صافي الراتب
+Total Provision,إجمالي المخصص
+Total Service Days,إجمالي أيام الخدمة
+Total fare for one entitlement (employee and covered family),إجمالي قيمة التذاكر لاستحقاق واحد (الموظف وأسرته المشمولة)
+Transport,المواصلات
+Transport Allowance,بدل المواصلات
+UAE EVP line / Qatar overtime column. Empty = Other,سطر EVP (الإمارات) / عمود العمل الإضافي (قطر). فارغ = أخرى
+UAE SIF,ملف SIF (الإمارات)
+UAE: 14-digit MOHRE personal number,الإمارات: الرقم الشخصي من 14 رقماً (وزارة الموارد البشرية والتوطين)
+UAE: 9-digit routing code of the employee's bank / exchange house,الإمارات: رمز التوجيه المكوّن من 9 أرقام لبنك الموظف / شركة الصرافة
+UAE: MOHRE establishment no. (13 digits). Qatar: Employer EID. Oman: CR number. KSA: MOHRSD / Mudad establishment no.,الإمارات: رقم المنشأة لدى الوزارة (13 رقماً). قطر: رقم صاحب العمل. عُمان: رقم السجل التجاري. السعودية: رقم المنشأة في وزارة الموارد البشرية / مدد.
+Uncheck when the document is superseded by a renewal,ألغِ التفعيل عند استبدال المستند بتجديد
+Unknown provision report {0},تقرير مخصص غير معروف {0}
+Unlimited,غير محدد المدة
+Unpaid (LWP),بدون راتب
+Unpaid Leave,إجازة بدون راتب
+Unpaid Leave Days,أيام الإجازة بدون راتب
+Untick where the law limits it to Muslims (e.g. KSA) and the employee is not covered,ألغِ التفعيل حيث يقتصر القانون على المسلمين (مثل السعودية) ولا ينطبق على الموظف
+Unused Leave (Days),الإجازة غير المستخدمة (أيام)
+Upload the template as an Excel (.xlsx) or CSV file,ارفع النموذج بصيغة إكسل (.xlsx) أو CSV
+"Use all regular earnings of the last salary slip (not one-off additional salary) when Leave Wage Components is empty. Ticked for Oman (gross wage, RD 53/2023) and Kuwait (Law 6/2010 Art. 55 wage incl. periodic allowances).",استخدم جميع المستحقات المنتظمة في آخر قسيمة راتب (دون الراتب الإضافي لمرة واحدة) عندما تكون مكونات أجر الإجازة فارغة. مفعّل لعُمان (الأجر الإجمالي، م.س 53/2023) والكويت (قانون 6/2010 م. 55: الأجر شاملاً البدلات الدورية).
+Use components with WPS Earning Category Basic instead of the contributory wage components,استخدم المكونات ذات فئة مستحقات حماية الأجور «أساسي» بدلاً من مكونات الأجر الخاضع للاشتراك
+Used by Create Overtime Types (HRMS v16 Overtime Slip),يستخدمه إنشاء أنواع العمل الإضافي (قسيمة العمل الإضافي في HRMS v16)
+Used when creating Additional Salary from a GCC Gratuity Calculation,يُستخدم عند إنشاء راتب إضافي من حساب المكافأة الخليجية
+Valid,ساري
+Validation Messages,رسائل التحقق
+Validity,الصلاحية
+Value,القيمة
+Value Leave on Gross Pay,تقييم الإجازة على إجمالي الراتب
+"Value of benefits not on the payslip, e.g. housing provided by the employer. Counted in leave pay where the country rule says so",قيمة المزايا غير الظاهرة في قسيمة الراتب، مثل السكن المقدم من صاحب العمل. تُحتسب في أجر الإجازة حيث تنص قاعدة الدولة على ذلك
+Variable,متغير
+Variable Income,الدخل المتغير
+Variable Pay Type,نوع الأجر المتغير
+"Variable-pay breakdown after each EDR. Required by some banks (e.g. Emirates Islamic), optional for others: untick if your bank rejects EVP records",تفصيل الأجر المتغير بعد كل سطر EDR. مطلوب لدى بعض البنوك (مثل الإمارات الإسلامي) واختياري لدى غيرها: ألغِ التفعيل إذا رفض بنكك سجلات EVP
+View,عرض
+Violation,المخالفة
+Violation Date,تاريخ المخالفة
+Visa / Permit ID,رقم التأشيرة / التصريح
+Visa / Work Permit No.,رقم التأشيرة / تصريح العمل
+WPS,حماية الأجور
+WPS & Identity,حماية الأجور والهوية
+WPS Bank Routing Code,رمز توجيه البنك (حماية الأجور)
+WPS Bank Short Name / BIC,الاسم المختصر للبنك / BIC (حماية الأجور)
+WPS Compliance Status,حالة الامتثال لحماية الأجور
+WPS Deadline,الموعد النهائي لحماية الأجور
+WPS Deduction Reason,سبب الخصم في حماية الأجور
+WPS Earning Category,فئة المستحقات في حماية الأجور
+WPS Employer IBAN,آيبان صاحب العمل (حماية الأجور)
+WPS File,ملف حماية الأجور
+WPS File Format,صيغة ملف حماية الأجور
+WPS Payer ID (QID / EID / CR),رقم الدافع في حماية الأجور (QID / EID / CR)
+WPS Payroll File,ملف رواتب حماية الأجور
+WPS Payroll File Employee,موظف ملف رواتب حماية الأجور
+WPS Person ID / Labour Card No.,رقم الشخص / بطاقة العمل (حماية الأجور)
+WPS Person ID / Labour No.,رقم الشخص / رقم العمل (حماية الأجور)
+WPS Salary File,ملف رواتب حماية الأجور
+Wage Base,أساس الأجر
+Wage Basis,أساس الأجر
+Wage Below,الأجر أقل من
+Wage Days,أيام الأجر
+Wage From,الأجر من
+Wage Limits for this Contribution,حدود الأجر لهذا الاشتراك
+Wage Protection (last 6 months),حماية الأجور (آخر 6 أشهر)
+Wage Source,مصدر الأجر
+Wage Used for Weighting,الأجر المستخدم للترجيح
+Wages Covered %,نسبة الأجور المغطاة %
+Wages Due (Days after Period End),استحقاق الأجور (أيام بعد نهاية الفترة)
+Warn,تحذير
+Warn on salary slips whose deductions exceed this share of gross pay. 0 = no check,تحذير في قسائم الرواتب التي تتجاوز خصوماتها هذه النسبة من الإجمالي. 0 = بلا فحص
+Week Starting,بداية الأسبوع
+When Overtime Exceeds the Legal Limit,عند تجاوز العمل الإضافي للحد القانوني
+Withholding of Increment,حرمان من العلاوة
+Withholding of Promotion,حرمان من الترقية
+Worked {0} days in a row: no weekly rest day,عمل {0} يوماً متتالياً: دون يوم راحة أسبوعي
+Working Hours Compliance,الامتثال لساعات العمل
+Working Time & Overtime,وقت العمل والعمل الإضافي
+Working-time issues (last 3 months),ملاحظات وقت العمل (آخر 3 أشهر)
+Written Notice,إنذار كتابي
+Written Warning,تنبيه كتابي
+Written notice of the penalty,إخطار كتابي بالجزاء
+Year,السنة
+Year to Date (h),منذ بداية السنة (ساعة)
+"Yearly cost to the employer, e.g. the health insurance premium or permit renewal fee. Used in the Government Fees Forecast and shown on expiring documents",التكلفة السنوية على صاحب العمل، مثل قسط التأمين الصحي أو رسوم تجديد التصريح. تُستخدم في توقعات الرسوم الحكومية وتظهر على المستندات المنتهية
+Years,سنوات
+"
+Ramadan: the normal day is {0} h, so count hours worked beyond {0} h a day as overtime.","
+رمضان: اليوم العادي {0} ساعة، لذا احتسب الساعات المعمولة بعد {0} ساعة يومياً كعمل إضافي."
+currency,العملة
+"e.g. 0.3333 for one third, 1 for full",مثال: 0.3333 للثلث، 1 للكامل
+"e.g. CCHI class (KSA), DHA / DOH plan (UAE), basic or enhanced",مثال: فئة مجلس الضمان الصحي (السعودية)، خطة هيئة الصحة بدبي / دائرة الصحة (الإمارات)، أساسية أو محسّنة
+"e.g. Emirati, Saudi, Qatari",مثال: إماراتي، سعودي، قطري
+"e.g. Emiratisation, Saudization (Nitaqat)",مثال: التوطين الإماراتي، السعودة (نطاقات)
+"e.g. GOSI, GPSSA, GRSIA, PIFSS, SIO, SPF",مثال: التأمينات الاجتماعية، الهيئة العامة للمعاشات، الهيئة العامة للتقاعد، المؤسسة العامة للتأمينات الاجتماعية (الكويت)، الهيئة العامة للتأمين الاجتماعي (عُمان)، صندوق الحماية الاجتماعية
+e.g. KSA: Saudis without a documented Qiwa contract do not count (from 15 Apr 2026),مثال: السعودية: السعوديون دون عقد موثق في قوى لا يُحتسبون (من 15 أبريل 2026)
+"e.g. Oman 12, Bahrain 10. 0 = not checked",مثال: عُمان 12، البحرين 10. 0 = غير مفحوص
+e.g. home-country rates for GCC nationals under the GCC extension,مثال: نسب بلد المواطن لمواطني دول الخليج بموجب تمديد الحماية الخليجي
+expired {0} day(s) ago,انتهى منذ {0} يوم
+expires in {0} day(s),ينتهي بعد {0} يوم
+expires today,ينتهي اليوم
+none,لا شيء
+none (all existed),لا شيء (كلها موجودة)
