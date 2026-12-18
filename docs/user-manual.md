@@ -567,6 +567,6 @@ These are the defaults shipped with the app, checked in November–December 2026
 
 ### DIFC DEWS and Hijri dates
 
-- **DIFC DEWS.** Tick *DIFC DEWS Member* on the Employee (GCC Compliance tab). The UAE rule's two *DIFC DEWS* contribution rows then record the employer share on each Salary Slip: 5.83% of basic wage for the first 5 years of service and 8.33% after. Check with DIFCA who is covered. DEWS replaces gratuity for service from 1 Feb 2020, so also tick *Exempt from End of Service Gratuity* if all of the employee's service is under DEWS.
+- **DIFC DEWS.** Tick *DIFC DEWS Member* on the Employee (GCC Compliance tab). The UAE rule's two *DIFC DEWS* contribution rows then record the employer share on each Salary Slip: 5.83% of basic wage for the first 5 years of service and 8.33% after. Check with DIFCA who is covered. Gratuity for a DEWS member counts service only before 1 Feb 2020, when DEWS replaced it (DIFC freezes that amount on the January 2020 basic wage; the app uses the last wage, so compare). The country's pension wage limits do not apply to DEWS.
 - **Hijri expiry.** An *Employee Compliance Document* shows its expiry in Hijri. Type the Hijri date from an Iqama (e.g. 1448-03-15) into *Expiry Date (Hijri)* with the Gregorian date empty and it is converted. The conversion uses the tabular calendar and can differ by a day or two from Umm al-Qura, so check it against the card.
 - **Government fees in the books.** On *Government Fees Forecast*, choose a Company and press *Make Journal Entry* to book the month's fees as a draft Journal Entry.

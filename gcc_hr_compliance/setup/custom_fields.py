@@ -31,7 +31,7 @@ CUSTOM_FIELDS = {
 		 "insert_after": "gcc_exclude_from_social_insurance"},
 		{"fieldname": "gcc_dews_member", "fieldtype": "Check", "label": "DIFC DEWS Member",
 		 "insert_after": "gcc_gratuity_exempt",
-		 "description": "Works for a DIFC employer: the monthly DEWS contribution rules apply. DEWS replaces gratuity for service from 1 Feb 2020, so tick Exempt from End of Service Gratuity too if all service is under DEWS"},
+		 "description": "Works for a DIFC employer: the monthly DEWS contribution rules apply. Gratuity then counts service only before 1 Feb 2020, when DEWS replaced it"},
 		{"fieldname": "gcc_wps_section", "fieldtype": "Section Break", "label": "WPS & Identity",
 		 "insert_after": "gcc_dews_member"},
 		{"fieldname": "gcc_residence_id", "fieldtype": "Data", "label": "Residence / National ID No.",

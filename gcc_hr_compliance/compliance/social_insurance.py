@@ -114,7 +114,9 @@ def compute_contributions(
 		if not rule_applies(rule, category, on_date, insured_on, country_base, service_years, nationality, dews_member):
 			continue
 		raw = float(basic_wage or 0) if rule.get("basic_wage_only") else base
-		rule_base = clamp(raw, rule.get("min_base") or min_base, rule.get("max_base") or max_base)
+		# DEWS is not a pension: the country's pension wage limits do not apply to it
+		limits = (rule.get("min_base"), rule.get("max_base")) if rule.get("free_zone_only") else (rule.get("min_base") or min_base, rule.get("max_base") or max_base)
+		rule_base = clamp(raw, *limits)
 		ee = rule_base * float(rule.get("employee_rate") or 0) / 100
 		er = rule_base * float(rule.get("employer_rate") or 0) / 100
 		if ee or er:
