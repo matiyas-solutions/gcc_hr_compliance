@@ -53,6 +53,7 @@ def validate_salary_slip(doc, method=None):
 
 	from gcc_hr_compliance.compliance.social_insurance import wage_by_category
 	from gcc_hr_compliance.compliance.utils import get_country_rule_for_company, get_employee_category
+	from gcc_hr_compliance.gcc_hr_compliance.doctype.gcc_compliance_exception.gcc_compliance_exception import approved_exception
 
 	if doc.docstatus != 0:
 		return
@@ -64,16 +65,20 @@ def validate_salary_slip(doc, method=None):
 	basic = wage_by_category(doc, "Basic")
 	warnings = []
 	blocks = []
+	exception = approved_exception(doc.employee, "Minimum Wage", doc.end_date)
 	for b in minimum_wage_breaches(
 		gross, basic, [r.as_dict() for r in rule.minimum_wage_rules], get_employee_category(doc.employee, doc.company), doc.end_date
 	):
+		if exception:  # an approved exception turns a block into a warning that names it
+			b = {"message": f"{b['message']} ({_('Exception')} {exception})", "block": False}
 		(blocks if b["block"] else warnings).append(b["message"])
 
 	statutory = {r.salary_component for r in rule.social_insurance_rules if r.salary_component}
 	other_deductions = sum(flt(d.amount) for d in doc.deductions if d.salary_component not in statutory)
 	msg = deduction_breach(flt(doc.gross_pay), other_deductions + flt(doc.get("total_loan_repayment")), rule.max_deduction_percent)
 	if msg:
-		warnings.append(msg)
+		exception = approved_exception(doc.employee, "Deduction Limit", doc.end_date)
+		warnings.append(f"{msg} ({_('Exception')} {exception})" if exception else msg)
 
 	if blocks:
 		frappe.throw("<br>".join(blocks), title=_("Minimum wage not met"))

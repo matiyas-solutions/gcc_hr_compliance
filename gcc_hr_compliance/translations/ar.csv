@@ -21,6 +21,7 @@ Active,نشط
 Added: {0},تمت الإضافة: {0}
 Additional Salary,راتب إضافي
 Adds the employee share as a deduction and records the employer share on each Salary Slip,يضيف حصة الموظف كخصم ويسجل حصة صاحب العمل في كل قسيمة راتب
+Advice,التوصية
 Air Ticket Due,تذكرة الطيران المستحقة
 Air Ticket Every (Months),تذكرة طيران كل (شهر)
 Air Ticket Provision,مخصص تذاكر الطيران
@@ -64,6 +65,7 @@ Basic,الأساسي
 Benefits & Ramadan,المزايا ورمضان
 Block,منع
 Book the movement as a draft Journal Entry,تسجيل الحركة كقيد يومية مسودة
+Break-even Cost per National,تكلفة التعادل لكل مواطن
 Breakdown,التفصيل
 Busiest Day (h),أطول يوم (ساعة)
 CSV,CSV
@@ -87,9 +89,11 @@ Companies below this headcount are reported as 'Not Applicable',الشركات �
 Company,الشركة
 Company Headcount of That Group From,عدد موظفي الشركة في تلك المجموعة من
 Company Headcount of That Group Up To,عدد موظفي الشركة في تلك المجموعة حتى
+Compare with the penalty,قارن مع الغرامة
 Compared with the employee's Social Insurance Registration Date (or Date of Joining),يُقارن بتاريخ تسجيل الموظف في التأمينات الاجتماعية (أو تاريخ الالتحاق)
 Compliance Calendar,تقويم الامتثال
 Compliance Check,فحص الامتثال
+Compliance Status,حالة الامتثال
 Compliance Warnings,تحذيرات الامتثال
 Compliance warning for {0},تحذير امتثال لـ {0}
 Conditions,الشروط
@@ -113,6 +117,7 @@ Contributory Wage Below,الأجر الخاضع للاشتراك أقل من
 Contributory Wage Components,مكونات الأجر الخاضع للاشتراك
 Contributory Wage From,الأجر الخاضع للاشتراك من
 Cost Center,مركز التكلفة
+Cost of Hiring / Month,تكلفة التعيين / شهر
 Count GCC Nationals towards Target,احتساب مواطني دول الخليج ضمن المستهدف
 Count Only Nationals with Registered Contracts,احتساب المواطنين أصحاب العقود المسجلة فقط
 Count Service Only Until,احتساب الخدمة حتى تاريخ
@@ -158,6 +163,7 @@ Days to Expiry,الأيام حتى الانتهاء
 Deadline,الموعد النهائي
 Deadline for paying / filing the month's WPS. 0 = not tracked,الموعد النهائي لدفع / رفع نظام حماية الأجور للشهر. 0 = غير متابع
 Death,الوفاة
+Deduction Limit,حد الخصومات
 Deduction Reason Code,رمز سبب الخصم
 Deduction component the employee share is posted to. Leave empty to only track it.,مكوّن الخصم الذي تُسجَّل عليه حصة الموظف. اتركه فارغاً للمتابعة فقط.
 Deduction component used by Create Fine Deduction on a GCC Disciplinary Action,مكوّن الخصم الذي يستخدمه إنشاء خصم غرامة في الإجراء التأديبي
@@ -184,6 +190,7 @@ Document Expiry,انتهاء المستند
 Document Number,رقم المستند
 Document Type,نوع المستند
 Documents,المستندات
+Documents Expired or Expiring,مستندات منتهية أو تنتهي قريباً
 Documents expired or expiring within 60 days,مستندات منتهية أو تنتهي خلال 60 يوماً
 Download Filing File,تنزيل ملف الرفع
 Download Inspection Pack,تنزيل حزمة التفتيش
@@ -233,6 +240,7 @@ Estimated holidays,عطلات تقديرية
 Event,الحدث
 Exactly as in the authority's template,مطابق تماماً لنموذج الجهة
 Excel,إكسل
+Exception,استثناء
 Exclude Unpaid Leave from Service,استبعاد الإجازة بدون راتب من الخدمة
 Exclude from Social Insurance,استبعاد من التأمينات الاجتماعية
 Exempt from End of Service Gratuity,معفى من مكافأة نهاية الخدمة
@@ -279,6 +287,7 @@ From Date,من تاريخ
 From Date cannot be after To Date,لا يمكن أن يكون «من تاريخ» بعد «إلى تاريخ»
 From Year (Service),من سنة (الخدمة)
 GCC Compliance,الامتثال الخليجي
+GCC Compliance Exception,استثناء امتثال خليجي
 GCC Country Rule,قاعدة دولة خليجية
 GCC Country Rule {0} has no gratuity slabs,قاعدة الدولة {0} ليس بها شرائح مكافأة
 GCC Disciplinary Action,إجراء تأديبي خليجي
@@ -330,6 +339,7 @@ Group By,تجميع حسب
 "HRMS Overtime Types multiply one set of components, so they cannot pay the wage plus a premium on",تضرب أنواع العمل الإضافي في نظام الموارد البشرية مجموعة واحدة من المكونات، لذا لا يمكنها دفع الأجر مع علاوة على
 Has Expiry Date,له تاريخ انتهاء
 Headcount,عدد الموظفين
+Hire,عيّن
 Holiday List Ends,تنتهي قائمة العطلات
 Hourly,بالساعة
 Hours,الساعات
@@ -410,6 +420,7 @@ Minimum Monthly Amount,الحد الأدنى للمبلغ الشهري
 Minimum Service (Months),الحد الأدنى للخدمة (أشهر)
 Minimum Service (Years),الحد الأدنى للخدمة (سنوات)
 Minimum Wage,الحد الأدنى للأجر
+Minimum Wage Breaches This Month,مخالفات الحد الأدنى للأجور هذا الشهر
 Minimum Wage to Count,الحد الأدنى للأجر للاحتساب
 Minimum wage not met,الحد الأدنى للأجر غير مستوفى
 Missing Document,المستند الناقص
@@ -417,6 +428,7 @@ Missing mandatory documents,مستندات إلزامية ناقصة
 Month,الشهر
 Monthly,شهري
 Monthly Cost,التكلفة الشهرية
+Monthly Cost of One National,التكلفة الشهرية لمواطن واحد
 Monthly In-Kind Benefits,المزايا العينية الشهرية
 Monthly Wage,الأجر الشهري
 Monthly Wage for Gratuity,الأجر الشهري للمكافأة
@@ -430,12 +442,14 @@ Nationality,الجنسية
 Nationality Category,فئة الجنسية
 Nationality Not Set,الجنسية غير محددة
 Nationality not set,الجنسية غير محددة
+Nationalization Cost Planner,مخطط تكلفة التوطين
 Nationalization Ratio,نسبة التوطين
 Nationals,المواطنون
 Nationals Called,المواطنون المحتسبون
 Nationals Counted,المواطنون المحتسبون
 Nationals Needed,المواطنون المطلوبون
 Nationals Required %,نسبة المواطنين المطلوبة
+Nationals Still Needed,المواطنون المطلوبون بعد
 Net Pay,صافي الراتب
 Net Wages,صافي الأجور
 Net pay in this file as a share of all submitted salary slips of the period,صافي الراتب في هذا الملف كنسبة من جميع قسائم الرواتب المعتمدة للفترة
@@ -484,12 +498,14 @@ Other,أخرى
 Other Fixed,ثابت آخر
 Other Fixed Earnings,مستحقات ثابتة أخرى
 Overdue,متأخر
+Overdue WPS Files,ملفات حماية الأجور المتأخرة
 Override the country's minimum / maximum contributory wage for this row,تجاوز الحد الأدنى / الأقصى للأجر الخاضع للاشتراك للدولة في هذا الصف
 Overtime,العمل الإضافي
 Overtime Compliance,الامتثال للعمل الإضافي
 Overtime Earning Component,مكوّن مستحقات العمل الإضافي
 Overtime Hours,ساعات العمل الإضافي
 Overtime Hours (GCC),ساعات العمل الإضافي (الخليج)
+Overtime Limit,حد العمل الإضافي
 Overtime Multiplier (Night),معامل العمل الإضافي (ليلاً)
 Overtime Multiplier (Normal),معامل العمل الإضافي (عادي)
 Overtime Multiplier (Public Holiday),معامل العمل الإضافي (عطلة رسمية)
@@ -547,6 +563,7 @@ Ramadan Starts,بداية رمضان
 Ramadan Starts On,يبدأ رمضان في
 Rate,النسبة
 Rating,التقييم
+Reason,السبب
 Reduced Ramadan Hours,ساعات رمضان المخفضة
 Reduced working hours apply,تنطبق ساعات العمل المخفضة
 Reduction applied for resignation / forfeiture,التخفيض المطبق للاستقالة / السقوط
@@ -572,8 +589,10 @@ Salary Component,مكوّن الراتب
 Salary Slip,قسيمة الراتب
 Salary Slip Used,قسيمة الراتب المستخدمة
 Salary file for {0},ملف الرواتب لـ {0}
+Salary plus employer social insurance and allowances,الراتب مع اشتراك صاحب العمل في التأمينات والبدلات
 Saudi Mudad CSV,ملف CSV لمدد (السعودية)
 Save the settings first,احفظ الإعدادات أولاً
+Saving if Hired,الوفر عند التعيين
 Scheme,النظام
 Scheme / Authority,النظام / الجهة
 Score,الدرجة
@@ -626,6 +645,7 @@ Submitted Late,مُقدَّم متأخراً
 Submitted On,تاريخ التقديم
 Submitted On cannot be in the future,لا يمكن أن يكون تاريخ التقديم في المستقبل
 Submitted to Bank / Portal On,تاريخ التقديم للبنك / البوابة
+"Submitting needs an HR Manager. While approved, a block for this check becomes a warning recorded against this exception",يتطلب الاعتماد مدير موارد بشرية. أثناء سريان الموافقة يتحول المنع في هذا الفحص إلى تحذير مسجل على هذا الاستثناء
 Suspension (Days),الإيقاف (أيام)
 Suspension without Pay,إيقاف بدون أجر
 Sync Countries with Companies,مزامنة الدول مع الشركات

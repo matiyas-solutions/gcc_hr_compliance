@@ -104,15 +104,20 @@ def year_overtime_hours(employee: str, on_date, exclude: tuple[str, str] | None 
 	return total
 
 
-def report_breaches(rule, breaches: list[str], employee_name: str):
+def report_breaches(rule, breaches: list[str], employee_name: str, employee=None, on_date=None):
 	import frappe
 	from frappe import _
+
+	from gcc_hr_compliance.gcc_hr_compliance.doctype.gcc_compliance_exception.gcc_compliance_exception import approved_exception
 
 	if not breaches:
 		return
 	action = frappe.db.get_single_value("GCC HR Settings", "overtime_breach_action") or "Warn"
 	title = _("Overtime limit ({0}) for {1}").format(rule.name, employee_name)
-	if action == "Block":
+	exception = employee and approved_exception(employee, "Overtime Limit", on_date)
+	if exception:
+		breaches = [*breaches, f"{_('Exception')} {exception}"]
+	elif action == "Block":
 		frappe.throw("<br>".join(breaches), title=title)
 	frappe.msgprint("<br>".join(breaches), title=title, indicator="orange")
 
@@ -192,7 +197,7 @@ def apply_overtime_hours(doc, method=None):
 		rule.as_dict(),
 		normal_day,
 	)
-	report_breaches(rule, breaches, doc.employee_name or doc.employee)
+	report_breaches(rule, breaches, doc.employee_name or doc.employee, doc.employee, on)
 
 
 def validate_overtime_slip(doc, method=None):
@@ -212,4 +217,4 @@ def validate_overtime_slip(doc, method=None):
 		rule.as_dict(),
 		standard,
 	)
-	report_breaches(rule, breaches, doc.employee_name or doc.employee)
+	report_breaches(rule, breaches, doc.employee_name or doc.employee, doc.employee, doc.end_date)
