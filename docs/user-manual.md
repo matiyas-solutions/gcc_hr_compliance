@@ -178,6 +178,13 @@ The workspace has shortcuts with counts, and a sidebar grouped by task:
 
 ![Workspace and sidebar](screenshots/02-workspace.png)
 
+**Dashboard.** The top of the workspace shows four number cards: documents expired or expiring, overdue WPS
+files, salary slips below minimum wage this month, and nationals still needed. Click a card to open the list
+behind it.
+
+**Arabic.** The app's field labels, buttons, messages and report names are translated. Set a user's *Language* to
+Arabic (*العربية*) and clear the cache to see them.
+
 ---
 
 ## 3. Employees
@@ -266,6 +273,10 @@ Fees Forecast**, so insurance and permit costs are budgeted with the government 
 also enter the **Insurance Class / Plan** (for example a CCHI class in KSA or a DHA / DOH plan in the UAE) and the
 number of **Dependants Covered**; include their cost in the Annual Cost.
 
+**Hijri expiry:** each document also shows its expiry in Hijri. For a Saudi Iqama, type the Hijri date
+(for example 1448-03-15) into *Expiry Date (Hijri)* with the Gregorian date empty and it is converted. The
+conversion uses the tabular calendar and can differ by a day or two from Umm al-Qura, so check it against the card.
+
 **Mandatory documents:** each document type can be mandatory for Nationals, Expatriates or everyone.
 Use the **Expiring Employee Documents** report with *Show = Missing Mandatory Documents* to find gaps.
 
@@ -298,6 +309,17 @@ The employer share is not a deduction. It is recorded on the slip for reporting 
 
 Breaches show as a message and in **Compliance Warnings** on the slip. A minimum-wage rule set to *Block*
 stops the slip from being saved.
+
+**Compliance exceptions.** When a minimum-wage block, deduction limit or overtime limit has to be accepted, an HR
+User drafts a **GCC Compliance Exception** (employee, check, dates, reason) and an HR Manager submits it. While it
+is approved, a *Block* for that check becomes a warning that names the exception, and the warning stays on the
+Salary Slip (*Compliance Warnings*) as evidence. The document history shows who submitted it and when.
+
+**DIFC DEWS.** Tick *DIFC DEWS Member* on the Employee (GCC Compliance tab). The UAE rule's two *DIFC DEWS*
+contribution rows then record the employer share on each Salary Slip: 5.83% of basic wage for the first 5 years of
+service and 8.33% after. The country's pension wage limits do not apply. Check with DIFCA who is covered.
+Gratuity for a DEWS member counts service only before 1 Feb 2020, when DEWS replaced it (DIFC freezes that amount
+on the January 2020 basic wage; the app uses the last wage, so compare).
 
 ### Sick leave across pay tiers
 
@@ -477,9 +499,10 @@ All reports are under **GCC HR Compliance › Reports**.
 | **WPS Compliance Status** | Each company and month: WPS file, due date, submission date, days late, share of wages covered, status |
 | **Gratuity Provision** | Gratuity owed to every active employee at a date, and the change since the previous month end. **Make Journal Entry** books the change as a draft Journal Entry (expense / provision accounts chosen per company; defaults from GCC HR Settings). |
 | **Nationalization Ratio** | Nationals counted against the target by company, branch, department or designation (profession quotas), with nationals still needed and an estimated penalty |
+| **Nationalization Cost Planner** | Enter the monthly cost of one national. For each company below target it compares hiring the nationals still needed with the estimated monthly penalty and shows the break-even cost per hire. Government fees are not part of the comparison. |
 | **Social Insurance Contribution Register** | Contributory wage and employee / employer contributions per salary slip. Choose a company and click **Download Filing File** for a CSV to upload or key in on the authority's portal. To match the authority's template, download it from the portal, open the GCC Country Rule and click **Import Filing Columns from Template** (Excel or CSV): the app reads the header row, sets the file type and guesses each column's value in English or Arabic. Check the guesses and pick a value for any column it lists as unmatched. You can also edit the columns by hand under **Social Insurance / Pension › Filing File**: choose **CSV** or **Excel** and list the **Filing File Columns** in the template's order: the header text, and which value goes in it (insurance number, ID, wage, shares, period as YYYY-MM or MM/YYYY, or a fixed value). If the table is empty, a standard layout is used. GOSI and SPF calculate contributions themselves from the wages registered on their portals and issue a monthly invoice: use the file to check that invoice and to spot wages that need updating. |
 | **Expiring Employee Documents** | Documents expiring within a number of days, or mandatory documents that are missing |
-| **Government Fees Forecast** | Monthly and yearly cost of government fees (KSA expatriate levy, Bahrain LMRA fees) by company |
+| **Government Fees Forecast** | Monthly and yearly cost of government fees (KSA expatriate levy, Bahrain LMRA fees) by company. Choose a company and click **Make Journal Entry** to book one month of fees as a draft Journal Entry. |
 | **Overtime Compliance** | Overtime hours per employee and month against the daily, total-daily and annual limits |
 | **Omani Increment Planner** | Statutory annual increments for Omanis (2–5% of basic by appraisal score). Create the new salary structure assignments from this list. |
 
@@ -564,16 +587,5 @@ These are the defaults shipped with the app, checked in November–December 2026
 ---
 
 © 2026 Matiyas Solutions LLP · GCC HR Compliance v0.6
-
-### DIFC DEWS and Hijri dates
-
-- **DIFC DEWS.** Tick *DIFC DEWS Member* on the Employee (GCC Compliance tab). The UAE rule's two *DIFC DEWS* contribution rows then record the employer share on each Salary Slip: 5.83% of basic wage for the first 5 years of service and 8.33% after. Check with DIFCA who is covered. Gratuity for a DEWS member counts service only before 1 Feb 2020, when DEWS replaced it (DIFC freezes that amount on the January 2020 basic wage; the app uses the last wage, so compare). The country's pension wage limits do not apply to DEWS.
-- **Hijri expiry.** An *Employee Compliance Document* shows its expiry in Hijri. Type the Hijri date from an Iqama (e.g. 1448-03-15) into *Expiry Date (Hijri)* with the Gregorian date empty and it is converted. The conversion uses the tabular calendar and can differ by a day or two from Umm al-Qura, so check it against the card.
-- **Government fees in the books.** On *Government Fees Forecast*, choose a Company and press *Make Journal Entry* to book the month's fees as a draft Journal Entry.
-
-### Dashboard, cost planner and compliance exceptions
-
-- **Dashboard.** The workspace opens with four number cards: expired or expiring documents, overdue WPS files, salary slips below minimum wage this month, and nationals still needed.
-- **Nationalization Cost Planner** (report). Enter the monthly cost of one national; for each company below target it compares hiring the nationals still needed with the estimated monthly penalty and shows the break-even cost per hire. Government fees are not part of the comparison.
-- **GCC Compliance Exception.** When a minimum-wage block, deduction limit or overtime limit has to be accepted, an HR User drafts an exception (employee, check, dates, reason) and an HR Manager submits it. While it is approved, a *Block* for that check becomes a warning that names the exception, and the warning stays on the Salary Slip (*Compliance Warnings*) as evidence. Document history records who submitted it and when.
-
+| Arabic labels do not show | Set the user's *Language* to Arabic, then run `bench clear-cache` and reload. |
+| A minimum-wage or overtime block must be accepted | Create a *GCC Compliance Exception* and have an HR Manager submit it (see chapter 5). |

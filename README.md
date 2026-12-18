@@ -60,6 +60,11 @@ More screenshots are in [`docs/screenshots`](docs/screenshots).
 | **Final settlement** | *Create Full and Final Statement* on a GCC Gratuity Calculation: Frappe HR's outstanding items plus the gratuity, unused leave and air ticket; the due date is tracked in the Compliance Calendar. |
 | **Service certificate** | English / Arabic service (or employment) certificate print format on Employee. |
 | **Discipline** | *GCC Disciplinary Action* with each country's time limits and monthly fine cap; late penalties can't be submitted; fines are deducted through Additional Salary. |
+| **Compliance dashboard** | Number cards on the workspace: documents expired or expiring, overdue WPS files, minimum-wage breaches this month, nationals still needed. |
+| **Nationalisation cost planner** | *Nationalization Cost Planner* report: hiring the nationals still needed against the estimated penalty, with the break-even cost per hire. |
+| **Compliance exceptions** | *GCC Compliance Exception*: an HR Manager approves, with a reason and dates, accepting a minimum-wage, deduction-limit or overtime-limit block. The warning on the Salary Slip names the exception. |
+| **Hijri expiry dates** | Document expiry shown in Hijri; a Hijri date typed from an Iqama is converted (tabular calendar, check against the card). |
+| **Arabic interface** | `translations/ar.csv`: labels, buttons, messages and report names in Arabic. Machine-translated; have an Arabic-speaking HR reviewer check the legal terms. |
 | **Working hours** | *Working Hours Compliance* report from attendance: weekly overtime, daily maximum, Ramadan hours and the weekly rest day. |
 | **Holidays** | Reminders for estimated Islamic holiday dates and holiday lists running out (the dates come from ERPNext's *Add Local Holidays*). |
 | **Document costs** | Annual cost on compliance documents (health insurance premiums, permits) in the renewal list and the Government Fees Forecast; insurance class and dependants on health insurance. |
