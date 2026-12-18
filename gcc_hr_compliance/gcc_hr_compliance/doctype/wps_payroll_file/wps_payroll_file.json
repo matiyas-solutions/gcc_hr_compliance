@@ -76,7 +76,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "File Format",
-   "options": "\nUAE SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nBahrain LMRA Excel\nKuwait Bank Salary Excel\nGeneric Bank CSV"
+   "options": "\nUAE SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nBahrain LMRA Excel\nKuwait Bank Salary Excel\nCustom Bank Layout\nGeneric Bank CSV"
   },
   {
    "fieldname": "payroll_entry",

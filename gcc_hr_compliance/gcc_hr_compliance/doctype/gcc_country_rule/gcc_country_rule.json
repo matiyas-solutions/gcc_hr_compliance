@@ -95,6 +95,9 @@
   "sb_si_filing",
   "si_filing_file_type",
   "si_filing_columns",
+  "sb_bank_layout",
+  "bank_layout_file_type",
+  "bank_layout_columns",
   "leave_tab",
   "annual_leave_days",
   "annual_leave_days_senior",
@@ -593,6 +596,27 @@
    "options": "GCC Filing Column"
   },
   {
+   "collapsible": 1,
+   "depends_on": "eval:doc.wps_format=='Custom Bank Layout'",
+   "fieldname": "sb_bank_layout",
+   "fieldtype": "Section Break",
+   "label": "Bank Salary File Layout"
+  },
+  {
+   "default": "CSV",
+   "fieldname": "bank_layout_file_type",
+   "fieldtype": "Select",
+   "label": "File Type",
+   "options": "CSV\nExcel"
+  },
+  {
+   "description": "Column layout of the WPS file when File Format is Custom Bank Layout: copy the headers from the salary template your bank gives you. One row per employee; no header block.",
+   "fieldname": "bank_layout_columns",
+   "fieldtype": "Table",
+   "label": "Bank File Columns",
+   "options": "GCC Filing Column"
+  },
+  {
    "fieldname": "leave_tab",
    "fieldtype": "Tab Break",
    "label": "Statutory Leave"
@@ -662,7 +686,7 @@
    "fieldname": "wps_format",
    "fieldtype": "Select",
    "label": "WPS File Format",
-   "options": "UAE SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nBahrain LMRA Excel\nKuwait Bank Salary Excel\nGeneric Bank CSV"
+   "options": "UAE SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nBahrain LMRA Excel\nKuwait Bank Salary Excel\nCustom Bank Layout\nGeneric Bank CSV"
   },
   {
    "description": "Deadline for paying / filing the month's WPS. 0 = not tracked",

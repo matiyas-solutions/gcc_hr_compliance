@@ -563,6 +563,18 @@ class TestLifecycle(unittest.TestCase):
 
 
 
+class TestCustomBankLayout(unittest.TestCase):
+	def test_layout_follows_columns_and_decimals(self):
+		cols = columns_from_headers(["Staff IBAN", "Civil ID", "Amount (KWD)", "Note"], salary=True)
+		self.assertEqual([c["source"] for c in cols], ["IBAN / Account", "National / Residence ID", "Net Pay", "Fixed Value"])
+		header = {"to_date": "2026-11-30", "currency": "KWD", "layout_columns": cols}
+		rows = [{"employee": "E1", "employee_name": "A", "iban": "KW81 CBKU 0000", "residence_id": "290", "net_pay": 512.3456}]
+		name, content = wps.generate("Custom Bank Layout", header, rows)
+		self.assertTrue(name.endswith("202611.csv"))
+		self.assertEqual(content.splitlines(), ["Staff IBAN,Civil ID,Amount (KWD),Note", "KW81CBKU0000,290,512.346,"])
+		self.assertEqual(wps.validate("Custom Bank Layout", {}, rows), ["Add the Bank File Columns on the GCC Country Rule first."])
+
+
 class TestHijri(unittest.TestCase):
 	def test_known_dates_and_round_trip(self):
 		self.assertEqual(hijri_to_gregorian(1445, 1, 1), date(2023, 7, 19))
