@@ -57,14 +57,7 @@ More screenshots are in [`docs/screenshots`](docs/screenshots).
 | **Compliance calendar** | One list of upcoming document expiries, contract and probation ends, WPS deadlines, air tickets due and Ramadan dates. |
 | **Statutory leave** | Leave entitlements for each country, including tiered sick leave as partially paid leave types. One click creates the Leave Types and a draft Leave Policy for each country. |
 
-### Installation
-
-```bash
-cd ~/frappe-bench
-bench get-app https://github.com/matiyas-solutions/gcc_hr_compliance.git
-bench --site <site> install-app gcc_hr_compliance
-bench --site <site> migrate
-```
+### After installing
 
 On install the app:
 - adds custom fields to Employee (**GCC Compliance** tab), Company, Salary Component and Salary Slip
@@ -72,27 +65,6 @@ On install the app:
 - creates GCC Document Types and GCC HR Settings
 
 On Frappe v16 the app appears on the Apps screen and, in *Desktop Icons* mode, on the icon grid. Building assets on v16 needs Node 24.
-
-### Upgrading from `gulf_hr_compliance`
-
-Versions before 0.7 were called `gulf_hr_compliance`, with "Gulf …" DocTypes and `gulf_*` fields. To move an existing site (back it up first):
-
-```bash
-cd ~/frappe-bench
-bench --site <site> backup --with-files
-# replace the app folder and package
-mv apps/gulf_hr_compliance apps/gcc_hr_compliance        # or clone the new repository there
-./env/bin/pip uninstall -y gulf_hr_compliance && ./env/bin/pip install -e apps/gcc_hr_compliance
-sed -i '' 's/^gulf_hr_compliance$/gcc_hr_compliance/' sites/apps.txt   # Linux: sed -i
-rm -f sites/assets/gulf_hr_compliance
-# move the site: installed app and module, then DocTypes, fields and data
-bench --site <site> mariadb < apps/gcc_hr_compliance/gcc_hr_compliance/setup/migrate_from_gulf.sql
-redis-cli -p <redis_cache port> flushall
-bench --site <site> execute gcc_hr_compliance.setup.migrate_from_gulf.run
-bench --site <site> migrate && bench build --app gcc_hr_compliance
-```
-
-All data is kept: DocTypes are renamed with their tables and links, and `gulf_*` custom-field columns are renamed to `gcc_*`.
 
 ### Setup checklist
 

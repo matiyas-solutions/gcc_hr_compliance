@@ -169,6 +169,8 @@ def create_demo_data():
 		make_benefits(country, cfg, company, employees)
 		if country == "Oman":
 			make_appraisals(company, cfg, employees)
+		# Checkpoint after each country: this is a long `bench execute` script, not a web request;
+		# keep prior countries' data if a later one fails. # nosemgrep: frappe-manual-commit
 		frappe.db.commit()
 	log("Demo data ready.")
 
@@ -773,6 +775,8 @@ def rebuild_demo_payroll():
 			frappe.get_doc("Payroll Entry", name).cancel()
 		for name in frappe.get_all("Payroll Entry", {"company": company, "docstatus": 2}, pluck="name"):
 			frappe.delete_doc("Payroll Entry", name, force=True)
+		# Checkpoint after each company: this is a long `bench execute` script, not a web request;
+		# keep prior companies' cleanup if a later one fails. # nosemgrep: frappe-manual-commit
 		frappe.db.commit()
 		log(f"cleared payroll for {company}")
 	create_demo_data()
@@ -810,6 +814,8 @@ def setup_demo_site(company="Matiyas Solutions LLC", abbr="MSL", country="Oman",
 				"setup_demo": 0,
 			}
 		)
+		# Persist the setup wizard's work before the separate, long create_demo_data() run below;
+		# this is a `bench execute` script, not a web request. # nosemgrep: frappe-manual-commit
 		frappe.db.commit()
 		log(f"setup wizard complete: {company} ({country}); HR admin login {admin_email} / {admin_password}")
 	create_demo_data()

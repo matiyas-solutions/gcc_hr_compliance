@@ -67,6 +67,8 @@ def process_document_expiry():
 		):
 			send_reminder(doc, settings)
 			doc.db_set("last_reminder_on", today(), update_modified=False)
+	# Persist status/reminder updates even if a later iteration's sendmail fails;
+	# this is a daily scheduled job, not a web request. # nosemgrep: frappe-manual-commit
 	frappe.db.commit()
 
 
