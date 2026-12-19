@@ -90,4 +90,6 @@ def send_wps_deadline_alerts():
 			message="<p>Salary files not yet submitted to the bank / portal:</p><ul>" + "".join(lines) + "</ul>"
 			"<p>Mark <i>Submitted to Bank / Portal On</i> on the WPS Payroll File once filed.</p>",
 		)
+	# Persist status updates even if sendmail fails; this is a daily scheduled job, not a web request.
+	# nosemgrep: frappe-manual-commit
 	frappe.db.commit()

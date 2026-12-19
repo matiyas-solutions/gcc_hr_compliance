@@ -15,6 +15,9 @@ def after_install():
 	for country in get_countries_in_use():
 		setup_country(country)
 	set_default_settings()
+	# Persist the one-time bootstrap (custom fields, country rules, settings) immediately, so a
+	# later failure in the install flow (e.g. asset build) can't roll it back.
+	# nosemgrep: frappe-manual-commit
 	frappe.db.commit()
 
 
