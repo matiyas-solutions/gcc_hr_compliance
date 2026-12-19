@@ -1,0 +1,42 @@
+// Copyright (c) 2026, Gulf HR Compliance contributors
+// For license information, please see license.txt
+
+frappe.ui.form.on("Gulf Country Rule", {
+	refresh(frm) {
+		frm.set_intro(
+			__(
+				"Defaults are based on published law but rates and rules change often. Have them confirmed by your legal or payroll advisor."
+			),
+			"yellow"
+		);
+		if (frm.is_new()) return;
+
+		frm.add_custom_button(__("Create Leave Types & Policy"), () => {
+			frm.call("create_leave_types_and_policy").then(({ message }) => {
+				const types = message.leave_types.length
+					? message.leave_types.join(", ")
+					: __("none (all existed)");
+				frappe.msgprint(
+					__("Leave Types created: {0}", [types]) +
+						(message.leave_policy
+							? "<br>" +
+							  __("Leave Policy {0} is ready for review and submission.", [
+									`<a href="/app/leave-policy/${message.leave_policy}">${message.leave_policy}</a>`,
+							  ])
+							: "")
+				);
+				frm.reload_doc();
+			});
+		});
+		frm.add_custom_button(
+			__("Gratuity Provision"),
+			() => frappe.set_route("query-report", "Gratuity Provision"),
+			__("View")
+		);
+		frm.add_custom_button(
+			__("Nationalization Ratio"),
+			() => frappe.set_route("query-report", "Nationalization Ratio"),
+			__("View")
+		);
+	},
+});
