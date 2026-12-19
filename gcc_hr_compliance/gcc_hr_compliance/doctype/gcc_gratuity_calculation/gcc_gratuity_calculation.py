@@ -113,3 +113,28 @@ class GCCGratuityCalculation(Document):
 		).insert()
 		self.db_set("additional_salary", doc.name)
 		return doc.name
+
+	@frappe.whitelist()
+	def create_full_and_final(self):
+		"""Full and Final Statement with HRMS's outstanding items plus the gratuity, unused leave and
+		air ticket from this app. Sets the Employee's relieving date from this calculation if empty."""
+		frappe.only_for(("HR Manager", "System Manager"))
+		if self.docstatus != 1:
+			frappe.throw(_("Submit the calculation first"))
+		existing = frappe.db.get_value("Full and Final Statement", {"employee": self.employee, "docstatus": ("<", 2)})
+		if existing:
+			return existing
+		if not frappe.db.get_value("Employee", self.employee, "relieving_date"):
+			frappe.db.set_value("Employee", self.employee, "relieving_date", self.relieving_date)
+		ff = frappe.get_doc(
+			{
+				"doctype": "Full and Final Statement",
+				"employee": self.employee,
+				"company": self.company,
+				"transaction_date": frappe.utils.today(),
+			}
+		)
+		ff.relieving_date = self.relieving_date
+		ff.get_outstanding_statements()
+		ff.insert()
+		return ff.name

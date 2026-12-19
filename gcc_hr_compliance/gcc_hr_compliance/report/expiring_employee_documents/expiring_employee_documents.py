@@ -26,7 +26,7 @@ def expiring_documents(filters):
 		"Employee Compliance Document",
 		filters=conditions,
 		fields=["name", "employee", "employee_name", "company", "department", "document_type",
-				"document_number", "expiry_date"],
+				"document_number", "expiry_date", "annual_cost"],
 		order_by="expiry_date asc",
 	)
 	for d in docs:
@@ -94,6 +94,7 @@ def expiring_columns():
 		{"label": _("Expiry Date"), "fieldname": "expiry_date", "fieldtype": "Date", "width": 110},
 		{"label": _("Days to Expiry"), "fieldname": "days_to_expiry", "fieldtype": "Int", "width": 110},
 		{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 110},
+		{"label": _("Renewal Cost"), "fieldname": "annual_cost", "fieldtype": "Float", "precision": 2, "width": 110},
 	]
 
 

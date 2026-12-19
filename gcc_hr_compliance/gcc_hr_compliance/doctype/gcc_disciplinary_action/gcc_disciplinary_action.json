@@ -1,0 +1,262 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "track_changes": 1,
+ "field_order": [
+  "naming_series",
+  "employee",
+  "employee_name",
+  "company",
+  "cb1",
+  "status",
+  "violation",
+  "sb_dates",
+  "violation_date",
+  "discovered_on",
+  "charged_on",
+  "investigation_completed_on",
+  "cb2",
+  "charge_deadline",
+  "penalty_deadline",
+  "employee_defence",
+  "sb_penalty",
+  "penalty",
+  "fine_days",
+  "suspension_days",
+  "penalty_date",
+  "cb3",
+  "notified_on",
+  "additional_salary",
+  "compliance_notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "HR-DISC-.YYYY.-",
+   "default": "HR-DISC-.YYYY.-",
+   "hidden": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nPenalty Decided\nCancelled",
+   "default": "Open",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "violation",
+   "fieldtype": "Small Text",
+   "label": "Violation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_dates",
+   "fieldtype": "Section Break",
+   "label": "Procedure"
+  },
+  {
+   "fieldname": "violation_date",
+   "fieldtype": "Date",
+   "label": "Violation Date"
+  },
+  {
+   "fieldname": "discovered_on",
+   "fieldtype": "Date",
+   "label": "Discovered On",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "charged_on",
+   "fieldtype": "Date",
+   "label": "Charged in Writing On",
+   "description": "Date the employee was told of the charge in writing"
+  },
+  {
+   "fieldname": "investigation_completed_on",
+   "fieldtype": "Date",
+   "label": "Investigation Completed On"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "charge_deadline",
+   "fieldtype": "Date",
+   "label": "Charge Deadline",
+   "read_only": 1
+  },
+  {
+   "fieldname": "penalty_deadline",
+   "fieldtype": "Date",
+   "label": "Penalty Deadline",
+   "read_only": 1
+  },
+  {
+   "fieldname": "employee_defence",
+   "fieldtype": "Small Text",
+   "label": "Employee's Defence"
+  },
+  {
+   "fieldname": "sb_penalty",
+   "fieldtype": "Section Break",
+   "label": "Penalty"
+  },
+  {
+   "fieldname": "penalty",
+   "fieldtype": "Select",
+   "label": "Penalty",
+   "options": "\nWritten Notice\nWritten Warning\nFine\nSuspension without Pay\nWithholding of Increment\nWithholding of Promotion\nDismissal",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fine_days",
+   "fieldtype": "Float",
+   "label": "Fine (Days' Wage)",
+   "depends_on": "eval:doc.penalty=='Fine'"
+  },
+  {
+   "fieldname": "suspension_days",
+   "fieldtype": "Int",
+   "label": "Suspension (Days)",
+   "depends_on": "eval:doc.penalty=='Suspension without Pay'"
+  },
+  {
+   "fieldname": "penalty_date",
+   "fieldtype": "Date",
+   "label": "Penalty Decided On"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notified_on",
+   "fieldtype": "Date",
+   "label": "Employee Notified On",
+   "description": "Written notice of the penalty"
+  },
+  {
+   "fieldname": "additional_salary",
+   "fieldtype": "Link",
+   "label": "Fine Deduction",
+   "options": "Additional Salary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "compliance_notes",
+   "fieldtype": "Small Text",
+   "label": "Compliance Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "GCC Disciplinary Action",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GCC HR Compliance",
+ "name": "GCC Disciplinary Action",
+ "owner": "Administrator",
+ "title_field": "employee_name",
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -8,10 +8,15 @@ import unittest
 from datetime import date, datetime
 
 from gcc_hr_compliance.compliance import wps
+from gcc_hr_compliance.compliance.discipline import check_action
+from gcc_hr_compliance.compliance.holidays import is_estimated
+from gcc_hr_compliance.compliance.leave import allocate_tiers
+from gcc_hr_compliance.compliance.working_hours import daily_cap, longest_run, weekly_summary
 from gcc_hr_compliance.compliance.benefits import _shift_end, air_ticket_accrual, leave_provision, unearned_allocation
-from gcc_hr_compliance.compliance.documents import document_status, reminder_due
+from gcc_hr_compliance.compliance.documents import document_status, gregorian_to_hijri, hijri_to_gregorian, reminder_due
 from gcc_hr_compliance.compliance.gratuity import calculate_gratuity
 from gcc_hr_compliance.compliance.si_filing import DEFAULT_COLUMNS, build_rows, columns_from_headers, guess_source, write_file
+from gcc_hr_compliance.setup.country_rules import DEWS_RULES
 from gcc_hr_compliance.compliance.social_insurance import clamp, compute_contributions, contributory_wage
 from gcc_hr_compliance.compliance.utils import arabic_amount_in_words, category_matches, classify_nationality, parse_day_list
 from gcc_hr_compliance.setup.country_rules import COUNTRY_RULES
@@ -518,6 +523,90 @@ class TestSIFiling(unittest.TestCase):
 			"حصة صاحب العمل": "Employer Share", "نوع السجل": "Fixed Value"})
 		self.assertEqual(len(columns_from_headers(["A", None, " ", "Name"])), 2)  # blank headers skipped
 
+
+class TestLifecycle(unittest.TestCase):
+	def test_sick_tiers(self):
+		ksa = [("Full", 30), ("75%", 60), ("Unpaid", None)]
+		self.assertEqual(allocate_tiers(10, ksa), [("Full", 10)])
+		self.assertEqual(allocate_tiers(45, [("Full", 20), ("75%", 60), ("Unpaid", None)]), [("Full", 20), ("75%", 25)])
+		self.assertEqual(allocate_tiers(100, [("Full", 0), ("75%", 60), ("Unpaid", None)]), [("75%", 60), ("Unpaid", 40)])
+		# no unpaid tier: the last tier takes the rest rather than cutting the leave short
+		self.assertEqual(allocate_tiers(20, [("Full", 5), ("Half", 10)]), [("Full", 5), ("Half", 15)])
+
+	def test_discipline(self):
+		ksa = {"discipline_charge_days": 30, "discipline_penalty_days": 30, "discipline_max_fine_days": 5}
+		d, problems = check_action(ksa, date(2026, 11, 1), date(2026, 11, 5), date(2026, 11, 10), date(2026, 11, 12), "Fine", 2, 0)
+		self.assertEqual((d["charge_deadline"], d["penalty_deadline"], problems), (date(2026, 12, 1), date(2026, 12, 10), []))
+		_d, late = check_action(ksa, date(2026, 11, 1), date(2026, 12, 5), date(2026, 12, 6), date(2027, 1, 20), "Written Warning")
+		self.assertEqual(len(late), 2)  # charged after 30 days, penalty after 30 days
+		_d, cap = check_action(ksa, date(2026, 11, 1), date(2026, 11, 2), date(2026, 11, 3), date(2026, 11, 4), "Fine", 3, 3)
+		self.assertIn("limit is 5", cap[0])
+		_d, no_inv = check_action(ksa, date(2026, 11, 1), None, None, date(2026, 11, 4), "Written Warning")
+		self.assertEqual(len(no_inv), 1)
+		self.assertEqual(check_action(ksa, date(2026, 11, 1), None, None, date(2026, 11, 4), "Written Notice")[1], [])
+		self.assertEqual(check_action({}, date(2026, 1, 1), date(2027, 1, 1), date(2027, 1, 2), date(2027, 6, 1), "Fine", 9)[1], [])
+
+	def test_working_hours(self):
+		uae = {"max_weekly_hours": 48, "max_daily_hours": 8, "max_overtime_hours_per_day": 2, "ramadan_daily_hours": 6}
+		self.assertEqual(daily_cap(uae), 10)
+		self.assertEqual(daily_cap({"max_total_daily_hours": 12, "max_daily_hours": 8}), 12)
+		week = [(date(2026, 11, 16) + __import__("datetime").timedelta(days=n), 11 if n % 2 == 0 else 9) for n in range(7)]
+		row = weekly_summary(week, uae)[0]
+		self.assertEqual((row["days_worked"], row["hours"], row["overtime_hours"], row["days_over_cap"]), (7, 71, 23, 4))
+		self.assertEqual(longest_run([d for d, _h in week] + [date(2026, 11, 24)]), (7, date(2026, 11, 22)))
+		ramadan = weekly_summary([(date(2027, 2, 15), 8)], uae, (date(2027, 2, 8), date(2027, 3, 9)))[0]
+		self.assertEqual(ramadan["ramadan_days_over"], 1)
+
+	def test_estimated_holidays(self):
+		self.assertTrue(is_estimated("Eid al-Fitr (estimated)"))
+		self.assertTrue(is_estimated("عيد الفطر (تقديري)"))
+		self.assertFalse(is_estimated("National Day"))
+
+
+
+class TestCustomBankLayout(unittest.TestCase):
+	def test_layout_follows_columns_and_decimals(self):
+		cols = columns_from_headers(["Staff IBAN", "Civil ID", "Amount (KWD)", "Note"], salary=True)
+		self.assertEqual([c["source"] for c in cols], ["IBAN / Account", "National / Residence ID", "Net Pay", "Fixed Value"])
+		header = {"to_date": "2026-11-30", "currency": "KWD", "layout_columns": cols}
+		rows = [{"employee": "E1", "employee_name": "A", "iban": "KW81 CBKU 0000", "residence_id": "290", "net_pay": 512.3456}]
+		name, content = wps.generate("Custom Bank Layout", header, rows)
+		self.assertTrue(name.endswith("202611.csv"))
+		self.assertEqual(content.splitlines(), ["Staff IBAN,Civil ID,Amount (KWD),Note", "KW81CBKU0000,290,512.346,"])
+		self.assertEqual(wps.validate("Custom Bank Layout", {}, rows), ["Add the Bank File Columns on the GCC Country Rule first."])
+
+
+class TestDEWS(unittest.TestCase):
+	def employer(self, years, member=True, category="Expatriates"):
+		got = compute_contributions(20000, DEWS_RULES, category, service_years=years, basic_wage=10000, dews_member=member)
+		return [round(c["employer_amount"], 2) for c in got]
+
+	def test_tiers_and_membership(self):
+		self.assertEqual(self.employer(2), [583.0])
+		self.assertEqual(self.employer(5), [833.0])
+		self.assertEqual(self.employer(2, member=False), [])
+		self.assertEqual(self.employer(2, category="Nationals"), [])
+
+
+class TestHijri(unittest.TestCase):
+	def test_known_dates_and_round_trip(self):
+		self.assertEqual(hijri_to_gregorian(1445, 1, 1), date(2023, 7, 19))
+		self.assertEqual(gregorian_to_hijri(date(2026, 2, 18)), (1447, 9, 1))
+		for n in range(0, 30000, 37):
+			day = date.fromordinal(730000 + n)
+			self.assertEqual(hijri_to_gregorian(*gregorian_to_hijri(day)), day)
+		with self.assertRaises(ValueError):
+			hijri_to_gregorian(1447, 13, 1)
+
+
+class TestArabicTranslations(unittest.TestCase):
+	def test_placeholders_match(self):
+		import csv, os, re
+		path = os.path.join(os.path.dirname(__file__), "..", "translations", "ar.csv")
+		with open(path, encoding="utf-8") as f:
+			for source, target in csv.reader(f):
+				self.assertTrue(target.strip(), source)
+				self.assertEqual(set(re.findall(r"\{\d\}", source)), set(re.findall(r"\{\d\}", target)), source)
 
 if __name__ == "__main__":
 	unittest.main()

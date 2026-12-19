@@ -6,7 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate
 
-from gcc_hr_compliance.compliance.documents import update_status
+from gcc_hr_compliance.compliance.documents import gregorian_to_hijri, hijri_to_gregorian, update_status
 
 
 class EmployeeComplianceDocument(Document):
@@ -16,10 +16,24 @@ class EmployeeComplianceDocument(Document):
 		if self.is_active and frappe.db.get_value("GCC Document Type", self.document_type, "has_expiry"):
 			if not self.expiry_date:
 				frappe.throw(_("Expiry Date is mandatory for {0}").format(self.document_type))
+		self.sync_hijri()
 		if self.has_value_changed("expiry_date"):
 			self.last_reminder_on = None
 		update_status(self)
 		self.deactivate_superseded()
+
+	def sync_hijri(self):
+		"""Gregorian date wins, except when only the Hijri date was edited (or no Gregorian date yet)."""
+		hijri = (self.expiry_date_hijri or "").strip()
+		before = self.get_doc_before_save()
+		hijri_only = before and before.expiry_date_hijri != hijri and str(before.expiry_date or "") == str(self.expiry_date or "")
+		if hijri and (not self.expiry_date or hijri_only):
+			try:
+				self.expiry_date = hijri_to_gregorian(*map(int, hijri.split("-")))
+			except ValueError:
+				frappe.throw(_("Expiry Date (Hijri) must look like 1448-03-15"))
+		if self.expiry_date:
+			self.expiry_date_hijri = "%04d-%02d-%02d" % gregorian_to_hijri(getdate(self.expiry_date))
 
 	def deactivate_superseded(self):
 		"""A renewed document replaces older active ones of the same type."""

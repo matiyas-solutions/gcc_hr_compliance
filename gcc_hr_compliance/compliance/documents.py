@@ -17,6 +17,27 @@ def document_status(expiry_date, today, is_active: bool, window_days: int) -> tu
 	return "Valid", days
 
 
+# shortcut: tabular Islamic calendar, can differ by a day or two from Umm al-Qura (the official
+# KSA calendar), so a Hijri date typed from an Iqama is converted but should be checked
+def _hijri_jd(y: int, m: int, d: int) -> int:
+	return d + -(-59 * (m - 1) // 2) + (y - 1) * 354 + (3 + 11 * y) // 30 + 1948439
+
+
+def hijri_to_gregorian(y: int, m: int, d: int):
+	from datetime import date
+
+	if not (1 <= m <= 12 and 1 <= d <= 30 and y > 0):
+		raise ValueError("invalid Hijri date")
+	return date.fromordinal(_hijri_jd(y, m, d) - 1721425)
+
+
+def gregorian_to_hijri(day) -> tuple[int, int, int]:
+	jd = day.toordinal() + 1721425
+	y = (30 * (jd - 1948440) + 10646) // 10631
+	m = min(12, -(-2 * (jd - 29 - _hijri_jd(y, 1, 1)) // 59) + 1)
+	return y, m, jd - _hijri_jd(y, m, 1) + 1
+
+
 def reminder_due(days_to_expiry: int | None, reminder_days: list[int]) -> bool:
 	return days_to_expiry is not None and days_to_expiry in reminder_days
 

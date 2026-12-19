@@ -14,6 +14,13 @@ frappe.ui.form.on("GCC Gratuity Calculation", {
 				});
 			});
 		}
+		if (frm.doc.docstatus === 1) {
+			frm.add_custom_button(__("Create Full and Final Statement"), () =>
+				frm.call("create_full_and_final").then(({ message }) =>
+					frappe.set_route("Form", "Full and Final Statement", message)
+				)
+			);
+		}
 		if (frm.doc.calculation_note) {
 			frm.dashboard.set_headline(frm.doc.calculation_note);
 		}

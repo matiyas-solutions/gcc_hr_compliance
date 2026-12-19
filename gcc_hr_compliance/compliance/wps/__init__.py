@@ -73,6 +73,7 @@ REQUIRED = {
 	"Saudi Mudad CSV": {"header": ["employer_id"], "row": ["residence_id", "iban"]},
 	"Bahrain LMRA Excel": {"header": [], "row": ["residence_id", "iban"]},
 	"Kuwait Bank Salary Excel": {"header": ["employer_id"], "row": ["residence_id", "iban"]},
+	"Custom Bank Layout": {"header": [], "row": ["iban"]},
 	"Generic Bank CSV": {"header": [], "row": ["iban"]},
 }
 
@@ -89,6 +90,8 @@ def validate(fmt: str, header: dict, rows: list[dict]) -> list[str]:
 			errors.append(f"{r.get('employee')} ({r.get('employee_name')}): missing {', '.join(missing)}")
 		if float(r.get("net_pay") or 0) < 0:
 			errors.append(f"{r.get('employee')}: negative net pay")
+	if fmt == "Custom Bank Layout" and not header.get("layout_columns"):
+		errors.append("Add the Bank File Columns on the GCC Country Rule first.")
 	if fmt == "Qatar SIF":
 		for r in rows:
 			if float(r.get("basic_salary") or 0) <= 0:
@@ -428,6 +431,37 @@ def kuwait_bank_salary(header: dict, rows: list[dict], now: datetime) -> tuple[s
 	return name, buf.getvalue()
 
 
+def custom_bank_layout(header: dict, rows: list[dict], now: datetime) -> tuple[str, str | bytes]:
+	"""One row per employee in the column layout set on the GCC Country Rule, for banks whose
+	salary template is not built in. shortcut: no header or total block (some banks want one),
+	add a fixed first row to the template or build a dedicated format when a bank needs it."""
+	from gcc_hr_compliance.compliance.si_filing import build_rows, write_file
+
+	period_end = _d(header["to_date"])
+	currency = header.get("currency") or ""
+	places = 3 if currency in ("KWD", "BHD", "OMR") else 2
+	records = [
+		{
+			"Employer No": header.get("employer_id") or "",
+			"Period (YYYY-MM)": period_end.strftime("%Y-%m"),
+			"Period (MM/YYYY)": period_end.strftime("%m/%Y"),
+			"Employee ID": r.get("employee") or "",
+			"Employee Name": r.get("employee_name") or "",
+			"National / Residence ID": str(r.get("residence_id") or r.get("person_id") or ""),
+			"IBAN / Account": (r.get("iban") or "").replace(" ", ""),
+			"Bank Name / BIC": r.get("bank_short_name") or "",
+			"Net Pay": round(float(r.get("net_pay") or 0), places),
+			"Currency": currency,
+		}
+		for r in rows
+	]
+	file_type = header.get("layout_file_type") or "CSV"
+	head, body = build_rows(records, header["layout_columns"])
+	name = f"SALARY_{header.get('employer_id') or 'EMPLOYER'}_{period_end.strftime('%Y%m')}.{'xlsx' if file_type == 'Excel' else 'csv'}"
+	content = write_file(head, body, file_type, places)
+	return name, content if file_type == "Excel" else content.decode("utf-8")
+
+
 def generic_csv(header: dict, rows: list[dict], now: datetime) -> tuple[str, str]:
 	period_end = _d(header["to_date"])
 	out = [
@@ -472,6 +506,7 @@ GENERATORS = {
 	"Saudi Mudad CSV": saudi_mudad,
 	"Bahrain LMRA Excel": bahrain_lmra,
 	"Kuwait Bank Salary Excel": kuwait_bank_salary,
+	"Custom Bank Layout": custom_bank_layout,
 	"Generic Bank CSV": generic_csv,
 }
 

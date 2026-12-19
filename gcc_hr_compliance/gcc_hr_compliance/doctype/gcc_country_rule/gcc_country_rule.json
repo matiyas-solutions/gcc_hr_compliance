@@ -60,6 +60,12 @@
   "final_settlement_days_employee",
   "forfeit_gratuity_without_notice",
   "contract_notes",
+  "sb_discipline",
+  "discipline_charge_days",
+  "discipline_penalty_days",
+  "cb_d1",
+  "discipline_max_fine_days",
+  "discipline_notes",
   "gratuity_tab",
   "gratuity_applies_to",
   "min_service_years",
@@ -89,6 +95,9 @@
   "sb_si_filing",
   "si_filing_file_type",
   "si_filing_columns",
+  "sb_bank_layout",
+  "bank_layout_file_type",
+  "bank_layout_columns",
   "leave_tab",
   "annual_leave_days",
   "annual_leave_days_senior",
@@ -385,6 +394,39 @@
    "label": "Notes"
   },
   {
+   "fieldname": "sb_discipline",
+   "fieldtype": "Section Break",
+   "label": "Discipline",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "discipline_charge_days",
+   "fieldtype": "Int",
+   "label": "Charge within (Days of Discovery)",
+   "description": "0 = not checked"
+  },
+  {
+   "fieldname": "discipline_penalty_days",
+   "fieldtype": "Int",
+   "label": "Penalty within (Days after Investigation)",
+   "description": "0 = not checked"
+  },
+  {
+   "fieldname": "cb_d1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "discipline_max_fine_days",
+   "fieldtype": "Float",
+   "label": "Max Fines per Month (Days' Wage)",
+   "description": "0 = not checked"
+  },
+  {
+   "fieldname": "discipline_notes",
+   "fieldtype": "Small Text",
+   "label": "Discipline Notes"
+  },
+  {
    "fieldname": "gratuity_tab",
    "fieldtype": "Tab Break",
    "label": "End of Service Gratuity"
@@ -554,6 +596,27 @@
    "options": "GCC Filing Column"
   },
   {
+   "collapsible": 1,
+   "depends_on": "eval:doc.wps_format=='Custom Bank Layout'",
+   "fieldname": "sb_bank_layout",
+   "fieldtype": "Section Break",
+   "label": "Bank Salary File Layout"
+  },
+  {
+   "default": "CSV",
+   "fieldname": "bank_layout_file_type",
+   "fieldtype": "Select",
+   "label": "File Type",
+   "options": "CSV\nExcel"
+  },
+  {
+   "description": "Column layout of the WPS file when File Format is Custom Bank Layout: copy the headers from the salary template your bank gives you. One row per employee; no header block.",
+   "fieldname": "bank_layout_columns",
+   "fieldtype": "Table",
+   "label": "Bank File Columns",
+   "options": "GCC Filing Column"
+  },
+  {
    "fieldname": "leave_tab",
    "fieldtype": "Tab Break",
    "label": "Statutory Leave"
@@ -623,7 +686,7 @@
    "fieldname": "wps_format",
    "fieldtype": "Select",
    "label": "WPS File Format",
-   "options": "UAE SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nBahrain LMRA Excel\nKuwait Bank Salary Excel\nGeneric Bank CSV"
+   "options": "UAE SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nBahrain LMRA Excel\nKuwait Bank Salary Excel\nCustom Bank Layout\nGeneric Bank CSV"
   },
   {
    "description": "Deadline for paying / filing the month's WPS. 0 = not tracked",
@@ -713,7 +776,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-17 21:00:00.000000",
+ "modified": "2026-12-18 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "GCC HR Compliance",
  "name": "GCC Country Rule",

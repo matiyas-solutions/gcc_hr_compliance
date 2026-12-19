@@ -30,6 +30,17 @@ def si(name, applies_to, ee, er, notes="", **conditions):
 	}
 
 
+# DIFC DEWS: employer-only monthly contribution on basic wage, only for employees ticked DIFC DEWS Member
+DEWS_RULES = [
+	si("DIFC DEWS (first 5 years)", "Expatriates", 0, 5.83,
+	   "DIFC Employment Law: 5.83% of basic wage for the first 5 years of service. Confirm who is covered with DIFCA",
+	   service_years_to=5, basic_wage_only=1, free_zone_only=1),
+	si("DIFC DEWS (after 5 years)", "Expatriates", 0, 8.33,
+	   "DIFC Employment Law: 8.33% of basic wage from the 5th year of service",
+	   service_years_from=5, basic_wage_only=1, free_zone_only=1),
+]
+
+
 def minwage(applies_to, amount, basis="Gross", action="Warn", from_date=None, notes=""):
 	return {"applies_to": applies_to, "min_amount": amount, "wage_basis": basis, "action": action,
 			"from_date": from_date, "notes": notes}
@@ -130,6 +141,7 @@ COUNTRY_RULES = [
 			si("GPSSA Pension (Decree-Law 57/2023, AED 20,000+)", "Nationals", 11, 15,
 			   "Insured from 31 Oct 2023, contribution salary AED 20,000+: employer pays the government's 2.5% too",
 			   insured_from="2023-10-31", wage_from=20000),
+			*DEWS_RULES,
 		],
 		"annual_leave_days": 30,
 		"annual_leave_days_senior": 30,
@@ -615,3 +627,42 @@ DOCUMENT_TYPES = [
 	("Oman Resident Card", "Oman", "Non-Nationals", 1, None),
 	("Oman National ID", "Oman", "Nationals", 1, None),
 ]
+
+
+# Disciplinary time limits and fine cap (0 = not checked). Sources differ for some countries;
+# the stricter figure is used and the notes say so.
+DISCIPLINE = {
+	"United Arab Emirates": {
+		"discipline_charge_days": 30, "discipline_penalty_days": 0, "discipline_max_fine_days": 5,
+		"discipline_notes": "Cabinet Resolution 1/2022: no charge more than 30 days after the violation is discovered. "
+		"Decree-Law 33/2021 Art. 39: penalties from written notice to dismissal; fine commonly cited as up to 5 days' wage. "
+		"Art. 40: suspension during investigation up to 30 days at half pay.",
+	},
+	"Saudi Arabia": {
+		"discipline_charge_days": 30, "discipline_penalty_days": 30, "discipline_max_fine_days": 5,
+		"discipline_notes": "Art. 71: no charge after 30 days from discovery; no penalty more than 30 days after the "
+		"investigation ends; written charge and hearing first. Art. 70: fines up to 5 days' wage a month. "
+		"Art. 72: written notice of the penalty.",
+	},
+	"Qatar": {
+		"discipline_charge_days": 15, "discipline_penalty_days": 0, "discipline_max_fine_days": 5,
+		"discipline_notes": "Law 14/2004 disciplinary chapter: no charge more than 15 days after the employer learns of it "
+		"(commentary; check the text). Fines up to 5 days' wage a month.",
+	},
+	"Kuwait": {
+		"discipline_charge_days": 0, "discipline_penalty_days": 0, "discipline_max_fine_days": 0,
+		"discipline_notes": "Set from your approved penalties regulation; no statutory defaults loaded.",
+	},
+	"Bahrain": {
+		"discipline_charge_days": 0, "discipline_penalty_days": 0, "discipline_max_fine_days": 0,
+		"discipline_notes": "Set from your penalties regulation; no statutory defaults loaded.",
+	},
+	"Oman": {
+		"discipline_charge_days": 15, "discipline_penalty_days": 30, "discipline_max_fine_days": 5,
+		"discipline_notes": "RD 53/2023: sources give 15 or 30 days from discovery to charge and 30 or 60 days from proof "
+		"to penalty; the stricter figures are loaded. Fines up to 5 days' wage a month. Employers with 25+ workers need "
+		"a Ministry-approved penalties regulation.",
+	},
+}
+for _rule in COUNTRY_RULES:
+	_rule.update(DISCIPLINE[_rule["country"]])

@@ -82,6 +82,10 @@ class WPSPayrollFile(Document):
 		header = {f: self.get(f) for f in HEADER_FIELDS}
 		header["include_evp"] = self.uae_include_evp
 		header["company_name"] = self.company
+		rule = get_country_rule_for_company(self.company)
+		if rule:
+			header["layout_columns"] = [c.as_dict() for c in rule.bank_layout_columns]
+			header["layout_file_type"] = rule.bank_layout_file_type
 		rows = [r.as_dict() for r in self.employees]
 
 		errors = wps.validate(self.wps_format, header, rows)

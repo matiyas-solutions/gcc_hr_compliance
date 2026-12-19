@@ -36,6 +36,7 @@ OTHER_COMPONENTS = [
 	("PIFSS Employee", "PIFSS", "Deduction", None),
 	("SIO Employee", "SIO", "Deduction", None),
 	("SPF Employee", "SPF", "Deduction", None),
+	("Disciplinary Fine", "DFINE", "Deduction", None),
 ]
 
 
@@ -167,6 +168,7 @@ def create_demo_data():
 		make_wps_files(company)
 		make_overtime_hours(country, company, employees)
 		make_benefits(country, cfg, company, employees)
+		make_lifecycle(country, cfg, company, employees)
 		if country == "Oman":
 			make_appraisals(company, cfg, employees)
 		frappe.db.commit()
@@ -199,6 +201,7 @@ ARABIC_COMPONENT_NAMES = {
 	"Performance Bonus": "مكافأة الأداء",
 	"Salary Advance Deduction": "خصم سلفة الراتب",
 	"End of Service Gratuity": "مكافأة نهاية الخدمة",
+	"Disciplinary Fine": "غرامة تأديبية",
 	**{f"{scheme} Employee": "اشتراك التأمينات الاجتماعية - حصة الموظف"
 	   for scheme in ("GPSSA", "GOSI", "GRSIA", "PIFSS", "SIO", "SPF")},
 }
@@ -749,6 +752,77 @@ def make_benefits(country, cfg, company, employees):
 				}
 			)
 	log("  leave allocations and air tickets")
+
+
+INSURANCE_CLASS = {"Saudi Arabia": "CCHI Class B", "United Arab Emirates": "Enhanced Benefits Plan", "Qatar": "Basic"}
+COUNTRY_CODES = {"United Arab Emirates": "AE", "Saudi Arabia": "SA", "Qatar": "QA", "Kuwait": "KW", "Bahrain": "BH", "Oman": "OM"}
+
+
+def make_lifecycle(country, cfg, company, employees):
+	"""Sick leave allocations, 2027 holiday list, insurance premiums, disciplinary cases and (UAE) attendance."""
+	frappe.db.set_single_value("GCC HR Settings", "discipline_fine_component", "Disciplinary Fine")
+	rule = frappe.get_doc("GCC Country Rule", country)
+	paid_sick = [r for r in rule.statutory_leaves if r.leave_type_name.startswith("Sick Leave") and not r.is_lwp]
+	for emp in employees:
+		for tier in paid_sick:
+			if frappe.db.exists("Leave Type", tier.leave_type_name) and not frappe.db.exists(
+				"Leave Allocation", {"employee": emp.name, "leave_type": tier.leave_type_name, "docstatus": 1}
+			):
+				frappe.get_doc(
+					{"doctype": "Leave Allocation", "employee": emp.name, "leave_type": tier.leave_type_name,
+					 "from_date": "2026-01-01", "to_date": "2026-12-31", "new_leaves_allocated": tier.annual_allocation}
+				).insert().submit()
+
+	name = f"{company} 2027"
+	if not frappe.db.exists("Holiday List", name):
+		hl = frappe.get_doc({"doctype": "Holiday List", "holiday_list_name": name, "from_date": "2027-01-01",
+							 "to_date": "2027-12-31", "country": COUNTRY_CODES[country]})
+		hl.get_local_holidays()
+		for day in cfg["weekend"]:
+			hl.weekly_off = day
+			hl.get_weekly_off_dates()
+		hl.insert()
+
+	premium = round(cfg["salary"][0] * 1.5, -1 if cfg["salary"][0] > 5000 else 0)
+	frappe.db.sql(
+		"""update `tabEmployee Compliance Document` set annual_cost = %s, insurance_class = %s,
+			dependants_covered = (case when right(employee, 1) in ('1', '4', '7') then 2 else 0 end)
+		where company = %s and document_type = 'Health Insurance Card' and ifnull(annual_cost, 0) = 0""",
+		(premium, INSURANCE_CLASS.get(country, "Standard"), company),
+	)
+
+	if not frappe.db.exists("GCC Disciplinary Action", {"company": company}):
+		frappe.get_doc(
+			{"doctype": "GCC Disciplinary Action", "employee": employees[1].name, "violation": "Repeated late arrival",
+			 "violation_date": add_days(today(), -6), "discovered_on": add_days(today(), -5)}
+		).insert()
+		if country == "United Arab Emirates":
+			frappe.get_doc(
+				{"doctype": "GCC Disciplinary Action", "employee": employees[2].name, "violation": "Unauthorised absence",
+				 "violation_date": "2026-11-01", "discovered_on": "2026-11-02", "charged_on": "2026-11-04",
+				 "investigation_completed_on": "2026-11-08", "employee_defence": "Family emergency, no notice given",
+				 "penalty": "Fine", "fine_days": 2, "penalty_date": "2026-11-10", "notified_on": "2026-11-10"}
+			).insert().submit()
+
+	if country == "United Arab Emirates":
+		make_attendance(employees)
+	log("  sick leave, 2027 holidays, insurance costs, discipline")
+
+
+def make_attendance(employees):
+	"""Two weeks of attendance (16-29 Nov 2026): 8 h days, one employee with long days and no rest day."""
+	if frappe.db.exists("Attendance", {"employee": employees[0].name, "attendance_date": "2026-11-16"}):
+		return
+	for i, emp in enumerate(employees[:4]):
+		for n in range(14):
+			day = add_days(getdate("2026-11-16"), n)
+			long_hours = i == 3
+			if not long_hours and day.weekday() in (5, 6):
+				continue
+			frappe.get_doc(
+				{"doctype": "Attendance", "employee": emp.name, "attendance_date": day, "status": "Present",
+				 "working_hours": 11 if long_hours and n % 2 == 0 else 9 if long_hours else 8}
+			).insert().submit()
 
 
 def rebuild_demo_payroll():
