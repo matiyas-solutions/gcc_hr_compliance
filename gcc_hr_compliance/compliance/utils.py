@@ -144,3 +144,23 @@ def check_app_permission() -> bool:
 	if frappe.session.user == "Administrator":
 		return True
 	return bool({"HR Manager", "HR User", "System Manager"} & set(frappe.get_roles()))
+
+
+ARABIC_CURRENCY = {
+	"AED": ("درهم إماراتي", 2), "SAR": ("ريال سعودي", 2), "QAR": ("ريال قطري", 2),
+	"KWD": ("دينار كويتي", 3), "BHD": ("دينار بحريني", 3), "OMR": ("ريال عماني", 3),
+}
+
+
+def arabic_amount_in_words(amount, currency: str | None = None) -> str:
+	"""e.g. 8662.5 AED -> "فقط ثمانية آلاف و ستمائة و اثنان و ستون درهم إماراتي و 50/100 لا غير" (print formats)."""
+	from num2words import num2words
+
+	name, places = ARABIC_CURRENCY.get(currency or "", (currency or "", 2))
+	amount = round(abs(float(amount or 0)), places)
+	whole = int(amount)
+	fraction = round((amount - whole) * 10**places)
+	words = f"فقط {num2words(whole, lang='ar')} {name}".strip()
+	if fraction:
+		words += f" و {fraction}/{10**places}"
+	return words + " لا غير"

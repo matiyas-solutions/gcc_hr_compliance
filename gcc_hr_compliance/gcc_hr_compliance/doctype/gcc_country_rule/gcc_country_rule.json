@@ -86,6 +86,9 @@
   "social_insurance_base_components",
   "sb_si_rules",
   "social_insurance_rules",
+  "sb_si_filing",
+  "si_filing_file_type",
+  "si_filing_columns",
   "leave_tab",
   "annual_leave_days",
   "annual_leave_days_senior",
@@ -94,6 +97,9 @@
   "leave_policy",
   "sb_l2",
   "statutory_leaves",
+  "leave_wage_gross",
+  "leave_base_components",
+  "leave_include_in_kind",
   "wps_tab",
   "wps_format",
   "wps_due_days",
@@ -528,6 +534,26 @@
    "options": "GCC Social Insurance Rule"
   },
   {
+   "collapsible": 1,
+   "fieldname": "sb_si_filing",
+   "fieldtype": "Section Break",
+   "label": "Filing File"
+  },
+  {
+   "default": "CSV",
+   "fieldname": "si_filing_file_type",
+   "fieldtype": "Select",
+   "label": "File Type",
+   "options": "CSV\nExcel"
+  },
+  {
+   "description": "Column layout of Download Filing File on the Social Insurance Contribution Register. Copy the headers from the template your authority's portal gives you. Empty = a standard layout.",
+   "fieldname": "si_filing_columns",
+   "fieldtype": "Table",
+   "label": "Filing File Columns",
+   "options": "GCC Filing Column"
+  },
+  {
    "fieldname": "leave_tab",
    "fieldtype": "Tab Break",
    "label": "Statutory Leave"
@@ -567,6 +593,25 @@
    "fieldtype": "Table",
    "label": "Statutory Leaves",
    "options": "GCC Statutory Leave"
+  },
+  {
+   "fieldname": "leave_wage_gross",
+   "fieldtype": "Check",
+   "label": "Value Leave on Gross Pay",
+   "description": "Use all regular earnings of the last salary slip (not one-off additional salary) when Leave Wage Components is empty. Ticked for Oman (gross wage, RD 53/2023) and Kuwait (Law 6/2010 Art. 55 wage incl. periodic allowances)."
+  },
+  {
+   "fieldname": "leave_base_components",
+   "fieldtype": "Table",
+   "label": "Leave Wage Components",
+   "options": "GCC Salary Component Item",
+   "description": "Earnings used to value unused annual leave paid out on exit (Leave and Air Ticket Provision). Empty = gross pay if ticked above, otherwise the gratuity wage base. Oman: gross wage (RD 53/2023). UAE and Qatar: basic wage. KSA: actual wage (basic + allowances). Bahrain: basic + social allowance, as for gratuity (Law 36/2012)."
+  },
+  {
+   "fieldname": "leave_include_in_kind",
+   "fieldtype": "Check",
+   "label": "Include In-Kind Benefits in Leave Wage",
+   "description": "Add the employee's Monthly In-Kind Benefits (e.g. provided housing) to the leave wage. Kuwait: Art. 55 counts cash and in-kind benefits in the wage; lawyers differ on whether they apply to leave pay, so tick it if your advisor says so."
   },
   {
    "fieldname": "wps_tab",
@@ -668,7 +713,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-02 15:05:00.000000",
+ "modified": "2026-12-17 21:00:00.000000",
  "modified_by": "Administrator",
  "module": "GCC HR Compliance",
  "name": "GCC Country Rule",

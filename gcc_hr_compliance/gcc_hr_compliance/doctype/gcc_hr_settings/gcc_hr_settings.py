@@ -16,3 +16,10 @@ class GCCHRSettings(Document):
 		result = install.remove_unused_countries()
 		result["added"] = added
 		return result
+
+	@frappe.whitelist()
+	def apply_ramadan_hours(self):
+		frappe.only_for(("HR Manager", "System Manager"))
+		from gcc_hr_compliance.compliance.benefits import apply_ramadan_hours
+
+		return apply_ramadan_hours(self)
