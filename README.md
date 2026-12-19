@@ -57,9 +57,9 @@ More screenshots are in [`docs/screenshots`](docs/screenshots).
 | **Compliance calendar** | One list of upcoming document expiries, contract and probation ends, WPS deadlines, air tickets due and Ramadan dates. |
 | **Statutory leave** | Leave entitlements for each country, including tiered sick leave as partially paid leave types. One click creates the Leave Types and a draft Leave Policy for each country. |
 
-### After installing
+### After opening
 
-On install the app:
+After opening the app:
 - adds custom fields to Employee (**GCC Compliance** tab), Company, Salary Component and Salary Slip
 - creates a GCC Country Rule for each GCC country one of your Companies is in (a new company in another GCC country gets its rule automatically)
 - creates GCC Document Types and GCC HR Settings
