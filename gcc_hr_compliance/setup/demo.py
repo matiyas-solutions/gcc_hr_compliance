@@ -166,6 +166,7 @@ def create_demo_data():
 		make_gratuity(company, employees, country)
 		make_wps_files(company)
 		make_overtime_hours(country, company, employees)
+		make_benefits(country, cfg, company, employees)
 		if country == "Oman":
 			make_appraisals(company, cfg, employees)
 		frappe.db.commit()
@@ -182,6 +183,25 @@ def make_salary_components():
 		upsert_component(name, abbr, ctype, category)
 	frappe.db.set_value("Salary Component", "Overtime", "gcc_variable_pay_type", "Overtime")
 	frappe.db.set_value("Salary Component", "Salary Advance Deduction", "gcc_deduction_reason", "04 - Advance Payment")
+	for name, arabic in ARABIC_COMPONENT_NAMES.items():
+		if frappe.db.exists("Salary Component", name):
+			frappe.db.set_value("Salary Component", name, "gcc_component_name_ar", arabic)
+
+
+ARABIC_COMPONENT_NAMES = {
+	"Basic": "الراتب الأساسي",
+	"Housing Allowance": "بدل السكن",
+	"Transport Allowance": "بدل النقل",
+	"Food Allowance": "بدل الطعام",
+	"Phone Allowance": "بدل الهاتف",
+	"Other Allowance": "بدلات أخرى",
+	"Overtime": "العمل الإضافي",
+	"Performance Bonus": "مكافأة الأداء",
+	"Salary Advance Deduction": "خصم سلفة الراتب",
+	"End of Service Gratuity": "مكافأة نهاية الخدمة",
+	**{f"{scheme} Employee": "اشتراك التأمينات الاجتماعية - حصة الموظف"
+	   for scheme in ("GPSSA", "GOSI", "GRSIA", "PIFSS", "SIO", "SPF")},
+}
 
 
 def upsert_component(name, abbr, ctype, category):
@@ -682,6 +702,53 @@ def make_appraisals(company, cfg, employees):
 		appraisal.submit()
 		log(f"  appraisal {appraisal.name} {emp.employee_name}: final score {appraisal.final_score}")
 
+
+
+def make_benefits(country, cfg, company, employees):
+	"""2026 annual leave (some taken in November), air tickets for expatriates, Ramadan 2027 dates."""
+	frappe.db.set_single_value("GCC HR Settings", {"ramadan_start": "2027-02-08", "ramadan_end": "2027-03-09"})
+	days = frappe.db.get_value("GCC Country Rule", country, "annual_leave_days") or 30
+	for i, emp in enumerate(employees):
+		if not frappe.db.exists("Leave Allocation", {"employee": emp.name, "leave_type": "Annual Leave", "docstatus": 1}):
+			frappe.get_doc(
+				{
+					"doctype": "Leave Allocation",
+					"employee": emp.name,
+					"leave_type": "Annual Leave",
+					"from_date": "2026-01-01",
+					"to_date": "2026-12-31",
+					"new_leaves_allocated": days,
+				}
+			).insert().submit()
+		if i % 3 == 0 and not frappe.db.exists("Leave Application", {"employee": emp.name, "leave_type": "Annual Leave"}):
+			frappe.db.savepoint("demo_annual_leave")
+			try:
+				frappe.get_doc(
+					{
+						"doctype": "Leave Application",
+						"employee": emp.name,
+						"company": company,
+						"leave_type": "Annual Leave",
+						"from_date": "2026-11-09",
+						"to_date": "2026-11-12",
+						"posting_date": "2026-11-01",
+						"status": "Approved",
+						"leave_approver": "Administrator",
+					}
+				).insert().submit()
+			except Exception as e:
+				frappe.db.rollback(save_point="demo_annual_leave")
+				log(f"  annual leave skipped: {e}")
+		if emp.gcc_nationality_category == "Expatriates" and not emp.gcc_air_ticket_every_months:
+			emp.db_set(
+				{
+					"gcc_air_ticket_every_months": 24 if i % 2 else 12,
+					"gcc_air_ticket_value": round(cfg["salary"][0] * 0.4, -1 if cfg["salary"][0] > 5000 else 0),
+					"gcc_air_ticket_destination": emp.gcc_nationality,
+					"gcc_air_ticket_last_date": add_days(getdate("2026-11-30"), -200 * (i % 3 + 1)),
+				}
+			)
+	log("  leave allocations and air tickets")
 
 
 def rebuild_demo_payroll():

@@ -388,6 +388,7 @@ COUNTRY_RULES = [
 			si("PIFSS additional 2.5% (up to KWD 1,500)", "Nationals", 2.5, 0, "Since 1 Jan 2015", max_base=1500),
 		],
 		"annual_leave_days": 30,
+		"leave_wage_gross": 1,  # Art. 55 wage incl. periodic allowances; Art. 73 cash equivalent
 		"annual_leave_days_senior": 30,
 		"annual_leave_seniority_years": 0,
 		"statutory_leaves": [
@@ -552,6 +553,7 @@ COUNTRY_RULES = [
 			   "adjust Effective From", from_date="2027-07-19", basic_wage_only=1),
 		],
 		"annual_leave_days": 30,
+		"leave_wage_gross": 1,
 		"annual_leave_days_senior": 30,
 		"annual_leave_seniority_years": 0,
 		"statutory_leaves": [

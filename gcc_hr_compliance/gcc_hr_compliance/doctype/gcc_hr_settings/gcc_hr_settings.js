@@ -3,6 +3,23 @@
 
 frappe.ui.form.on("GCC HR Settings", {
 	refresh(frm) {
+		frm.add_custom_button(__("Apply Ramadan Hours"), () => {
+			if (frm.is_dirty()) return frappe.msgprint(__("Save the settings first"));
+			frappe.confirm(
+				__(
+					"Assign a shift of each country's Ramadan hours from {0} to {1} to active employees with Reduced Ramadan Hours ticked. Continue?",
+					[frappe.datetime.str_to_user(frm.doc.ramadan_start), frappe.datetime.str_to_user(frm.doc.ramadan_end)]
+				),
+				() =>
+					frm.call("apply_ramadan_hours").then(({ message: r }) =>
+						frappe.msgprint(
+							[__("Shift assignments created: {0}", [r.created])]
+								.concat(r.skipped.length ? [__("Skipped:"), ...r.skipped.map(frappe.utils.escape_html)] : [])
+								.join("<br>")
+						)
+					)
+			);
+		});
 		frm.add_custom_button(__("Sync Countries with Companies"), () => {
 			frappe.confirm(
 				__(

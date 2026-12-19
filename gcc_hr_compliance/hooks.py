@@ -27,6 +27,8 @@ add_to_apps_screen = [
 	}
 ]
 
+jinja = {"methods": ["gcc_hr_compliance.compliance.utils.arabic_amount_in_words"]}
+
 # Installation
 # ------------
 
@@ -61,6 +63,9 @@ doc_events = {
 	# HRMS 16 only (the DocType does not exist on 15, so this never fires there)
 	"Overtime Slip": {
 		"validate": "gcc_hr_compliance.compliance.overtime.validate_overtime_slip",
+	},
+	"Full and Final Statement": {
+		"before_insert": "gcc_hr_compliance.compliance.benefits.add_air_ticket_to_settlement",
 	},
 	"Salary Slip": {
 		"validate": [

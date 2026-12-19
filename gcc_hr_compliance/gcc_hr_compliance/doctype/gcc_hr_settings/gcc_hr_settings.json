@@ -22,7 +22,12 @@
   "sb_overtime",
   "overtime_breach_action",
   "cb3",
-  "overtime_salary_component"
+  "overtime_salary_component",
+  "sb_ramadan",
+  "ramadan_start",
+  "ramadan_end",
+  "cb4",
+  "ramadan_shift_start"
  ],
  "fields": [
   {
@@ -127,12 +132,39 @@
    "fieldtype": "Link",
    "label": "Overtime Earning Component",
    "options": "Salary Component"
+  },
+  {
+   "fieldname": "sb_ramadan",
+   "fieldtype": "Section Break",
+   "label": "Ramadan"
+  },
+  {
+   "fieldname": "ramadan_start",
+   "fieldtype": "Date",
+   "label": "Ramadan Starts On",
+   "description": "Enter each year once the date is announced"
+  },
+  {
+   "fieldname": "ramadan_end",
+   "fieldtype": "Date",
+   "label": "Ramadan Ends On"
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ramadan_shift_start",
+   "fieldtype": "Time",
+   "label": "Ramadan Shift Starts At",
+   "default": "09:00:00",
+   "description": "Apply Ramadan Hours creates a shift of the country's Ramadan hours from this time"
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-02 15:00:00.000000",
+ "modified": "2026-12-17 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "GCC HR Compliance",
  "name": "GCC HR Settings",

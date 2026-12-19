@@ -143,6 +143,22 @@ def monthly_wages(employee: str, on_date) -> tuple[float, float]:
 # --------------------------------------------------------------------------- hooks
 
 
+def ramadan_day_hours(employee: str, rule, on_date) -> float | None:
+	"""The country's Ramadan working day when `on_date` falls in the Ramadan dates of GCC HR
+	Settings and the employee has Reduced Ramadan Hours ticked; otherwise None."""
+	import frappe
+	from frappe.utils import getdate
+
+	settings = frappe.get_cached_doc("GCC HR Settings")
+	if not (rule.ramadan_daily_hours and settings.ramadan_start and settings.ramadan_end):
+		return None
+	if not getdate(settings.ramadan_start) <= getdate(on_date) <= getdate(settings.ramadan_end):
+		return None
+	if not frappe.db.get_value("Employee", employee, "gcc_ramadan_hours"):
+		return None
+	return float(rule.ramadan_daily_hours)
+
+
 def apply_overtime_hours(doc, method=None):
 	"""Additional Salary.validate: price Overtime Hours and check the limits."""
 	import frappe
@@ -165,10 +181,16 @@ def apply_overtime_hours(doc, method=None):
 	doc.amount, doc.gcc_overtime_calculation = overtime_amount(
 		hours, doc.gcc_overtime_type or "Normal", basic, gross, rule.as_dict()
 	)
+	normal_day = ramadan_day_hours(doc.employee, rule, on)
+	if normal_day:
+		doc.gcc_overtime_calculation += _(
+			"\nRamadan: the normal day is {0} h, so count hours worked beyond {0} h a day as overtime."
+		).format(f"{normal_day:g}")
 	breaches = limit_breaches(
 		spread(hours, doc.get("gcc_overtime_days")),
 		year_overtime_hours(doc.employee, on, ("Additional Salary", doc.name)) + hours,
 		rule.as_dict(),
+		normal_day,
 	)
 	report_breaches(rule, breaches, doc.employee_name or doc.employee)
 

@@ -8,10 +8,12 @@ import unittest
 from datetime import date, datetime
 
 from gcc_hr_compliance.compliance import wps
+from gcc_hr_compliance.compliance.benefits import _shift_end, air_ticket_accrual, leave_provision, unearned_allocation
 from gcc_hr_compliance.compliance.documents import document_status, reminder_due
 from gcc_hr_compliance.compliance.gratuity import calculate_gratuity
+from gcc_hr_compliance.compliance.si_filing import DEFAULT_COLUMNS, build_rows, columns_from_headers, guess_source, write_file
 from gcc_hr_compliance.compliance.social_insurance import clamp, compute_contributions, contributory_wage
-from gcc_hr_compliance.compliance.utils import category_matches, classify_nationality, parse_day_list
+from gcc_hr_compliance.compliance.utils import arabic_amount_in_words, category_matches, classify_nationality, parse_day_list
 from gcc_hr_compliance.setup.country_rules import COUNTRY_RULES
 
 RULES = {r["country"]: r for r in COUNTRY_RULES}
@@ -448,6 +450,73 @@ class TestOvertime(unittest.TestCase):
 		self.assertEqual(len(limit_breaches([4.5], 100, om)), 2)  # over 4 h/day and over 12 h total
 		self.assertEqual(spread(9, 3), [3, 3, 3])
 		self.assertEqual(spread(5, 0), [5])
+
+
+class TestBenefits(unittest.TestCase):
+	def test_air_ticket_accrual(self):
+		r = air_ticket_accrual(date(2026, 1, 1), date(2026, 7, 2), 12, 2400)  # 182 days of a 12-month cycle
+		self.assertAlmostEqual(r["accrued"], 2400 * 182 * 12 / 365 / 12, places=2)
+		self.assertEqual(r["next_due"], date(2027, 1, 1))
+		self.assertEqual(air_ticket_accrual(date(2025, 8, 31), date(2026, 1, 1), 6, 1000)["next_due"], date(2026, 2, 28))
+		self.assertEqual(air_ticket_accrual(date(2026, 1, 1), date(2025, 12, 1), 12, 1000)["accrued"], 0)
+		self.assertEqual(air_ticket_accrual(date(2026, 1, 1), date(2026, 6, 1), 0, 1000)["accrued"], 0)
+		# unpaid leave does not earn ticket value
+		with_lwp = air_ticket_accrual(date(2026, 1, 1), date(2026, 7, 2), 12, 2400, unpaid_days=30)["accrued"]
+		self.assertAlmostEqual(with_lwp, 2400 * 152 * 12 / 365 / 12, places=2)
+		# unused tickets keep accruing past the due date
+		self.assertGreater(air_ticket_accrual(date(2024, 1, 1), date(2026, 1, 1), 12, 1000)["accrued"], 1990)
+
+	def test_leave_provision(self):
+		self.assertEqual(leave_provision(10, 9000, 30), 3000)
+		self.assertEqual(leave_provision(-2, 9000, 30), 0)  # overdrawn leave is not an asset
+		self.assertEqual(leave_provision(5, 3000, 0), 500)  # no divisor -> 30
+
+	def test_unearned_allocation(self):
+		y0, y1 = date(2026, 1, 1), date(2026, 12, 31)
+		self.assertAlmostEqual(unearned_allocation(30, y0, y1, date(2026, 6, 30)), 30 * 184 / 365)  # half a year earned
+		self.assertEqual(unearned_allocation(30, y0, y1, y1), 0)
+		self.assertEqual(unearned_allocation(30, y0, y1, date(2027, 2, 1)), 0)
+		self.assertAlmostEqual(unearned_allocation(30, y0, y1, date(2025, 12, 1)), 30)  # nothing earned before it starts
+
+	def test_arabic_amount_in_words(self):
+		self.assertEqual(arabic_amount_in_words(8662, "AED"), "فقط ثمانية آلاف و ستمائة و اثنان و ستون درهم إماراتي لا غير")
+		self.assertIn("و 567/1000", arabic_amount_in_words(1234.567, "KWD"))
+		self.assertIn("و 50/100", arabic_amount_in_words(10.5, "SAR"))
+
+	def test_shift_end(self):
+		self.assertEqual(_shift_end("09:00:00", 6), "15:00:00")
+		self.assertEqual(_shift_end("20:30:00", 6), "02:30:00")
+
+
+class TestSIFiling(unittest.TestCase):
+	REC = {"Insurance No": "SI-1", "Employee Name": "A", "Contributory Wage": 375.0, "Employee Share": 30.0}
+
+	def test_default_layout(self):
+		header, rows = build_rows([self.REC])
+		self.assertEqual(header, [c["column_header"] for c in DEFAULT_COLUMNS])
+		self.assertEqual(rows[0][header.index("Insurance No")], "SI-1")
+
+	def test_custom_layout(self):
+		cols = [{"column_header": "رقم المشترك", "source": "Insurance No"},
+				{"column_header": "Wage", "source": "Contributory Wage"},
+				{"column_header": "Type", "source": "Fixed Value", "fixed_value": "M"}]
+		header, rows = build_rows([self.REC], cols)
+		self.assertEqual(header, ["رقم المشترك", "Wage", "Type"])
+		self.assertEqual(rows, [["SI-1", 375.0, "M"]])
+		self.assertEqual(write_file(header, rows, "CSV", 3).decode().splitlines()[1], "SI-1,375.000,M")
+		self.assertEqual(write_file(header, rows, "Excel")[:2], b"PK")  # xlsx is a zip
+
+	def test_template_headers(self):
+		guesses = {h: guess_source(h) for h in (
+			"Civil ID No", "Insured Name", "Social Security No.", "Basic Salary", "Employee Share", "Employer Share",
+			"Total Contribution", "Month", "Record Type", "الرقم المدني", "الاسم", "الأجر الخاضع للاشتراك", "حصة صاحب العمل", "نوع السجل")}
+		self.assertEqual(guesses, {
+			"Civil ID No": "National / Residence ID", "Insured Name": "Employee Name", "Social Security No.": "Insurance No",
+			"Basic Salary": "Contributory Wage", "Employee Share": "Employee Share", "Employer Share": "Employer Share",
+			"Total Contribution": "Total", "Month": "Period (YYYY-MM)", "Record Type": "Fixed Value",
+			"الرقم المدني": "National / Residence ID", "الاسم": "Employee Name", "الأجر الخاضع للاشتراك": "Contributory Wage",
+			"حصة صاحب العمل": "Employer Share", "نوع السجل": "Fixed Value"})
+		self.assertEqual(len(columns_from_headers(["A", None, " ", "Name"])), 2)  # blank headers skipped
 
 
 if __name__ == "__main__":

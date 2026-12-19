@@ -108,6 +108,8 @@ Open each **Salary Component** and set:
 | **Variable Pay Type** | Variable earnings | Overtime, Leave Encashment or Other (used for UAE EVP lines and the Qatar overtime column) |
 | **WPS Deduction Reason** | Deductions | Qatar deduction reason code: 01 Working Hours, 02 Work Arrangements, 03 Harm or Damage, 04 Advance Payment, 99 Other |
 
+| **Name in Arabic** | Any | Shown on the English / Arabic payslip |
+
 Also create one earning component for gratuity (for example *End of Service Gratuity*). You need it in step 1.4.
 
 ### 1.4 GCC HR Settings
@@ -120,10 +122,23 @@ Go to **Setup › GCC HR Settings**.
   whether the employee is notified, the role to notify (for example HR Manager) and an extra e-mail address.
 - **Social insurance**: keep **Apply Social Insurance in Salary Slips** ticked.
 - **Gratuity**: choose the **Gratuity Earning Component** from step 1.3.
+- **Ramadan**: enter the start and end dates each year once they are announced, and the time the Ramadan shift starts.
+  **Apply Ramadan Hours** assigns a shift of the country's Ramadan hours (from the GCC Country Rule) for those dates to
+  every active employee with **Reduced Ramadan Hours** ticked. Running it again skips employees who already have the shift.
+  The shifts matter only if you track attendance with shifts and check-ins in Frappe HR. Without shifts, the Ramadan
+  dates still apply to overtime: hours entered for a date in Ramadan are checked against the Ramadan working day, and the
+  calculation reminds you that hours beyond it are overtime.
 - **Sync Countries with Companies**: creates rules for GCC countries your companies are in, and removes
   rules and document types for countries where you have no company. Records already in use are kept.
 
 ### 1.5 Leave types (optional)
+
+On the **Statutory Leave** tab of each GCC Country Rule, set the wage unused annual leave is paid on when an employee
+leaves: list **Leave Wage Components**, or tick **Value Leave on Gross Pay** to use all regular earnings of the last
+salary slip (ticked for Oman, which pays on the gross wage, and Kuwait, where the leave cash equivalent follows the Article 55
+wage: basic plus periodic allowances). If neither is set, the gratuity wage base is used, which is right for the UAE and
+Qatar (basic), KSA (basic plus allowances) and Bahrain (basic plus social allowance). Tick **Include In-Kind Benefits in
+Leave Wage** to add each employee's **Monthly In-Kind Benefits** (Kuwait lawyers differ on this; ask your advisor).
 
 On each GCC Country Rule, click **Create Leave Types & Policy**. The app creates the statutory leave
 types (for example *Sick Leave – Half Pay* as a partly paid leave) and a draft **Leave Policy** with the
@@ -160,6 +175,7 @@ Open an **Employee** and go to the **GCC Compliance** tab.
 | --- | --- |
 | **Nationality** | Required. The app compares it with the company's country to set the **Nationality Category**: Nationals, GCC Nationals or Expatriates. This decides social insurance, gratuity and nationalisation counting. If it is blank, only rules for *All Employees* apply. |
 | **Contract Type / End Date** | Limited (fixed term) or Unlimited |
+| **Confirmation Date** (Joining tab) | End of probation. The Compliance Calendar uses it; if blank it shows the legal maximum probation. |
 | **Pay Basis** | Monthly, Daily or Hourly. Kuwait and Oman have different notice and probation for staff not paid monthly. |
 | **Contract Registered with Ministry** | Tick when the contract is registered (Qiwa, MOHRE, Qatar MOL e-contract, Oman MOL). Saudi Arabia counts only Saudis with a registered Qiwa contract for Nitaqat. |
 | **Social Insurance / Pension No.** | The employee's registration number |
@@ -168,6 +184,12 @@ Open an **Employee** and go to the **GCC Compliance** tab.
 | **Residence / National ID No.** | Emirates ID, Iqama or National ID, QID, Civil ID, CPR or Resident Card. Needed for WPS files in Qatar, Oman, KSA, Kuwait and Bahrain. |
 | **WPS Person ID / Labour Card No.** | UAE: the 14-digit MOHRE personal number |
 | **Bank Routing / Agent Code, Bank Short Name / BIC** | Used in WPS files. The IBAN is taken from the employee's standard **IBAN** field. |
+| **Air Ticket Every (Months), Ticket Value, Destination** | The contractual home-leave ticket, for example every 12 or 24 months, and the fare for one entitlement (employee and covered family). Leave **Every** at 0 if there is none. |
+| **Last Ticket Taken On** | Update it when the employee uses a ticket: the accrual starts again from this date. If blank, the Date of Joining is used. |
+| **Monthly In-Kind Benefits** | Value of benefits that are not on the payslip, such as housing the employer provides. Added to the leave wage where the country rule has **Include In-Kind Benefits in Leave Wage** ticked. |
+| **Reduced Ramadan Hours** | Ticked by default. Inside the Ramadan dates, overtime for these employees is checked against the Ramadan working day. Untick it where the law limits Ramadan hours to Muslims (for example KSA) and the employee is not covered. |
+
+![Employee – air ticket and Ramadan](screenshots/21-employee-air-ticket.png)
 
 ---
 
@@ -232,6 +254,13 @@ The employer share is not a deduction. It is recorded on the slip for reporting 
 
 Breaches show as a message and in **Compliance Warnings** on the slip. A minimum-wage rule set to *Block*
 stops the slip from being saved.
+
+### Printing payslips in English and Arabic
+
+On a salary slip, click **Print** and choose the **Salary Slip English Arabic** format. Each component shows its
+**Name in Arabic** from the Salary Component, the net pay is written out in Arabic words, and social insurance shares are listed when they apply.
+
+![English / Arabic payslip](screenshots/20-payslip-english-arabic.png)
 
 ### Overtime
 
@@ -364,6 +393,13 @@ or "Not covered: employee category is Nationals".
 **To pay the gratuity:** submit the calculation and click **Create Additional Salary**. The amount is paid
 through the employee's final salary slip, or through Frappe HR's **Full and Final Statement**.
 
+**Air ticket:** when you create a **Full and Final Statement**, the app adds an **Air Ticket** payable with the ticket
+value earned since the last ticket. Change the amount if the contract pays the actual fare, then settle it like the
+other rows.
+
+**Printing:** use the **Gratuity Settlement English Arabic** print format for a bilingual settlement with a line for
+the employee's signature.
+
 > **Bahrain:** for expatriates, the employer pays only service before 1 March 2024. The SIO pays later
 > service, funded by the monthly end-of-service contribution. The calculation counts service up to that
 > date automatically.
@@ -376,14 +412,22 @@ All reports are under **GCC HR Compliance › Reports**.
 
 | Report | Use it for |
 | --- | --- |
+| **Compliance Calendar** | Everything due in a date range: document expiries, contract ends, probation ends, WPS deadlines, air tickets due and Ramadan. Negative *Days Left* means overdue. |
+| **Leave and Air Ticket Provision** | Annual leave earned and not yet taken, and air tickets earned, per employee, with the change since the previous month end. Leave is valued on the rule's **Leave Wage Components** (the gratuity wage base if empty) divided by the days-in-month divisor. Leave given up front for a whole year counts only the part earned so far, so the provision builds up month by month. Unpaid leave does not earn air ticket value. **Make Journal Entry** books the change as a draft Journal Entry. |
 | **WPS Compliance Status** | Each company and month: WPS file, due date, submission date, days late, share of wages covered, status |
-| **Gratuity Provision** | Gratuity owed to every active employee at a date, and the change since the previous month end. Use the change for the monthly provision journal entry. |
+| **Gratuity Provision** | Gratuity owed to every active employee at a date, and the change since the previous month end. **Make Journal Entry** books the change as a draft Journal Entry (expense / provision accounts chosen per company; defaults from GCC HR Settings). |
 | **Nationalization Ratio** | Nationals counted against the target by company, branch, department or designation (profession quotas), with nationals still needed and an estimated penalty |
-| **Social Insurance Contribution Register** | Contributory wage and employee / employer contributions per salary slip, for filing with the authority |
+| **Social Insurance Contribution Register** | Contributory wage and employee / employer contributions per salary slip. Choose a company and click **Download Filing File** for a CSV to upload or key in on the authority's portal. To match the authority's template, download it from the portal, open the GCC Country Rule and click **Import Filing Columns from Template** (Excel or CSV): the app reads the header row, sets the file type and guesses each column's value in English or Arabic. Check the guesses and pick a value for any column it lists as unmatched. You can also edit the columns by hand under **Social Insurance / Pension › Filing File**: choose **CSV** or **Excel** and list the **Filing File Columns** in the template's order: the header text, and which value goes in it (insurance number, ID, wage, shares, period as YYYY-MM or MM/YYYY, or a fixed value). If the table is empty, a standard layout is used. GOSI and SPF calculate contributions themselves from the wages registered on their portals and issue a monthly invoice: use the file to check that invoice and to spot wages that need updating. |
 | **Expiring Employee Documents** | Documents expiring within a number of days, or mandatory documents that are missing |
 | **Government Fees Forecast** | Monthly and yearly cost of government fees (KSA expatriate levy, Bahrain LMRA fees) by company |
 | **Overtime Compliance** | Overtime hours per employee and month against the daily, total-daily and annual limits |
 | **Omani Increment Planner** | Statutory annual increments for Omanis (2–5% of basic by appraisal score). Create the new salary structure assignments from this list. |
+
+![Compliance Calendar report](screenshots/18-report-compliance-calendar.png)
+
+![Leave and Air Ticket Provision report](screenshots/19-report-leave-air-ticket-provision.png)
+
+![Filing File columns on the GCC Country Rule](screenshots/22-country-rule-filing-file.png)
 
 ![WPS Compliance Status report](screenshots/11-report-wps-compliance.png)
 

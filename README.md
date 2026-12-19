@@ -27,6 +27,8 @@ The app's name is `gcc_hr_compliance` (a Frappe app name must be a valid Python 
 | ![Gratuity calculation](docs/screenshots/08-gratuity-calculation.png) <br> **Gratuity calculation** (KSA resignation) | ![Salary slip social insurance](docs/screenshots/09-salary-slip-social-insurance.png) <br> **Salary Slip**: social insurance section |
 | ![WPS payroll file](docs/screenshots/10-wps-payroll-file.png) <br> **WPS Payroll File** | ![WPS compliance report](docs/screenshots/11-report-wps-compliance.png) <br> **WPS Compliance Status** report |
 | ![Nationalization report](docs/screenshots/12-report-nationalization.png) <br> **Nationalization Ratio** report | ![Gratuity provision report](docs/screenshots/13-report-gratuity-provision.png) <br> **Gratuity Provision** report |
+| ![Compliance calendar](docs/screenshots/18-report-compliance-calendar.png) <br> **Compliance Calendar** | ![English / Arabic payslip](docs/screenshots/20-payslip-english-arabic.png) <br> **English / Arabic payslip** |
+| ![Leave and air ticket provision](docs/screenshots/19-report-leave-air-ticket-provision.png) <br> **Leave and Air Ticket Provision** | ![Filing file columns](docs/screenshots/22-country-rule-filing-file.png) <br> **Filing File** columns on the country rule |
 
 More screenshots are in [`docs/screenshots`](docs/screenshots).
 
@@ -47,6 +49,12 @@ More screenshots are in [`docs/screenshots`](docs/screenshots).
 | **Nationalisation (advanced)** | Weighted counting: KSA counts Saudis as full, half or zero by GOSI wage, with thresholds rising in 2027 and 2028; part-timers count half; only Qiwa-registered contracts count; Emiratis below AED 6,000 don't count. Half-yearly targets with a penalty estimate, plus profession quotas by Designation. |
 | **Government fees** | Fee tables per country (KSA expatriate levy, Bahrain LMRA permit, healthcare and monthly fees by year). *Government Fees Forecast* report. |
 | **Omani increments** | *Omani Increment Planner*: Ministerial Decision 317/2025 increments of 2–5% of basic pay by appraisal score. |
+| **Leave and air ticket provision** | *Leave and Air Ticket Provision* report: unused annual leave valued at the daily wage, plus air tickets earned since the last one, with the movement since last month end for the monthly provision entry. |
+| **Air tickets** | Ticket cycle (12 or 24 months), value and destination on the Employee. The unused ticket is added to the *Full and Final Statement* as a payable when it is created. |
+| **English / Arabic printouts** | Bilingual print formats for the Salary Slip and the GCC Gratuity Calculation (with an employee acknowledgement line). An Arabic name on each Salary Component. |
+| **Social insurance filing file** | *Download Filing File* on the Social Insurance Contribution Register: a CSV per company and month with insurance number, ID, wage and both shares, for the GOSI, GPSSA, SIO, SPF or PIFSS portal. The columns and file type (CSV or Excel) are set per country to match the portal's template. |
+| **Ramadan hours** | Ramadan dates in GCC HR Settings. *Apply Ramadan Hours* assigns a shift of each country's Ramadan hours to employees marked for it. |
+| **Compliance calendar** | One list of upcoming document expiries, contract and probation ends, WPS deadlines, air tickets due and Ramadan dates. |
 | **Statutory leave** | Leave entitlements for each country, including tiered sick leave as partially paid leave types. One click creates the Leave Types and a draft Leave Policy for each country. |
 
 ### Installation
