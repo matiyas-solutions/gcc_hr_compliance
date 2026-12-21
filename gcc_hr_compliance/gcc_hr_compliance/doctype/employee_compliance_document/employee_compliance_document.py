@@ -22,6 +22,11 @@ class EmployeeComplianceDocument(Document):
 		update_status(self)
 		self.deactivate_superseded()
 
+	def onload(self):
+		# records saved before the Hijri field existed show it without a re-save
+		if self.expiry_date and not self.expiry_date_hijri:
+			self.expiry_date_hijri = "%04d-%02d-%02d" % gregorian_to_hijri(getdate(self.expiry_date))
+
 	def sync_hijri(self):
 		"""Gregorian date wins, except when only the Hijri date was edited (or no Gregorian date yet)."""
 		hijri = (self.expiry_date_hijri or "").strip()

@@ -67,6 +67,8 @@ async function form(page, desk, doctype, name) {
 		"05-country-rule-social-insurance.png": async () => {
 			await form(page, desk, "gcc-country-rule", "United Arab Emirates");
 			await clickTab("Social Insurance");
+			await page.evaluate(() => document.querySelector('[data-fieldname="social_insurance_rules"]').scrollIntoView({ block: "end" }));
+			await wait(page, 500);
 			await shot("05-country-rule-social-insurance.png");
 		},
 		// updated: fees report now has Make Journal Entry
@@ -93,6 +95,8 @@ async function form(page, desk, doctype, name) {
 				await cur_frm.set_value("to_date", frappe.datetime.month_end());
 				await cur_frm.set_value("reason", "Apprentice on a registered training contract; ministry approval attached.");
 			}, employee);
+			await page.keyboard.press("Escape"); // close the employee dropdown
+			await page.locator(".form-layout").click({ position: { x: 5, y: 5 } });
 			await wait(page);
 			await shot("27-compliance-exception.png");
 		},

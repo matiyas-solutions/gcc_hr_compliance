@@ -277,6 +277,8 @@ number of **Dependants Covered**; include their cost in the Annual Cost.
 (for example 1448-03-15) into *Expiry Date (Hijri)* with the Gregorian date empty and it is converted. The
 conversion uses the tabular calendar and can differ by a day or two from Umm al-Qura, so check it against the card.
 
+![Hijri expiry date on a compliance document](screenshots/28-document-hijri-expiry.png)
+
 ![Hijri expiry on a compliance document](screenshots/28-document-hijri-expiry.png)
 
 **Mandatory documents:** each document type can be mandatory for Nationals, Expatriates or everyone.
@@ -316,6 +318,8 @@ stops the slip from being saved.
 User drafts a **GCC Compliance Exception** (employee, check, dates, reason) and an HR Manager submits it. While it
 is approved, a *Block* for that check becomes a warning that names the exception, and the warning stays on the
 Salary Slip (*Compliance Warnings*) as evidence. The document history shows who submitted it and when.
+
+![GCC Compliance Exception](screenshots/27-compliance-exception.png)
 
 ![GCC Compliance Exception](screenshots/27-compliance-exception.png)
 
@@ -416,6 +420,8 @@ Each month, after the salary slips are submitted, create the salary file your ba
 | Kuwait | **Kuwait Bank Salary Excel** | ABK's bulk salary sheet. Press *Validate the Input Data* in ABK's template to get the Hash Total. Other banks: use *Custom Bank Layout*. |
 | Any | **Custom Bank Layout** | Set *File Format* to this on the GCC Country Rule, then press *Import Bank Columns from Template* and upload the salary template your bank gave you (Excel or CSV). Each header is matched to a value (IBAN, net pay, civil ID ...); check the ones left as *Fixed Value*. One row per employee, no header block. Amounts have 3 decimals for KWD, BHD and OMR. |
 | Any | **Generic Bank CSV** | A simple file for banks without a WPS format |
+
+![Custom Bank Layout columns on the GCC Country Rule](screenshots/29-custom-bank-layout.png)
 
 ![Custom Bank Layout columns on a GCC Country Rule](screenshots/29-custom-bank-layout.png)
 
@@ -530,6 +536,8 @@ working-time reports, ready for a labour inspection. Headings and column names a
 ![WPS Compliance Status report](screenshots/11-report-wps-compliance.png)
 
 ![Nationalization Ratio report](screenshots/12-report-nationalization.png)
+
+![Nationalization Cost Planner report](screenshots/26-report-nationalization-cost-planner.png)
 
 **How nationals are counted.** A national counts as one, unless the country rule says otherwise:
 
