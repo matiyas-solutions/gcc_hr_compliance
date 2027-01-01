@@ -28,6 +28,10 @@
   "social_allowance",
   "transport_allowance",
   "food_allowance",
+  "evp_housing",
+  "evp_conveyance",
+  "evp_medical",
+  "evp_passage",
   "overtime_pay",
   "leave_encashment",
   "other_fixed",
@@ -232,6 +236,30 @@
    "hidden": 1,
    "label": "Currency",
    "options": "Currency"
+  },
+  {
+   "fieldname": "evp_housing",
+   "fieldtype": "Currency",
+   "label": "Variable Housing",
+   "options": "currency"
+  },
+  {
+   "fieldname": "evp_conveyance",
+   "fieldtype": "Currency",
+   "label": "Variable Conveyance",
+   "options": "currency"
+  },
+  {
+   "fieldname": "evp_medical",
+   "fieldtype": "Currency",
+   "label": "Variable Medical",
+   "options": "currency"
+  },
+  {
+   "fieldname": "evp_passage",
+   "fieldtype": "Currency",
+   "label": "Variable Annual Passage",
+   "options": "currency"
   }
  ],
  "index_web_pages_for_search": 0,

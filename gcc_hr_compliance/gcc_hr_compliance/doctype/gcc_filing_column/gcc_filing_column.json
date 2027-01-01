@@ -27,7 +27,7 @@
    "in_list_view": 1,
    "label": "Value",
    "reqd": 1,
-   "options": "Employer No\nScheme\nPeriod (YYYY-MM)\nPeriod (MM/YYYY)\nInsurance No\nNational / Residence ID\nEmployee Name\nNationality\nCategory\nContributory Wage\nEmployee Share\nEmployer Share\nTotal\nFixed Value"
+   "options": "Employer No\nScheme\nPeriod (YYYY-MM)\nPeriod (MM/YYYY)\nInsurance No\nNational / Residence ID\nEmployee Name\nNationality\nCategory\nContributory Wage\nEmployee Share\nEmployer Share\nTotal\nIBAN / Account\nBank Name / BIC\nNet Pay\nCurrency\nEmployee ID\nFixed Value"
   },
   {
    "columns": 2,

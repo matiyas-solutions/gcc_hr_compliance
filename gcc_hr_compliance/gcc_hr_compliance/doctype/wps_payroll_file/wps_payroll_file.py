@@ -65,7 +65,9 @@ class WPSPayrollFile(Document):
 			filters["payroll_entry"] = self.payroll_entry
 		else:
 			filters.update({"start_date": (">=", self.from_date), "end_date": ("<=", self.to_date)})
-		slips = frappe.get_all("Salary Slip", filters=filters, pluck="name", order_by="employee")
+		slips = frappe.get_all("Salary Slip", filters=filters, fields=["name", "employee"], order_by="employee")
+		excluded = set(frappe.get_all("Employee", {"gcc_exclude_from_wps": 1}, pluck="name"))
+		slips = [s.name for s in slips if s.employee not in excluded]
 		if not slips:
 			frappe.throw(_("No submitted Salary Slips found for the selected period"))
 
@@ -82,6 +84,10 @@ class WPSPayrollFile(Document):
 		header = {f: self.get(f) for f in HEADER_FIELDS}
 		header["include_evp"] = self.uae_include_evp
 		header["company_name"] = self.company
+		rule = get_country_rule_for_company(self.company)
+		if rule:
+			header["layout_columns"] = [c.as_dict() for c in rule.bank_layout_columns]
+			header["layout_file_type"] = rule.bank_layout_file_type
 		rows = [r.as_dict() for r in self.employees]
 
 		errors = wps.validate(self.wps_format, header, rows)
@@ -137,7 +143,7 @@ def build_row(slip) -> dict:
 		return frappe.get_cached_value("Salary Component", name, field)
 
 	totals = {k: 0.0 for k in ("Basic", "Housing", "Transport", "Food", "Social Allowance", "Other Fixed", "Variable")}
-	variable_types = {"Overtime": 0.0, "Leave Encashment": 0.0, "Other": 0.0}
+	variable_types = dict.fromkeys(("Overtime", "Leave Encashment", "Housing", "Conveyance", "Medical", "Annual Passage", "Other"), 0.0)
 	for row in slip.earnings:
 		if row.do_not_include_in_total:
 			continue
@@ -193,6 +199,10 @@ def build_row(slip) -> dict:
 		"other_fixed": totals["Other Fixed"] + totals["Transport"] + totals["Food"],
 		"variable_income": variable,
 		"overtime_pay": variable_types["Overtime"],
+		"evp_housing": variable_types["Housing"],
+		"evp_conveyance": variable_types["Conveyance"],
+		"evp_medical": variable_types["Medical"],
+		"evp_passage": variable_types["Annual Passage"],
 		"leave_encashment": variable_types["Leave Encashment"],
 		"deductions": deductions,
 		"social_security_deduction": flt(slip.get("gcc_si_employee_contribution")),

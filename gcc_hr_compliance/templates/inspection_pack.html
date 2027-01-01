@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+body { font-family: Arial, Tahoma, sans-serif; font-size: 10px; color: #111827; }
+h1 { font-size: 18px; margin: 0 0 4px; overflow: hidden; }
+h2 { font-size: 13px; margin: 18px 0 6px; border-bottom: 1px solid #d1d5db; padding-bottom: 3px; overflow: hidden; }
+h1 .ar, h2 .ar { float: right; }  /* wkhtmltopdf has no flexbox */
+table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #d1d5db; padding: 3px 5px; text-align: left; vertical-align: top; }
+th { background: #f3f4f6; } .muted { color: #6b7280; } .ar { direction: rtl; text-align: right; font-family: Tahoma, Arial, sans-serif; }
+th .ar { display: block; font-weight: normal; color: #4b5563; text-align: left; }
+.grid th { width: 22%; }
+</style></head>
+<body>
+<h1><span class="ar">ملف التفتيش</span><span>{{ _("Inspection Pack") }}: {{ company.company_name }}</span></h1>
+<div class="muted">{{ _("Prepared on {0} with GCC HR Compliance").format(on) }} · <span class="ar">تاريخ الإعداد {{ on }}</span></div>
+
+<h2><span class="ar">صاحب العمل</span><span>{{ _("Employer") }}</span></h2>
+<table class="grid">
+<tr><th>{{ _("Country") }}<span class="ar">الدولة</span></th><td>{{ company.country or "" }}</td>
+<th>{{ _("Labour Ministry Employer ID") }}<span class="ar">رقم المنشأة لدى وزارة العمل</span></th><td>{{ company.gcc_employer_id or "" }}</td></tr>
+<tr><th>{{ _("Social Insurance Employer No.") }}<span class="ar">رقم صاحب العمل في التأمينات</span></th><td>{{ company.gcc_social_insurance_employer_no or "" }}</td>
+<th>{{ _("WPS Payer ID") }}<span class="ar">رقم الدافع في نظام حماية الأجور</span></th><td>{{ company.gcc_wps_payer_id or "" }}</td></tr>
+<tr><th>{{ _("Active Employees") }}<span class="ar">الموظفون على رأس العمل</span></th><td>{{ headcount }}</td>
+<th>{{ _("Contracts Registered with Ministry") }}<span class="ar">العقود المسجلة لدى الوزارة</span></th><td>{{ registered }} / {{ headcount }}</td></tr>
+<tr><th>{{ _("By Category") }}<span class="ar">حسب الفئة</span></th><td>{% for k, v in counts.items() %}{{ k }}: {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+<th>{{ _("Open Disciplinary Actions") }}<span class="ar">إجراءات تأديبية مفتوحة</span></th><td>{{ open_discipline }}</td></tr>
+<tr><th>{{ _("Health Insurance") }}<span class="ar">التأمين الصحي</span></th>
+<td>{{ _("{0} insured, {1} not insured, {2} dependants").format(insurance.insured or 0, insurance.uninsured, insurance.dependants|int) }}
+<span class="ar">{{ insurance.insured or 0 }} مؤمن عليهم، {{ insurance.uninsured }} غير مؤمن عليهم، {{ insurance.dependants|int }} من المعالين</span></td>
+<th>{{ _("Insurance Cost / Year") }}<span class="ar">تكلفة التأمين سنوياً</span></th><td>{{ frappe.utils.fmt_money(insurance.cost, currency=currency) }}</td></tr>
+</table>
+
+{% for s in sections %}
+<h2><span class="ar">{{ s.title_ar }}</span><span>{{ s.title }}</span></h2>
+{% if s.rows %}
+<table>
+<tr>{% for en, ar in s.headers %}<th>{{ en }}{% if ar %}<span class="ar">{{ ar }}</span>{% endif %}</th>{% endfor %}</tr>
+{% for r in s.rows %}<tr>{% for v in r %}<td>{{ v if v is not none else "" }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+{% if s.more %}<div class="muted">{{ _("{0} more rows in the report").format(s.more) }} · <span class="ar">{{ s.more }} صفوف إضافية في التقرير</span></div>{% endif %}
+{% else %}<div class="muted">{{ _("Nothing to report.") }} · <span class="ar">لا يوجد ما يستدعي الإبلاغ.</span></div>{% endif %}
+{% endfor %}
+</body></html>

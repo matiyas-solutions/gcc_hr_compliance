@@ -22,3 +22,10 @@ def document_type_query(doctype, txt, searchfield, start, page_len, filters):
 	if country:
 		query = query.where(dt.country.isnull() | (dt.country == "") | (dt.country == country))
 	return query.run()
+
+
+@frappe.whitelist()
+def split_sick_leave(values):
+	from gcc_hr_compliance.compliance.leave import split_sick_leave as split
+
+	return split(frappe.parse_json(values))

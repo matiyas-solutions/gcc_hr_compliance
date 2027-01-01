@@ -32,6 +32,9 @@ def _band(rows, years):
 	return None
 
 
+DEWS_START = "2020-02-01"
+
+
 def calculate_gratuity(
 	service_days: float, monthly_wage: float, rule: dict, separation_reason: str, precision: int = 2
 ) -> GratuityResult:
@@ -181,7 +184,7 @@ def compute_for_employee(
 	from gcc_hr_compliance.compliance.utils import category_matches, get_employee_category
 
 	emp = frappe.get_cached_value(
-		"Employee", employee, ["company", "date_of_joining", "gcc_gratuity_exempt"], as_dict=True
+		"Employee", employee, ["company", "date_of_joining", "gcc_gratuity_exempt", "gcc_dews_member"], as_dict=True
 	)
 	if not emp or not emp.date_of_joining:
 		return None
@@ -196,9 +199,14 @@ def compute_for_employee(
 	eligible = not emp.gcc_gratuity_exempt and category_matches(rule_doc.gratuity_applies_to, category)
 
 	as_on = wage_date = getdate(as_on)
-	if rule_doc.gratuity_service_until and as_on >= getdate(rule_doc.gratuity_service_until):
-		# employer liability stops here; later service is funded elsewhere (e.g. Bahrain SIO from Mar 2024)
-		as_on = add_days(rule_doc.gratuity_service_until, -1)
+	# employer liability stops here; later service is funded elsewhere (e.g. Bahrain SIO from Mar 2024,
+	# DIFC DEWS from 1 Feb 2020). shortcut: DIFC freezes the pre-DEWS gratuity on the Jan 2020 basic wage;
+	# this uses the last wage, so compare the figure with the frozen amount
+	cutoff = rule_doc.gratuity_service_until
+	if emp.gcc_dews_member and (not cutoff or str(cutoff) > DEWS_START):
+		cutoff = DEWS_START
+	if cutoff and as_on >= getdate(cutoff):
+		as_on = add_days(cutoff, -1)
 	total_days = max(date_diff(as_on, emp.date_of_joining) + 1, 0)
 	if unpaid_leave_days is None:
 		unpaid_leave_days = (

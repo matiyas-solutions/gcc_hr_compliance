@@ -41,6 +41,8 @@ before_uninstall = "gcc_hr_compliance.install.before_uninstall"
 
 doctype_js = {
 	"Payroll Entry": "public/js/payroll_entry.js",
+	"Leave Application": "public/js/leave_application.js",
+	"Company": "public/js/company.js",
 }
 
 override_doctype_dashboards = {
@@ -64,8 +66,11 @@ doc_events = {
 	"Overtime Slip": {
 		"validate": "gcc_hr_compliance.compliance.overtime.validate_overtime_slip",
 	},
+	"Holiday List": {
+		"validate": "gcc_hr_compliance.compliance.holidays.warn_estimated_holidays",
+	},
 	"Full and Final Statement": {
-		"before_insert": "gcc_hr_compliance.compliance.benefits.add_air_ticket_to_settlement",
+		"before_insert": "gcc_hr_compliance.compliance.benefits.add_settlement_rows",
 	},
 	"Salary Slip": {
 		"validate": [

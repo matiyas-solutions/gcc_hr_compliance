@@ -108,8 +108,8 @@ class GCCCountryRule(Document):
 				frappe.throw(_("{0}: rows {1} and {2} overlap").format(label, row.idx, nxt.idx))
 
 	@frappe.whitelist()
-	def import_filing_template(self, file_url):
-		"""Fill Filing File Columns from the header row of the authority's template (Excel or CSV)."""
+	def import_filing_template(self, file_url, salary=0):
+		"""Fill Filing File Columns (or, with salary, Bank File Columns) from the header row of the authority's template (Excel or CSV)."""
 		import csv
 		import io
 
@@ -123,17 +123,22 @@ class GCCCountryRule(Document):
 
 			ws = load_workbook(io.BytesIO(content), read_only=True).active
 			headers = next(ws.iter_rows(max_row=1, values_only=True), ())
-			self.si_filing_file_type = "Excel"
+			file_type = "Excel"
 		elif file.file_name.lower().endswith(".csv"):
 			text = content.decode("utf-8-sig") if isinstance(content, bytes) else content
 			headers = next(csv.reader(io.StringIO(text)), [])
-			self.si_filing_file_type = "CSV"
+			file_type = "CSV"
 		else:
 			frappe.throw(_("Upload the template as an Excel (.xlsx) or CSV file"))
-		columns = columns_from_headers(list(headers))
+		columns = columns_from_headers(list(headers), salary=bool(int(salary)))
 		if not columns:
 			frappe.throw(_("No column headers found in the first row of {0}").format(file.file_name))
-		self.set("si_filing_columns", columns)
+		if int(salary):
+			self.bank_layout_file_type = file_type
+			self.set("bank_layout_columns", columns)
+		else:
+			self.si_filing_file_type = file_type
+			self.set("si_filing_columns", columns)
 		self.save()
 		return {"columns": len(columns), "unmatched": [c["column_header"] for c in columns if c["source"] == "Fixed Value"]}
 

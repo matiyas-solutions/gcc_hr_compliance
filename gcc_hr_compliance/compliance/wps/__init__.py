@@ -16,7 +16,9 @@ row keys: employee, employee_name, person_id, residence_id, visa_id,
 
 import csv
 import io
+import re
 from datetime import date, datetime
+from decimal import ROUND_HALF_UP, Decimal
 
 
 def _d(value) -> date:
@@ -28,7 +30,24 @@ def _d(value) -> date:
 
 
 def _amt(value) -> str:
-	return f"{float(value or 0):.2f}"
+	# half-up like the banks' own tools; float formatting turns 2.675 into 2.67
+	return str(Decimal(str(value or 0)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def _iban(value) -> str:
+	return re.sub(r"\s+", "", str(value or "")).upper()
+
+
+def uae_iban_error(value) -> str | None:
+	"""Why a UAE WPS account is not acceptable: an AE IBAN must pass the mod-97 check; anything
+	else must be an alphanumeric account or payroll card number of up to 23 characters."""
+	v = _iban(value)
+	if v.startswith("AE"):
+		if not re.fullmatch(r"AE[0-9]{21}", v) or int(v[4:] + "1014" + v[2:4]) % 97 != 1:
+			return "is not a valid 23-character UAE IBAN (check digits fail)"
+	elif not re.fullmatch(r"[A-Z0-9]{1,23}", v):
+		return "must be a UAE IBAN or an alphanumeric account / payroll card number of up to 23 characters"
+	return None
 
 
 def _num(value) -> str:
@@ -37,7 +56,7 @@ def _num(value) -> str:
 
 
 def _amt3(value) -> str:
-	return f"{float(value or 0):.3f}"
+	return str(Decimal(str(value or 0)).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
 
 
 def _extra_income(r: dict) -> float:
@@ -62,6 +81,10 @@ REQUIRED = {
 		"header": ["employer_id", "employer_bank_routing_code"],
 		"row": ["person_id", "bank_routing_code", "iban"],
 	},
+	"ADCB PROCash SIF": {
+		"header": ["employer_id", "employer_bank_routing_code", "employer_iban"],
+		"row": ["person_id", "bank_routing_code", "iban"],
+	},
 	"Qatar SIF": {
 		"header": ["employer_id", "employer_bank_short_name", "employer_iban"],
 		"row": ["residence_id", "bank_short_name", "iban"],
@@ -73,8 +96,13 @@ REQUIRED = {
 	"Saudi Mudad CSV": {"header": ["employer_id"], "row": ["residence_id", "iban"]},
 	"Bahrain LMRA Excel": {"header": [], "row": ["residence_id", "iban"]},
 	"Kuwait Bank Salary Excel": {"header": ["employer_id"], "row": ["residence_id", "iban"]},
+	"Custom Bank Layout": {"header": [], "row": ["iban"]},
 	"Generic Bank CSV": {"header": [], "row": ["iban"]},
 }
+
+
+UAE_FORMATS = ("UAE SIF", "ADCB PROCash SIF")
+ADCB_ROUTING_CODE = "600310101"
 
 
 def validate(fmt: str, header: dict, rows: list[dict]) -> list[str]:
@@ -89,6 +117,15 @@ def validate(fmt: str, header: dict, rows: list[dict]) -> list[str]:
 			errors.append(f"{r.get('employee')} ({r.get('employee_name')}): missing {', '.join(missing)}")
 		if float(r.get("net_pay") or 0) < 0:
 			errors.append(f"{r.get('employee')}: negative net pay")
+	if fmt == "Custom Bank Layout" and not header.get("layout_columns"):
+		errors.append("Add the Bank File Columns on the GCC Country Rule first.")
+	if fmt == "ADCB PROCash SIF":
+		if header.get("employer_bank_routing_code") and str(header["employer_bank_routing_code"]) != ADCB_ROUTING_CODE:
+			errors.append(f"Employer bank routing code must be ADCB's {ADCB_ROUTING_CODE}.")
+		if header.get("employer_iban") and (_iban(header["employer_iban"])[:2] != "AE" or uae_iban_error(header["employer_iban"])):
+			errors.append("Employer IBAN must be the company's ADCB IBAN (a valid AE IBAN).")
+		if (header.get("currency") or "AED") != "AED":
+			errors.append("ADCB accepts AED only.")
 	if fmt == "Qatar SIF":
 		for r in rows:
 			if float(r.get("basic_salary") or 0) <= 0:
@@ -107,7 +144,20 @@ def validate(fmt: str, header: dict, rows: list[dict]) -> list[str]:
 			fixed = float(r.get("net_pay") or 0) - float(r.get("social_allowance") or 0) - float(r.get("variable_income") or 0)
 			if fixed < 0:
 				errors.append(f"{r.get('employee')}: deductions exceed fixed salary (LMRA nets deductions from Fixed Salary)")
-	if fmt == "UAE SIF":
+	if fmt in UAE_FORMATS:
+		if fmt == "UAE SIF" and not re.fullmatch(r"[A-Za-z0-9 _-]{0,35}", str(header.get("employer_reference") or "")):
+			errors.append("Employer reference allows up to 35 letters, digits, spaces, hyphens or underscores.")
+		for r in rows:
+			problem = r.get("iban") and uae_iban_error(r["iban"])
+			if problem:
+				errors.append(f"{r.get('employee')}: account {problem}")
+			start, end = _d(r.get("start_date") or header["from_date"]), _d(r.get("end_date") or header["to_date"])
+			to = _d(header["to_date"])
+			if start > end or (end.year, end.month) != (to.year, to.month) or float(r.get("days_in_period") or 0) != (end - start).days + 1:
+				errors.append(f"{r.get('employee')}: pay period {start} to {end} must lie in the salary month and match the {_num(r.get('days_in_period'))} days")
+			leave, days = float(r.get("leave_days") or 0), float(r.get("days_in_period") or 0)
+			if not 0 <= leave <= days or len(_num(leave)) > 4:
+				errors.append(f"{r.get('employee')}: unpaid leave days ({_num(leave)}) must be between 0 and the {_num(days)} days of the period and fit 4 characters")
 		if header.get("employer_id") and len(str(header["employer_id"])) != 13:
 			errors.append("UAE employer ID (MOHRE establishment no.) should be 13 digits.")
 		for r in rows:
@@ -135,7 +185,7 @@ def uae_sif(header: dict, rows: list[dict], now: datetime) -> tuple[str, str]:
 					"EDR",
 					person,
 					routing,
-					str(r.get("iban") or ""),
+					_iban(r.get("iban")),
 					_d(r.get("start_date") or header["from_date"]).isoformat(),
 					_d(r.get("end_date") or header["to_date"]).isoformat(),
 					_num(r.get("days_in_period")),
@@ -146,10 +196,15 @@ def uae_sif(header: dict, rows: list[dict], now: datetime) -> tuple[str, str]:
 			)
 		)
 		if variable and header.get("include_evp", 1):
-			overtime = min(float(r.get("overtime_pay") or 0), variable)
-			leave = min(float(r.get("leave_encashment") or 0), variable - overtime)
-			other = variable - overtime - leave
-			lines.append(",".join(["EVP", person, routing] + [_amt(v) for v in (0, 0, 0, 0, overtime, other, leave)]))
+			# housing, conveyance, medical, annual passage, overtime, leave encashment, then the rest as Other;
+			# each capped at what is left of the variable pay so the EVP line always adds up to the EDR
+			left, amounts = variable, {}
+			for key in ("evp_housing", "evp_conveyance", "evp_medical", "evp_passage", "overtime_pay", "leave_encashment"):
+				amounts[key] = min(float(r.get(key) or 0), left)
+				left = max(left - amounts[key], 0)
+			lines.append(",".join(["EVP", person, routing] + [_amt(v) for v in (
+				amounts["evp_housing"], amounts["evp_conveyance"], amounts["evp_medical"], amounts["evp_passage"],
+				amounts["overtime_pay"], left, amounts["leave_encashment"])]))
 	period_end = _d(header["to_date"])
 	lines.append(
 		",".join(
@@ -172,6 +227,15 @@ def uae_sif(header: dict, rows: list[dict], now: datetime) -> tuple[str, str]:
 
 
 QATAR_DEDUCTION_CODES = {"01", "02", "03", "04", "99"}
+
+
+def adcb_sif(header: dict, rows: list[dict], now: datetime) -> tuple[str, str]:
+	"""ADCB ProCash SIF (ADCB's WPS File Creation guides, with or without EVP): the UAE SIF layout, but
+	the SCR ends with the company's ADCB IBAN instead of a reference, and a numeric account / salary
+	card number is padded with leading zeros to 23 digits."""
+	pad = lambda v: _iban(v).zfill(23) if _iban(v).isdigit() else _iban(v)  # noqa: E731
+	rows = [dict(r, iban=pad(r.get("iban"))) for r in rows]
+	return uae_sif(dict(header, employer_reference=_iban(header.get("employer_iban"))), rows, now)
 
 
 def qatar_sif(header: dict, rows: list[dict], now: datetime) -> tuple[str, str]:
@@ -428,6 +492,37 @@ def kuwait_bank_salary(header: dict, rows: list[dict], now: datetime) -> tuple[s
 	return name, buf.getvalue()
 
 
+def custom_bank_layout(header: dict, rows: list[dict], now: datetime) -> tuple[str, str | bytes]:
+	"""One row per employee in the column layout set on the GCC Country Rule, for banks whose
+	salary template is not built in. shortcut: no header or total block (some banks want one),
+	add a fixed first row to the template or build a dedicated format when a bank needs it."""
+	from gcc_hr_compliance.compliance.si_filing import build_rows, write_file
+
+	period_end = _d(header["to_date"])
+	currency = header.get("currency") or ""
+	places = 3 if currency in ("KWD", "BHD", "OMR") else 2
+	records = [
+		{
+			"Employer No": header.get("employer_id") or "",
+			"Period (YYYY-MM)": period_end.strftime("%Y-%m"),
+			"Period (MM/YYYY)": period_end.strftime("%m/%Y"),
+			"Employee ID": r.get("employee") or "",
+			"Employee Name": r.get("employee_name") or "",
+			"National / Residence ID": str(r.get("residence_id") or r.get("person_id") or ""),
+			"IBAN / Account": (r.get("iban") or "").replace(" ", ""),
+			"Bank Name / BIC": r.get("bank_short_name") or "",
+			"Net Pay": round(float(r.get("net_pay") or 0), places),
+			"Currency": currency,
+		}
+		for r in rows
+	]
+	file_type = header.get("layout_file_type") or "CSV"
+	head, body = build_rows(records, header["layout_columns"])
+	name = f"SALARY_{header.get('employer_id') or 'EMPLOYER'}_{period_end.strftime('%Y%m')}.{'xlsx' if file_type == 'Excel' else 'csv'}"
+	content = write_file(head, body, file_type, places)
+	return name, content if file_type == "Excel" else content.decode("utf-8")
+
+
 def generic_csv(header: dict, rows: list[dict], now: datetime) -> tuple[str, str]:
 	period_end = _d(header["to_date"])
 	out = [
@@ -467,11 +562,13 @@ def generic_csv(header: dict, rows: list[dict], now: datetime) -> tuple[str, str
 
 GENERATORS = {
 	"UAE SIF": uae_sif,
+	"ADCB PROCash SIF": adcb_sif,
 	"Qatar SIF": qatar_sif,
 	"Oman WPS CSV": oman_wps,
 	"Saudi Mudad CSV": saudi_mudad,
 	"Bahrain LMRA Excel": bahrain_lmra,
 	"Kuwait Bank Salary Excel": kuwait_bank_salary,
+	"Custom Bank Layout": custom_bank_layout,
 	"Generic Bank CSV": generic_csv,
 }
 

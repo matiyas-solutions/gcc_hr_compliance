@@ -11,24 +11,27 @@ frappe.ui.form.on("GCC Country Rule", {
 		);
 		if (frm.is_new()) return;
 
-		frm.add_custom_button(__("Import Filing Columns from Template"), () => {
-			new frappe.ui.FileUploader({
-				doctype: frm.doctype,
-				docname: frm.doc.name,
-				restrictions: { allowed_file_types: [".xlsx", ".csv"] },
-				on_success: (file) =>
-					frm.call("import_filing_template", { file_url: file.file_url }).then(({ message: r }) => {
-						frm.reload_doc();
-						frappe.msgprint(
-							__("{0} columns imported.", [r.columns]) +
-								(r.unmatched.length
-									? "<br>" +
-									  __("Choose the value for: {0}", [r.unmatched.map(frappe.utils.escape_html).join(", ")])
-									: "")
-						);
-					}),
+		const import_template = (label, salary) =>
+			frm.add_custom_button(label, () => {
+				new frappe.ui.FileUploader({
+					doctype: frm.doctype,
+					docname: frm.doc.name,
+					restrictions: { allowed_file_types: [".xlsx", ".csv"] },
+					on_success: (file) =>
+						frm.call("import_filing_template", { file_url: file.file_url, salary }).then(({ message: r }) => {
+							frm.reload_doc();
+							frappe.msgprint(
+								__("{0} columns imported.", [r.columns]) +
+									(r.unmatched.length
+										? "<br>" +
+										  __("Choose the value for: {0}", [r.unmatched.map(frappe.utils.escape_html).join(", ")])
+										: "")
+							);
+						}),
+				});
 			});
-		});
+		import_template(__("Import Filing Columns from Template"), 0);
+		if (frm.doc.wps_format === "Custom Bank Layout") import_template(__("Import Bank Columns from Template"), 1);
 
 		frm.add_custom_button(__("Create Leave Types & Policy"), () => {
 			frm.call("create_leave_types_and_policy").then(({ message }) => {

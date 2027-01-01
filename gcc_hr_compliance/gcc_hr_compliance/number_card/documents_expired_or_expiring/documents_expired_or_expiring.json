@@ -1,0 +1,21 @@
+{
+ "doctype": "Number Card",
+ "name": "Documents Expired or Expiring",
+ "label": "Documents Expired or Expiring",
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "GCC HR Compliance",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily",
+ "filters_json": "[[\"Employee Compliance Document\", \"status\", \"in\", [\"Expired\", \"Expiring Soon\"], false], [\"Employee Compliance Document\", \"is_active\", \"=\", 1, false]]",
+ "dynamic_filters_json": "[]",
+ "creation": "2026-12-18 12:00:00.000000",
+ "modified": "2026-12-18 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "docstatus": 0,
+ "type": "Document Type",
+ "document_type": "Employee Compliance Document",
+ "function": "Count",
+ "color": "#E24C4C"
+}

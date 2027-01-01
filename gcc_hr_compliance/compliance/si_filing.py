@@ -23,6 +23,9 @@ SOURCES = [
 	"Fixed Value",
 ]
 
+# extra values for the bank salary layout (Custom Bank Layout WPS format)
+SALARY_SOURCES = ["Employee ID", "IBAN / Account", "Bank Name / BIC", "Net Pay", "Currency"]
+
 DEFAULT_COLUMNS = [
 	{"column_header": s, "source": s}
 	for s in ("Employer No", "Scheme", "Period (YYYY-MM)", "Insurance No", "National / Residence ID", "Employee Name",
@@ -31,6 +34,14 @@ DEFAULT_COLUMNS = [
 
 
 # header words -> value, checked in order (first match wins); English and Arabic
+SALARY_KEYWORDS = [
+	("IBAN / Account", ("iban", "account", "حساب")),
+	("Bank Name / BIC", ("bank", "bic", "swift", "بنك")),
+	("Net Pay", ("net", "amount", "salary", "المبلغ", "صافي")),
+	("Currency", ("currency", "ccy", "العملة")),
+	("Employee ID", ("employee no", "employee id", "staff", "emp code", "الرقم الوظيفي")),
+]
+
 KEYWORDS = [
 	("Employer Share", ("employer share", "employer contribution", "حصة صاحب العمل", "حصة المنشأة")),
 	("Employee Share", ("employee share", "employee contribution", "insured share", "حصة الموظف", "حصة المؤمن", "حصة العامل")),
@@ -47,17 +58,17 @@ KEYWORDS = [
 ]
 
 
-def guess_source(header: str) -> str:
+def guess_source(header: str, salary: bool = False) -> str:
 	"""Best value for a template column header; "Fixed Value" when nothing matches."""
 	text = (header or "").strip().lower()
-	for source, words in KEYWORDS:
+	for source, words in (SALARY_KEYWORDS + KEYWORDS if salary else KEYWORDS):
 		if any(w in text for w in words):
 			return source
 	return "Fixed Value"
 
 
-def columns_from_headers(headers: list) -> list[dict]:
-	return [{"column_header": str(h).strip(), "source": guess_source(str(h))} for h in headers if str(h or "").strip()]
+def columns_from_headers(headers: list, salary: bool = False) -> list[dict]:
+	return [{"column_header": str(h).strip(), "source": guess_source(str(h), salary)} for h in headers if str(h or "").strip()]
 
 
 def build_rows(records: list[dict], columns: list[dict] | None = None) -> tuple[list[str], list[list]]:

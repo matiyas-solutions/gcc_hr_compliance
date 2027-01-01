@@ -68,8 +68,62 @@ def execute(filters=None):
 		if on and start <= getdate(on) <= end:
 			add(on, label, _("Reduced working hours apply"))
 
+	# final settlements not yet made (overdue ones included)
+	for g in frappe.get_all(
+		"GCC Gratuity Calculation",
+		{**company_filter, "docstatus": 1, "final_settlement_due_date": ("<=", end)},
+		["name", "employee", "company", "final_settlement_due_date"],
+	):
+		if not frappe.db.exists("Full and Final Statement", {"employee": g.employee, "docstatus": 1}):
+			add(g.final_settlement_due_date, _("Final Settlement Due"), _("Pay all end-of-service dues"),
+				g.employee, g.company, "GCC Gratuity Calculation", g.name)
+
+	# disciplinary time limits still running
+	for a in frappe.get_all(
+		"GCC Disciplinary Action",
+		{**company_filter, "docstatus": 0},
+		["name", "employee", "company", "charged_on", "charge_deadline", "penalty_date", "penalty_deadline"],
+	):
+		if a.charge_deadline and not a.charged_on and getdate(a.charge_deadline) <= end:
+			add(a.charge_deadline, _("Disciplinary Deadline"), _("Last day to charge the employee in writing"),
+				a.employee, a.company, "GCC Disciplinary Action", a.name)
+		if a.penalty_deadline and not a.penalty_date and getdate(a.penalty_deadline) <= end:
+			add(a.penalty_deadline, _("Disciplinary Deadline"), _("Last day to decide the penalty"),
+				a.employee, a.company, "GCC Disciplinary Action", a.name)
+
+	# holidays: estimated Islamic dates to confirm, and holiday lists running out
+	add_holiday_events(add, filters, start, end)
+
 	events.sort(key=lambda r: (getdate(r["date"]), r["event"]))
 	return get_columns(), events
+
+
+def add_holiday_events(add, filters, start, end):
+	from gcc_hr_compliance.compliance.holidays import is_estimated
+
+	companies = [
+		c for c in frappe.get_all("Company", {"name": filters.company} if filters.company else {}, ["name", "default_holiday_list"])
+		if get_country_rule_for_company(c.name)
+	]
+	lists = {c.default_holiday_list for c in companies if c.default_holiday_list}
+	for c in companies:  # next year's lists are usually not assigned yet: match them by company name
+		lists |= set(frappe.get_all("Holiday List", {"name": ("like", f"%{c.name}%")}, pluck="name"))
+	for h in frappe.get_all(
+		"Holiday",
+		{"parenttype": "Holiday List", "parent": ("in", list(lists) or [""]), "holiday_date": ("between", [start, end]), "weekly_off": 0},
+		["parent", "holiday_date", "description"],
+	):
+		if is_estimated(h.description):
+			add(h.holiday_date, _("Confirm Holiday Date"), frappe.utils.strip_html(h.description), ref_type="Holiday List", ref=h.parent)
+	for c in companies:
+		if not c.default_holiday_list:
+			continue
+		to_date = frappe.db.get_value("Holiday List", c.default_holiday_list, "to_date")
+		if to_date and start <= getdate(to_date) <= end and not frappe.db.exists(
+			"Holiday List", {"from_date": frappe.utils.add_days(to_date, 1)}
+		):
+			add(to_date, _("Holiday List Ends"), _("Create next year's list (Add Local Holidays) and assign it"),
+				company=c.name, ref_type="Holiday List", ref=c.default_holiday_list)
 
 
 def get_columns():

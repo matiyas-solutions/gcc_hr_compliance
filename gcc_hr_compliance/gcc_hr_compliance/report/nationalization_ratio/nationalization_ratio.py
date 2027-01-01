@@ -112,6 +112,7 @@ def execute(filters=None):
 				"gap": math.ceil(needed) if status == "Below Target" else 0,
 				"penalty": flt(math.ceil(needed) * penalty) if status == "Below Target" else 0,
 				"status": status,
+				"currency": rule.currency if rule else None,
 			}
 		)
 	data.sort(key=lambda r: (r["company"], str(r["group"])))
@@ -168,8 +169,9 @@ def get_columns(group_by):
 		{"label": _("Target %"), "fieldname": "target", "fieldtype": "Percent", "width": 85},
 		{"label": _("Deadline"), "fieldname": "deadline", "fieldtype": "Date", "width": 100},
 		{"label": _("Nationals Needed"), "fieldname": "gap", "fieldtype": "Int", "width": 115},
-		{"label": _("Est. Penalty / Month"), "fieldname": "penalty", "fieldtype": "Currency", "width": 130},
+		{"label": _("Est. Penalty / Month"), "fieldname": "penalty", "fieldtype": "Currency", "options": "currency", "width": 130},
 		{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 120},
+		{"label": _("Currency"), "fieldname": "currency", "fieldtype": "Link", "options": "Currency", "hidden": 1},
 	]
 
 

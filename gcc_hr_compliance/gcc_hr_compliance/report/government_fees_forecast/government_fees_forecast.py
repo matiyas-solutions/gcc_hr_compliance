@@ -65,7 +65,34 @@ def execute(filters=None):
 					"notes": fee.notes,
 				}
 			)
+	data += document_costs(filters, rules={c: get_country_rule(get_company_country(c)) for c in counts})
 	return get_columns(), data
+
+
+def document_costs(filters, rules) -> list[dict]:
+	"""Annual Cost of active compliance documents (health insurance, permits ...) per company and type."""
+	conditions = {"is_active": 1, "annual_cost": (">", 0)}
+	if filters.company:
+		conditions["company"] = filters.company
+	rows = {}
+	for d in frappe.get_all("Employee Compliance Document", filters=conditions, fields=["company", "document_type", "annual_cost"]):
+		row = rows.setdefault((d.company, d.document_type), {"employees": 0, "annual": 0.0})
+		row["employees"] += 1
+		row["annual"] += flt(d.annual_cost)
+	return [
+		{
+			"company": company,
+			"fee": document_type,
+			"applies_to": _("Documents"),
+			"employees": r["employees"],
+			"frequency": _("Annual"),
+			"monthly": flt(r["annual"] / 12, 3),
+			"annual": flt(r["annual"], 3),
+			"currency": rules.get(company).currency if rules.get(company) else None,
+			"notes": _("Annual Cost on Employee Compliance Documents"),
+		}
+		for (company, document_type), r in sorted(rows.items())
+	]
 
 
 def get_columns():
