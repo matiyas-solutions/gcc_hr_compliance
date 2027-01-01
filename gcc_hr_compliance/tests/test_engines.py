@@ -278,6 +278,17 @@ class TestWPS(unittest.TestCase):
 		errors = wps.validate("UAE SIF", dict(HEADER, employer_id="123"), [dict(ROWS[0], iban="")])
 		self.assertEqual(len(errors), 2)
 
+	def test_uae_bank_rules(self):
+		spaced = dict(ROWS[0], iban="ae07 0331 2345 6789 0123 456")
+		self.assertIn(",AE070331234567890123456,", wps.generate("UAE SIF", HEADER, [spaced], NOW)[1])
+		self.assertEqual(wps.validate("UAE SIF", HEADER, [spaced]), [])
+		bad = wps.validate("UAE SIF", dict(HEADER, employer_reference="a" * 36), [dict(ROWS[0], iban="AE070331234567890123457", leave_days=31)])
+		self.assertEqual(len(bad), 3)
+		self.assertEqual(wps.validate("UAE SIF", HEADER, [dict(ROWS[0], iban="CARD12345")]), [])
+
+	def test_amounts_round_half_up(self):
+		self.assertEqual((wps._amt(2.675), wps._amt3(0.0005), wps._amt(None)), ("2.68", "0.001", "0.00"))
+
 	def test_qatar_sif(self):
 		name, content = wps.generate("Qatar SIF", HEADER, ROWS, NOW)
 		self.assertEqual(name, "SIF_1234567890123_QNB_20261130_1405.csv")

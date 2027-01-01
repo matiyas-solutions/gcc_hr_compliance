@@ -65,7 +65,9 @@ class WPSPayrollFile(Document):
 			filters["payroll_entry"] = self.payroll_entry
 		else:
 			filters.update({"start_date": (">=", self.from_date), "end_date": ("<=", self.to_date)})
-		slips = frappe.get_all("Salary Slip", filters=filters, pluck="name", order_by="employee")
+		slips = frappe.get_all("Salary Slip", filters=filters, fields=["name", "employee"], order_by="employee")
+		excluded = set(frappe.get_all("Employee", {"gcc_exclude_from_wps": 1}, pluck="name"))
+		slips = [s.name for s in slips if s.employee not in excluded]
 		if not slips:
 			frappe.throw(_("No submitted Salary Slips found for the selected period"))
 

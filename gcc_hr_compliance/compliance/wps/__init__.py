@@ -16,7 +16,9 @@ row keys: employee, employee_name, person_id, residence_id, visa_id,
 
 import csv
 import io
+import re
 from datetime import date, datetime
+from decimal import ROUND_HALF_UP, Decimal
 
 
 def _d(value) -> date:
@@ -28,7 +30,24 @@ def _d(value) -> date:
 
 
 def _amt(value) -> str:
-	return f"{float(value or 0):.2f}"
+	# half-up like the banks' own tools; float formatting turns 2.675 into 2.67
+	return str(Decimal(str(value or 0)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def _iban(value) -> str:
+	return re.sub(r"\s+", "", str(value or "")).upper()
+
+
+def uae_iban_error(value) -> str | None:
+	"""Why a UAE WPS account is not acceptable: an AE IBAN must pass the mod-97 check; anything
+	else must be an alphanumeric account or payroll card number of up to 23 characters."""
+	v = _iban(value)
+	if v.startswith("AE"):
+		if not re.fullmatch(r"AE[0-9]{21}", v) or int(v[4:] + "1014" + v[2:4]) % 97 != 1:
+			return "is not a valid 23-character UAE IBAN (check digits fail)"
+	elif not re.fullmatch(r"[A-Z0-9]{1,23}", v):
+		return "must be a UAE IBAN or an alphanumeric account / payroll card number of up to 23 characters"
+	return None
 
 
 def _num(value) -> str:
@@ -37,7 +56,7 @@ def _num(value) -> str:
 
 
 def _amt3(value) -> str:
-	return f"{float(value or 0):.3f}"
+	return str(Decimal(str(value or 0)).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
 
 
 def _extra_income(r: dict) -> float:
@@ -111,6 +130,15 @@ def validate(fmt: str, header: dict, rows: list[dict]) -> list[str]:
 			if fixed < 0:
 				errors.append(f"{r.get('employee')}: deductions exceed fixed salary (LMRA nets deductions from Fixed Salary)")
 	if fmt == "UAE SIF":
+		if not re.fullmatch(r"[A-Za-z0-9 _-]{0,35}", str(header.get("employer_reference") or "")):
+			errors.append("Employer reference allows up to 35 letters, digits, spaces, hyphens or underscores.")
+		for r in rows:
+			problem = r.get("iban") and uae_iban_error(r["iban"])
+			if problem:
+				errors.append(f"{r.get('employee')}: account {problem}")
+			leave, days = float(r.get("leave_days") or 0), float(r.get("days_in_period") or 0)
+			if not 0 <= leave <= days or len(_num(leave)) > 4:
+				errors.append(f"{r.get('employee')}: unpaid leave days ({_num(leave)}) must be between 0 and the {_num(days)} days of the period and fit 4 characters")
 		if header.get("employer_id") and len(str(header["employer_id"])) != 13:
 			errors.append("UAE employer ID (MOHRE establishment no.) should be 13 digits.")
 		for r in rows:
@@ -138,7 +166,7 @@ def uae_sif(header: dict, rows: list[dict], now: datetime) -> tuple[str, str]:
 					"EDR",
 					person,
 					routing,
-					str(r.get("iban") or ""),
+					_iban(r.get("iban")),
 					_d(r.get("start_date") or header["from_date"]).isoformat(),
 					_d(r.get("end_date") or header["to_date"]).isoformat(),
 					_num(r.get("days_in_period")),

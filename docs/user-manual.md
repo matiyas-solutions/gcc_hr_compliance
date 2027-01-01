@@ -425,6 +425,8 @@ Each month, after the salary slips are submitted, create the salary file your ba
 
 ![Custom Bank Layout columns on a GCC Country Rule](screenshots/29-custom-bank-layout.png)
 
+**Checks before a UAE SIF is built.** An AE IBAN must pass the check-digit test (payroll card and other account numbers of up to 23 letters or digits are accepted), spaces and lower case in an IBAN are cleaned up, the employer reference has at most 35 characters, and unpaid leave days must fit the period. Amounts are rounded half-up. To pay someone outside the file, tick *Exclude from WPS Files* on the Employee (WPS & Identity); *Get Salary Slips* then skips them.
+
 ### Deadlines
 
 Each file shows a **Due Date** and a **Status**:

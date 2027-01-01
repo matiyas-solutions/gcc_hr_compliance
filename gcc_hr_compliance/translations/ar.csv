@@ -243,6 +243,7 @@ Excel,إكسل
 Exception,استثناء
 Exclude Unpaid Leave from Service,استبعاد الإجازة بدون راتب من الخدمة
 Exclude from Social Insurance,استبعاد من التأمينات الاجتماعية
+Exclude from WPS Files,استبعاد من ملفات حماية الأجور
 Exempt from End of Service Gratuity,معفى من مكافأة نهاية الخدمة
 Expatriates,الوافدون
 Expense Account,حساب المصروف
@@ -518,6 +519,7 @@ Overtime Types need Frappe HR version 16 or later,تتطلب أنواع العم
 Overtime Types ready: {0}. Use them on Attendance / Overtime Slips.,أنواع العمل الإضافي جاهزة: {0}. استخدمها في الحضور / قسائم العمل الإضافي.
 Overtime against legal limits ({0}),العمل الإضافي مقابل الحدود القانونية ({0})
 Overtime limit ({0}) for {1},حد العمل الإضافي ({0}) لـ {1}
+Paid outside the WPS file (e.g. by cash or a different channel),يُدفع له خارج ملف حماية الأجور (مثل الدفع النقدي أو بقناة أخرى)
 Part-time National Counts As,يُحتسب المواطن بدوام جزئي كـ
 Partially Paid,مدفوع جزئياً
 Pay Basis,أساس الدفع
