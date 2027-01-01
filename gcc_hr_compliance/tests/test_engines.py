@@ -286,6 +286,22 @@ class TestWPS(unittest.TestCase):
 		self.assertEqual(len(bad), 3)
 		self.assertEqual(wps.validate("UAE SIF", HEADER, [dict(ROWS[0], iban="CARD12345")]), [])
 
+	def test_uae_evp_allowance_columns(self):
+		row = dict(ROWS[0], evp_housing=300, evp_medical=150, overtime_pay=200)
+		evp = wps.generate("UAE SIF", HEADER, [row], NOW)[1].split("\r\n")[1]
+		# housing, conveyance, medical, passage, overtime, other, leave: adds up to the 1000.00 variable pay
+		self.assertEqual(evp, "EVP,10012345678901,803320101,300.00,0.00,150.00,0.00,200.00,350.00,0.00")
+
+	def test_adcb_procash(self):
+		header = dict(HEADER, employer_bank_routing_code="600310101", employer_iban="AE070331234567890123456")
+		card = dict(ROWS[0], iban="1234567")
+		lines = wps.generate("ADCB PROCash SIF", header, [card], NOW)[1].split("\r\n")
+		self.assertIn(",00000000000000001234567,", lines[0])  # salary card padded to 23 digits
+		self.assertTrue(lines[2].endswith(",AED,AE070331234567890123456"))
+		self.assertEqual(wps.validate("ADCB PROCash SIF", header, [card]), [])
+		bad = wps.validate("ADCB PROCash SIF", dict(header, employer_bank_routing_code="803320101", currency="USD"), [dict(card, days_in_period=29)])
+		self.assertEqual(len(bad), 3)
+
 	def test_amounts_round_half_up(self):
 		self.assertEqual((wps._amt(2.675), wps._amt3(0.0005), wps._amt(None)), ("2.68", "0.001", "0.00"))
 

@@ -76,7 +76,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "File Format",
-   "options": "\nUAE SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nBahrain LMRA Excel\nKuwait Bank Salary Excel\nCustom Bank Layout\nGeneric Bank CSV"
+   "options": "\nUAE SIF\nADCB PROCash SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nBahrain LMRA Excel\nKuwait Bank Salary Excel\nCustom Bank Layout\nGeneric Bank CSV"
   },
   {
    "fieldname": "payroll_entry",
@@ -275,7 +275,7 @@
   },
   {
    "default": "1",
-   "depends_on": "eval:doc.wps_format=='UAE SIF'",
+   "depends_on": "eval:['UAE SIF', 'ADCB PROCash SIF'].includes(doc.wps_format)",
    "description": "Variable-pay breakdown after each EDR. Required by some banks (e.g. Emirates Islamic), optional for others: untick if your bank rejects EVP records",
    "fieldname": "uae_include_evp",
    "fieldtype": "Check",

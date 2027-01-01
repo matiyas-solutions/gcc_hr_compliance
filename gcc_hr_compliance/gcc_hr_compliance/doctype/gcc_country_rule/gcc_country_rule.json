@@ -686,7 +686,7 @@
    "fieldname": "wps_format",
    "fieldtype": "Select",
    "label": "WPS File Format",
-   "options": "UAE SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nBahrain LMRA Excel\nKuwait Bank Salary Excel\nCustom Bank Layout\nGeneric Bank CSV"
+   "options": "UAE SIF\nADCB PROCash SIF\nQatar SIF\nSaudi Mudad CSV\nOman WPS CSV\nBahrain LMRA Excel\nKuwait Bank Salary Excel\nCustom Bank Layout\nGeneric Bank CSV"
   },
   {
    "description": "Deadline for paying / filing the month's WPS. 0 = not tracked",
