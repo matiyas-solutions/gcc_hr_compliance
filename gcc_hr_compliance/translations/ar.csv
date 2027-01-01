@@ -13,6 +13,7 @@ Ramadan: the normal day is {0} h, so count hours worked beyond {0} h a day as ov
 "1 = full, 0.5 = half, 0 = not counted",1 = كامل، 0.5 = نصف، 0 = غير محتسب
 99 - Other,99 - أخرى
 <p>The <b>{0}</b> (No. {1}) of <b>{2}</b> ({3}) {4} on <b>{5}</b>.</p>,<p><b>{0}</b> (رقم {1}) الخاص بـ <b>{2}</b> ({3}): {4} بتاريخ <b>{5}</b>.</p>
+ADCB PROCash SIF,ملف SIF لبنك أبوظبي التجاري (ProCash)
 Account {0} does not belong to Company {1},الحساب {0} لا يتبع الشركة {1}
 Accrual restarts from this date. Empty = Date of Joining,يبدأ الاستحقاق من جديد من هذا التاريخ. فارغ = تاريخ الالتحاق
 Accrued since {0} (GCC HR Compliance). Replace with the actual fare if the contract says so.,مستحق منذ {0} (الامتثال للموارد البشرية الخليجية). استبدله بقيمة التذكرة الفعلية إذا نص العقد على ذلك.
@@ -39,6 +40,7 @@ Annual Cost on Employee Compliance Documents,التكلفة السنوية لم�
 Annual Leave (Days),الإجازة السنوية (أيام)
 Annual Leave after Seniority (Days),الإجازة السنوية بعد الأقدمية (أيام)
 Annual Limit (h),الحد السنوي (ساعة)
+Annual Passage,تذكرة السفر السنوية
 Applicable After (Working Days),تسري بعد (أيام عمل)
 Applies To,تنطبق على
 Applies from Headcount,تنطبق من عدد موظفين
@@ -116,6 +118,7 @@ Contributory Wage,الأجر الخاضع للاشتراك
 Contributory Wage Below,الأجر الخاضع للاشتراك أقل من
 Contributory Wage Components,مكونات الأجر الخاضع للاشتراك
 Contributory Wage From,الأجر الخاضع للاشتراك من
+Conveyance,المواصلات
 Cost Center,مركز التكلفة
 Cost of Hiring / Month,تكلفة التعيين / شهر
 Count GCC Nationals towards Target,احتساب مواطني دول الخليج ضمن المستهدف
@@ -415,6 +418,7 @@ Max Total Hours / Day (incl. Overtime),الحد الأقصى لإجمالي ال
 Max Weekly Hours,الحد الأقصى للساعات الأسبوعية
 Maximum Amount Counted,الحد الأقصى للمبلغ المحتسب
 Maximum Contributory Wage,الحد الأقصى للأجر الخاضع للاشتراك
+Medical,العلاج الطبي
 Minimum % of Wages Paid through WPS,الحد الأدنى % من الأجور المدفوعة عبر حماية الأجور
 Minimum Contributory Wage,الحد الأدنى للأجر الخاضع للاشتراك
 Minimum Monthly Amount,الحد الأدنى للمبلغ الشهري
@@ -672,7 +676,7 @@ Total Service Days,إجمالي أيام الخدمة
 Total fare for one entitlement (employee and covered family),إجمالي قيمة التذاكر لاستحقاق واحد (الموظف وأسرته المشمولة)
 Transport,المواصلات
 Transport Allowance,بدل المواصلات
-UAE EVP line / Qatar overtime column. Empty = Other,سطر EVP (الإمارات) / عمود العمل الإضافي (قطر). فارغ = أخرى
+"UAE EVP line / Qatar overtime column (Housing, Conveyance, Medical and Annual Passage are UAE EVP only, Qatar counts them as Other). Empty = Other",سطر EVP (الإمارات) / عمود العمل الإضافي (قطر) (السكن والمواصلات والعلاج وتذكرة السفر لسطر EVP الإماراتي فقط، وتحتسبها قطر ضمن «أخرى»). فارغ = أخرى
 UAE SIF,ملف SIF (الإمارات)
 UAE: 14-digit MOHRE personal number,الإمارات: الرقم الشخصي من 14 رقماً (وزارة الموارد البشرية والتوطين)
 UAE: 9-digit routing code of the employee's bank / exchange house,الإمارات: رمز التوجيه المكوّن من 9 أرقام لبنك الموظف / شركة الصرافة
@@ -697,7 +701,11 @@ Value,القيمة
 Value Leave on Gross Pay,تقييم الإجازة على إجمالي الراتب
 "Value of benefits not on the payslip, e.g. housing provided by the employer. Counted in leave pay where the country rule says so",قيمة المزايا غير الظاهرة في قسيمة الراتب، مثل السكن المقدم من صاحب العمل. تُحتسب في أجر الإجازة حيث تنص قاعدة الدولة على ذلك
 Variable,متغير
+Variable Annual Passage,تذكرة السفر السنوية (متغير)
+Variable Conveyance,المواصلات (متغير)
+Variable Housing,السكن (متغير)
 Variable Income,الدخل المتغير
+Variable Medical,العلاج الطبي (متغير)
 Variable Pay Type,نوع الأجر المتغير
 "Variable-pay breakdown after each EDR. Required by some banks (e.g. Emirates Islamic), optional for others: untick if your bank rejects EVP records",تفصيل الأجر المتغير بعد كل سطر EDR. مطلوب لدى بعض البنوك (مثل الإمارات الإسلامي) واختياري لدى غيرها: ألغِ التفعيل إذا رفض بنكك سجلات EVP
 View,عرض

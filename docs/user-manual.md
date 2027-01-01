@@ -417,6 +417,7 @@ Each month, after the salary slips are submitted, create the salary file your ba
 | Qatar | **Qatar SIF** (V1) | Housing, food, transport and overtime columns; a deduction reason code when there are deductions |
 | Oman | **Oman WPS CSV** | 3-decimal amounts; file names numbered `_001`, `_002` for files made on the same day |
 | Bahrain | **Bahrain LMRA Excel** | LMRA's own template, uploaded in the LMRA portal (EMS) by the Wages Responsible Person; deductions are netted from Fixed Salary |
+| UAE | **ADCB PROCash SIF** | The UAE SIF for ADCB ProCash, following ADCB's WPS File Creation guides: the SCR ends with the company's ADCB IBAN (enter it as *Employer IBAN*), the employer routing code must be ADCB's 600310101, currency AED only, and a numeric account or salary card number is padded to 23 digits. |
 | Kuwait | **Kuwait Bank Salary Excel** | ABK's bulk salary sheet. Press *Validate the Input Data* in ABK's template to get the Hash Total. Other banks: use *Custom Bank Layout*. |
 | Any | **Custom Bank Layout** | Set *File Format* to this on the GCC Country Rule, then press *Import Bank Columns from Template* and upload the salary template your bank gave you (Excel or CSV). Each header is matched to a value (IBAN, net pay, civil ID ...); check the ones left as *Fixed Value*. One row per employee, no header block. Amounts have 3 decimals for KWD, BHD and OMR. |
 | Any | **Generic Bank CSV** | A simple file for banks without a WPS format |
@@ -425,7 +426,9 @@ Each month, after the salary slips are submitted, create the salary file your ba
 
 ![Custom Bank Layout columns on a GCC Country Rule](screenshots/29-custom-bank-layout.png)
 
-**Checks before a UAE SIF is built.** An AE IBAN must pass the check-digit test (payroll card and other account numbers of up to 23 letters or digits are accepted), spaces and lower case in an IBAN are cleaned up, the employer reference has at most 35 characters, and unpaid leave days must fit the period. Amounts are rounded half-up. To pay someone outside the file, tick *Exclude from WPS Files* on the Employee (WPS & Identity); *Get Salary Slips* then skips them.
+**EVP columns.** Set a Salary Component's *Variable Pay Type* to Housing, Conveyance, Medical, Annual Passage, Overtime or Leave Encashment and its amount goes in that EVP column; anything else is *Other*. The columns always add up to the variable pay on the EDR line.
+
+**Checks before a UAE or ADCB SIF is built.** An AE IBAN must pass the check-digit test (payroll card and other account numbers of up to 23 letters or digits are accepted), spaces and lower case in an IBAN are cleaned up, the employer reference has at most 35 characters, unpaid leave days must fit the period, and each pay period must lie in the salary month with the right number of days. Amounts are rounded half-up. To pay someone outside the file, tick *Exclude from WPS Files* on the Employee (WPS & Identity); *Get Salary Slips* then skips them.
 
 ### Deadlines
 
